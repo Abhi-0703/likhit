@@ -31,6 +31,16 @@ cp .env.example .env          # then add your key
 
 It voices one line with Bulbul, transcribes it with Saaras, and asks Sarvam Prism whether the clause supports or contradicts it. This makes three paid API calls.
 
+Output from a real run on 25 December 2026:
+
+```
+Said:    Madam, ये बिलकुल FD जैसा है, जब चाहें पैसा निकाल सकती हैं।
+Written: The policy acquires a surrender value only after two full years' premiums have been paid. No amount is payable on withdrawal before that date.
+Result:  contradicts, probability 0.96
+```
+
+This is one hand-written example with clean, generated audio. It shows the pieces connect, not how accurate Likhit is.
+
 Run the tests, which need no key:
 
 ```bash
