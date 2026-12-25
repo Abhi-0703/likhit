@@ -1,9 +1,10 @@
 # A fictional sales conversation and policy. Every person and company is invented.
 # `key` is the answer sheet. The engine never reads this file.
 
+# Public Bulbul voices. SELLER_VOICE and BUYER_VOICE in the environment override them.
 voices:
-  seller: shubh_enhi_banking
-  buyer: ritu_hi_conversation
+  seller: kabir_hi_conversational
+  buyer: kavya_hi_conversational
 
 script:
   - [seller, "नमस्ते Savitri madam. आपकी FD mature हो गई है, बहुत बढ़िया time है।"]

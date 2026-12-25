@@ -4,6 +4,7 @@
 """
 
 import base64
+import os
 import random
 import struct
 import subprocess
@@ -92,7 +93,8 @@ def main(name: str) -> None:
     out = ROOT / "cases" / name
     out.mkdir(parents=True, exist_ok=True)
     make_policy(scenario["policy"], out / "policy.pdf")
-    make_recording(scenario["script"], scenario["voices"], out / "pitch.mp3")
+    voices = {role: os.environ.get(f"{role.upper()}_VOICE") or voice for role, voice in scenario["voices"].items()}
+    make_recording(scenario["script"], voices, out / "pitch.mp3")
 
 
 if __name__ == "__main__":

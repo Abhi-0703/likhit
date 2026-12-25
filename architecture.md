@@ -48,7 +48,7 @@ flowchart LR
 |---|---|---|
 | Engine | Python 3.12, Pydantic, official `sarvamai` SDK | Best SDK support; typed data |
 | API server | FastAPI, only for uploads and live mode | Keeps the key off the browser |
-| Website | Next.js with TypeScript, exported as static files | Instant and free to host |
+| Website | Plain HTML, CSS and JavaScript, no build step (changed from Next.js on 26 December) | Instant and free to host; nothing to install; every line can be read |
 | Storage | Files on disk, no database | Nothing here needs one |
 | Audio tools | ffmpeg | Conversion and noise mixing |
 | Tests | pytest; Playwright for the demo path | Protects the parts judges see |
@@ -70,12 +70,13 @@ engine/
   judge.py           Prism questions and thresholds
   verify.py          quote and clause verification
   pipeline.py        runs everything, writes case.json
-  letters.py         question to ask, complaint draft
+  letters.py         headlines, question to ask, complaint draft, from fixed templates
+  export.py          turns case.json into the file the website reads
 packs/
   insurance.yaml     promise types, fields, checks, wording
   loan.yaml
 server/              FastAPI: upload jobs, live WebSocket
-web/                 landing page, case review, results page
+web/                 index.html (landing page and case), evidence.html, case-data.js (generated)
 bench/
   scenarios/         scripts and answer keys
   documents/         generator for fictional policies and loan papers
@@ -217,7 +218,7 @@ Limits: file size, audio length and requests per visitor, so nobody can use up o
 
 ## 9. Website
 
-- The demo loads `case.json`, compressed audio and page images from static files.
+- The demo loads `case-data.js` (made from `case.json` by `engine/export.py`), compressed audio and page images from static files. A test fails if it is out of date.
 - Verdict states use an icon, a word and a colour together.
 - The headline and main content are in the HTML and visible before any script runs.
 - The results page is built from `results/*.json`, so numbers cannot be typed by hand.
