@@ -1,0 +1,30 @@
+# What Likhit looks for in one kind of agreement: life insurance sold as an investment.
+
+name: insurance
+language: hi-IN
+
+keyterms: [FD, guaranteed, premium, policy, surrender, maturity, bonus, lock-in, charges, cover, Amaltas]
+
+promise_types:
+  guaranteed_return: A yearly rate of return said to be certain, in percent
+  maturity_amount: A lump sum the buyer will receive at the end, in rupees
+  withdrawal: When money can be taken out. The value is the number of years to wait, 0 for any time
+  premium_term: For how many years premiums must be paid
+  premium_amount: How much each premium is, in rupees
+  charges: A claim about fees or deductions
+  product_nature: A claim about what kind of product this is
+  death_benefit: What the family is paid if the buyer dies. The value is the amount in rupees if one is said
+  other_cover: Cover for health, illness, accident or anything other than death
+  free_look: The time in which the policy can be returned, in days
+  bonus: Extra money beyond what is guaranteed
+  other: Any other promise about money or terms
+
+# Numbers to read from the document. Each description is what the reader is told to look for.
+fields:
+  annual_premium: The premium payable each year, in rupees
+  premium_payment_years: For how many years premiums are payable
+  policy_term_years: The total length of the policy in years
+  sum_assured_on_death: The amount paid to the nominee on death, in rupees
+  guaranteed_maturity_benefit: The guaranteed amount paid at the end of the term, in rupees
+  surrender_after_years: How many full years of premiums must be paid before the policy has any surrender value
+  free_look_days: The number of days within which the policy can be returned
