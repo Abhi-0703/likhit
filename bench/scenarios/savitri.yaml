@@ -30,8 +30,9 @@ key:
   - {line: 4,  type: guaranteed_return, verdict: contradicted}
   - {line: 8,  type: withdrawal,       verdict: contradicted}
   - {line: 10, type: premium_term,     verdict: written}
-  - {line: 11, type: risk_cover,       verdict: written}
-  - {line: 12, type: risk_cover,       verdict: not_found}
+  - {line: 10, type: premium_amount,   verdict: written}  # added after the first run: missed when writing the key
+  - {line: 11, type: death_benefit,    verdict: written}
+  - {line: 12, type: other_cover,      verdict: not_found}
   - {line: 14, type: charges,          verdict: contradicted}
   - {line: 15, type: free_look,        verdict: written}
   - {line: 16, type: bonus,            verdict: not_flagged}   # hedged: "may"

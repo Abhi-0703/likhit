@@ -124,7 +124,10 @@ Times are in seconds. Money is in whole rupees, stored as integers. Boxes are no
 The engine guesses which speaker is the seller, then the user confirms by listening to two short clips. In evaluation there is no user, so we score the guess by itself and report that error separately.
 
 ### 6.3 Find promises
-- `sarvam-105b` with a strict JSON schema. Input: numbered utterances with roles. Output: utterance IDs, exact quote, type, value and commitment.
+- `sarvam-105b`, one call per line of the transcript, with the whole conversation as context and a few worked examples. Output per claim: type, plain-English restatement, value, commitment, and whether it only confirms an earlier claim.
+- JSON mode, checked in code with retries. A strict schema was tried and made the model return empty lists for lines that held claims.
+- The quote is the transcript line itself, copied by code. A number the model reports is used only if it appears in that line.
+- The seller is the speaker who makes the most claims. Claims of the same kind in neighbouring sentences become one promise, and each phrasing is judged on its own.
 - Only the seller's `firm` promises can be contradicted. Questions, hedges ("may give up to") and corrected statements are kept but not flagged.
 - If the buyer asks "12% guaranteed?" and the seller says "yes", the promise is the seller's, and it links to both lines.
 
@@ -138,7 +141,8 @@ The engine guesses which speaker is the seller, then the user confirms by listen
 | `premium_term` | "Pay for only 3 years" | Exact |
 | `charges` | "No charges at all" | Exact if listed, otherwise model |
 | `product_nature` | "It's just like an FD" | Model |
-| `risk_cover` | "Everything is covered" | Model |
+| `death_benefit` | "Your family gets 10 lakh" | Exact |
+| `other_cover` | "Health cover is free" | Model |
 | `bundling` | "The loan needs this policy" | Conduct check, RBI 85V; no clause required, but the quote is |
 
 ### 6.4 Read the document
@@ -153,7 +157,7 @@ for each firm promise by the seller:
     if an exact check exists and its fields are confident enough:
         verdict = result of the check
     else:
-        clauses = top 5 by embeddings and keywords
+        clauses = top 5 by embeddings
         ask Prism: supports | contradicts | silent, for each clause
         contradicts, above the threshold  -> contradicted
         supports, above the threshold     -> written
@@ -288,11 +292,15 @@ Run a 5-pitch trial before any full run. Saved responses mean repeat runs cost l
 
 `.env` is never committed. `.env.example` lists names only.
 
-## 14. To confirm in Stage 0
+## 14. Questions checked on 25 December 2026
 
-1. Can one batch job combine speaker separation, keyterms and word timestamps?
-2. How well does speaker separation work on one-microphone audio?
-3. Does `sarvam-105b` follow a strict JSON schema on Hindi-English text?
-4. Does Parse return boxes precise enough to highlight one clause?
-5. Is Prism better on the original text or on an English translation?
-6. Does the hackathon key have access to every product we plan to use?
+Each answer comes from one short fictional case with generated voices, so treat it as a first reading.
+
+| Question | Answer |
+|---|---|
+| Can one batch job combine speaker separation, keyterms and word timestamps? | Yes |
+| How well does speaker separation work on one-microphone audio? | Correct on every line, but the voices were generated and did not overlap |
+| Does `sarvam-105b` follow a strict JSON schema on Hindi-English text? | It follows the shape but often returned an empty list, so we use JSON mode |
+| Are Parse's boxes precise enough to highlight one clause? | They arrive per block; not yet drawn on the page |
+| Is Prism better on the original text or an English translation? | Not tested. We currently send English |
+| Does the key have access to every product we plan to use? | Yes for those used so far |
