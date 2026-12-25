@@ -28,3 +28,55 @@ fields:
   guaranteed_maturity_benefit: The guaranteed amount paid at the end of the term, in rupees
   surrender_after_years: How many full years of premiums must be paid before the policy has any surrender value
   free_look_days: The number of days within which the policy can be returned
+
+# What the website says. Code fills in the {blanks} from the case, so no number is typed by hand.
+wording:
+  topics:
+    guaranteed_return: Yearly return
+    maturity_amount: Paid at the end
+    withdrawal: Taking money out
+    premium_term: Years of paying
+    premium_amount: Yearly premium
+    charges: Charges
+    product_nature: What kind of product it is
+    death_benefit: Paid on death
+    other_cover: Extra cover
+    free_look: Returning the policy
+    bonus: Bonus
+    other: Another promise
+
+  # Looked up as "type.verdict" first, then as the verdict alone.
+  headlines:
+    guaranteed_return.contradicted: "About {rate}% a year is guaranteed, not {value}%."
+    product_nature.contradicted: "The policy describes a different kind of product."
+    withdrawal.contradicted: "You cannot take the money out whenever you like."
+    charges.contradicted: "The policy does take charges."
+    premium_amount.written: "The yearly premium of {money} is written down."
+    premium_term.written: "Paying for {value} years is written down."
+    death_benefit.written: "The death benefit of {money} is written down."
+    free_look.written: "The {value} days to return the policy are written down."
+    contradicted: "The policy says otherwise."
+    written: "The policy says this."
+    not_found: "Nothing in the policy mentions this."
+    unclear: "We are not sure. Ask to see it in writing."
+
+  # The question to ask before signing, for a promise that is not clearly written.
+  questions:
+    guaranteed_return:
+      hi: "{value}% कहाँ लिखा है? दिखाइए।"
+      en: "Where is {value}% written? Show me."
+    withdrawal:
+      hi: "अगर एक साल बाद पैसे चाहिए, तो कितना मिलेगा?"
+      en: "If I need the money after one year, how much do I get?"
+    charges:
+      hi: "हर साल कुल कितना कटेगा?"
+      en: "How much is deducted each year in total?"
+    product_nature:
+      hi: "लिखकर बताइए कि यह किस तरह का product है, और मेरा पैसा कब वापस मिलेगा।"
+      en: "Show me in writing what kind of product this is, and when I get my money back."
+    other_cover:
+      hi: "यह cover policy में कहाँ लिखा है?"
+      en: "Where in the policy is this cover written?"
+    default:
+      hi: "यह policy में कहाँ लिखा है? दिखाइए।"
+      en: "Where is this written in the policy? Show me."
