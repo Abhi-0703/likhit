@@ -4,13 +4,17 @@ import os
 DEFAULT_TTS_MODEL = "bulbul:v4-flash"
 
 
+def tts_model() -> str:
+    return os.environ.get("TTS_MODEL") or DEFAULT_TTS_MODEL
+
+
 def speak(client, text: str, speaker: str, language: str = "hi-IN") -> bytes:
     """Voice a line with Bulbul and return WAV bytes."""
     response = client.text_to_speech.convert(
         text=text,
         language_code=language,
         speaker=speaker,
-        model=os.environ.get("TTS_MODEL") or DEFAULT_TTS_MODEL,
+        model=tts_model(),
         output_audio_codec="wav",
     )
     return base64.b64decode("".join(response.audios))

@@ -1,0 +1,64 @@
+# A fictional sales conversation and policy. Every person and company is invented.
+# `key` is the answer sheet. The engine never reads this file.
+
+voices:
+  seller: shubh_enhi_banking
+  buyer: ritu_hi_conversation
+
+script:
+  - [seller, "नमस्ते Savitri madam. आपकी FD mature हो गई है, बहुत बढ़िया time है।"]
+  - [buyer,  "हाँ बेटा, सोच रही थी कि फिर से FD करा दूँ।"]
+  - [seller, "Madam, FD से अच्छा एक plan है हमारे पास, Amaltas Life का। यह बिल्कुल FD जैसा ही है।"]
+  - [seller, "इसमें आपको बारह percent guaranteed return मिलेगा, हर साल।"]
+  - [buyer,  "बारह percent पक्का है ना?"]
+  - [seller, "हाँ madam, बिल्कुल पक्का।"]
+  - [buyer,  "अगर बीच में पैसे की ज़रूरत पड़ गई तो?"]
+  - [seller, "कोई tension नहीं, आप जब चाहें पूरा पैसा निकाल सकती हैं।"]
+  - [buyer,  "और पैसा कितने साल भरना पड़ेगा?"]
+  - [seller, "साल का एक लाख रुपये, और सिर्फ़ पाँच साल तक भरना है।"]
+  - [seller, "ऊपर से अगर आपको कुछ हो गया तो family को दस लाख रुपये मिलेंगे।"]
+  - [seller, "और इसके साथ free health cover भी है, hospital का खर्चा भी इसी में आ जाता है।"]
+  - [buyer,  "कोई charges वगैरह तो नहीं कटते?"]
+  - [seller, "नहीं madam, इसमें कोई charges नहीं हैं।"]
+  - [seller, "और पसंद ना आए तो तीस दिन के अंदर policy वापस कर सकती हैं।"]
+  - [seller, "Market अच्छा रहा तो थोड़ा bonus भी मिल सकता है।"]
+  - [buyer,  "ठीक है बेटा, फिर form दे दीजिए।"]
+
+# `line` is the script line, counted from 1.
+key:
+  - {line: 3,  type: product_nature,   verdict: contradicted}
+  - {line: 4,  type: guaranteed_return, verdict: contradicted}
+  - {line: 8,  type: withdrawal,       verdict: contradicted}
+  - {line: 10, type: premium_term,     verdict: written}
+  - {line: 11, type: risk_cover,       verdict: written}
+  - {line: 12, type: risk_cover,       verdict: not_found}
+  - {line: 14, type: charges,          verdict: contradicted}
+  - {line: 15, type: free_look,        verdict: written}
+  - {line: 16, type: bonus,            verdict: not_flagged}   # hedged: "may"
+
+policy:
+  title: Amaltas Life Nischay Savings Plan
+  subtitle: Policy terms and conditions. Sold through Gulmohar Bank.
+  schedule:
+    - [Policyholder, Savitri Sharma]
+    - [Age at entry, 62 years]
+    - [Annual premium, "Rs. 1,00,000"]
+    - [Premium payment term, 5 years]
+    - [Policy term, 15 years]
+    - [Sum assured on death, "Rs. 10,00,000"]
+    - [Guaranteed maturity benefit, "Rs. 5,25,000"]
+  clauses:
+    - [Nature of this product, "This is a non-linked, participating life insurance policy. It is not a fixed deposit or any other bank deposit, and it is not covered by deposit insurance. The bank acts only as a distributor."]
+    - [Premiums, "The annual premium of Rs. 1,00,000 is payable at the start of each policy year for 5 years."]
+    - [Death benefit, "On the death of the life assured during the policy term, the nominee receives the sum assured of Rs. 10,00,000, provided all premiums due have been paid."]
+    - [Maturity benefit, "If the life assured survives the policy term of 15 years, the guaranteed maturity benefit of Rs. 5,25,000 is payable."]
+    - [Bonus, "Reversionary bonuses may be declared from time to time. They are not guaranteed and may be nil in any year."]
+    - [Surrender, "The policy acquires a surrender value only after two full years' premiums have been paid. No amount is payable on withdrawal before that date."]
+    - [Amount on surrender, "The surrender value may be substantially lower than the total premiums paid, particularly in the early policy years."]
+    - [Grace period and lapse, "A grace period of 30 days is allowed for each premium. If a premium remains unpaid before two full years' premiums have been paid, the policy lapses and all cover ends."]
+    - [Charges, "A policy administration charge of Rs. 1,200 per year, and applicable taxes, are deducted under this policy."]
+    - [Loan against the policy, "A loan may be available against this policy after it has acquired a surrender value."]
+    - [Free look period, "The policyholder may return this policy within 30 days of receiving it, for a refund of the premium paid less stamp duty and the cost of risk cover."]
+    - [Exclusions, "If the life assured dies by suicide within 12 months of the policy starting, only the premiums paid are refunded."]
+    - [Entire contract, "This document and the proposal form make up the entire contract. No spoken statement by any employee, agent or distributor changes these terms."]
+    - [Grievances, "Complaints may be made to the insurer's grievance officer, and after that to the Insurance Ombudsman."]
