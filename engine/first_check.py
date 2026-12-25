@@ -20,7 +20,7 @@ OUTPUT = Path(".cache/first_check.wav")
 def main() -> None:
     client = get_client()
 
-    audio = speak(client, SPOKEN, speaker="shubh_enhi_banking")
+    audio = speak(client, SPOKEN, speaker="kabir_hi_conversational")
     OUTPUT.parent.mkdir(exist_ok=True)
     OUTPUT.write_bytes(audio)
 
