@@ -125,7 +125,7 @@ The engine guesses which speaker is the seller, then the user confirms by listen
 
 ### 6.3 Find promises
 - `sarvam-105b`, one call per line of the transcript, with the whole conversation as context and a few worked examples. Output per claim: type, plain-English restatement, value, commitment, and whether it only confirms an earlier claim.
-- JSON mode, checked in code with retries. A strict schema was tried and made the model return empty lists for lines that held claims.
+- JSON mode, checked in code with retries. The worked examples are what matter: on the first case, claims found went from 5 of 10 (strict schema) or 3 of 10 (JSON mode) to 10 of 10 with either format once examples were added.
 - The quote is the transcript line itself, copied by code. A number the model reports is used only if it appears in that line.
 - The seller is the speaker who makes the most claims. Claims of the same kind in neighbouring sentences become one promise, and each phrasing is judged on its own.
 - Only the seller's `firm` promises can be contradicted. Questions, hedges ("may give up to") and corrected statements are kept but not flagged.
@@ -300,7 +300,7 @@ Each answer comes from one short fictional case with generated voices, so treat 
 |---|---|
 | Can one batch job combine speaker separation, keyterms and word timestamps? | Yes |
 | How well does speaker separation work on one-microphone audio? | Correct on every line, but the voices were generated and did not overlap |
-| Does `sarvam-105b` follow a strict JSON schema on Hindi-English text? | It follows the shape but often returned an empty list, so we use JSON mode |
+| Does `sarvam-105b` follow a strict JSON schema on Hindi-English text? | Yes, though once it stalled until the length limit before a required field. We use JSON mode |
 | Are Parse's boxes precise enough to highlight one clause? | They arrive per block; not yet drawn on the page |
 | Is Prism better on the original text or an English translation? | Not tested. We currently send English |
 | Does the key have access to every product we plan to use? | Yes for those used so far |

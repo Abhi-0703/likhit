@@ -30,8 +30,9 @@ def complete(get_client, request: dict, attempts: int = 8):
 def ask_json(get_client, instructions: str, content: str, shape: type[Answer], examples: list = ()) -> Answer:
     """Return the model's reply as a `shape` object.
 
-    We use JSON mode and check the shape here. In testing, forcing the shape with a strict
-    schema made the model return an empty list for lines that clearly held a claim.
+    We use JSON mode and check the shape here. With a strict schema the model once printed blank
+    space until it ran out of room, when it wanted to stop before a required field. What mattered
+    for finding claims was the examples, not the format: both formats found all of them.
 
     `examples` are (question, ideal answer) pairs shown to the model before the real question.
     """
