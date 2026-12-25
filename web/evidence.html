@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likhit: evidence pack</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,300..400;1,5..1200,300..400&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="paper">
+<nav class="paper-bar" aria-label="Actions">
+  <a href="index.html">Back to the case</a>
+  <button type="button" id="print">Print or save as PDF</button>
+</nav>
+
+<main class="sheet">
+  <h1>Evidence Pack</h1>
+  <p class="lead" id="lead"></p>
+  <p class="small-print">A made-up case. This is not legal or financial advice. Check every line against your own recording and document before using it.</p>
+
+  <section>
+    <h2>Ask These Before You Sign</h2>
+    <ol class="questions" id="questions"></ol>
+  </section>
+
+  <section>
+    <h2>Promises the Policy Does Not Back</h2>
+    <ol class="findings" id="problems"></ol>
+  </section>
+
+  <section>
+    <h2>Promises That Are Written</h2>
+    <ol class="findings" id="written"></ol>
+  </section>
+
+  <section>
+    <h2>If You Have Already Signed</h2>
+    <p>A complaint draft, built only from the contradicted promises. You can edit it here. Fill in the parts in [brackets].</p>
+    <div class="letter" id="letter" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Complaint draft"></div>
+    <p class="no-print"><button type="button" id="copy">Copy the draft</button> <span id="copied" role="status"></span></p>
+    <p class="small-print">Read the rules yourself: <a id="rules"></a></p>
+  </section>
+
+  <section>
+    <h2>Files Checked</h2>
+    <p class="small-print">A file’s fingerprint (SHA-256) changes if even one byte of the file changes.</p>
+    <dl class="files" id="files"></dl>
+  </section>
+</main>
+
+<script src="case-data.js"></script>
+<script src="common.js"></script>
+<script src="evidence.js"></script>
+</body>
+</html>

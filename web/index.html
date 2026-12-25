@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likhit: is it in writing?</title>
+<meta name="description" content="Likhit checks what a salesperson promised against what the document says. Hear a made-up insurance pitch and see the clause that answers each promise.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f0a07'/%3E%3Cpath d='M8 21h16' stroke='%23d9a262' stroke-width='4'/%3E%3Cpath d='M8 12h11' stroke='%23f3ecdf' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,300..400;1,5..1200,300..400&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="scene" role="img" aria-label="Two people talking across a table in warm, low light"></div>
+
+  <nav class="bar" aria-label="Sections">
+    <a href="#case"><span class="lines" aria-hidden="true"></span>The case</a>
+    <a class="brand" href="#top">Likhit</a>
+    <a href="evidence.html">Evidence pack</a>
+  </nav>
+
+  <div class="title">
+    <h1>They Said It.<br>Is It in Writing?</h1>
+    <p class="sub">Likhit checks what you were told against what you are about to sign.</p>
+    <button class="listen cta" type="button">
+      Hear the promise
+      <span class="round" aria-hidden="true"><i class="tri"></i></span>
+    </button>
+    <button class="quiet" type="button" id="tour-start">Take the short tour</button>
+  </div>
+
+  <div class="foot">
+    <button class="listen player" type="button" aria-label="Play the 12 per cent promise">
+      <span class="player-label">Said across the table</span>
+      <span class="clock" id="clock">00:00</span>
+      <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="player-quote" lang="hi">“12% guaranteed return मिलेगा”</span>
+    </button>
+    <p class="place">A made-up case, in Hindi and English</p>
+    <div class="icons">
+      <a href="https://github.com/Abhi-0703/likhit" aria-label="Code on GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg>
+      </a>
+      <a href="#case" aria-label="Go to the case">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section case" id="case">
+  <div class="head">
+    <h2>Nine Things She Was Told</h2>
+    <p>Savitri, 62, is about to sign. Choose a sentence to hear it, and read what the policy says on the same matter.</p>
+  </div>
+  <noscript><p class="note">This page needs JavaScript to play the recording and show the clauses.</p></noscript>
+  <div class="case-grid">
+    <div>
+      <ol class="said-list" id="said-list"></ol>
+      <ul class="not-flagged" id="not-flagged"></ul>
+      <details class="transcript">
+        <summary>Read the whole conversation</summary>
+        <ol id="transcript"></ol>
+      </details>
+    </div>
+    <article class="written" aria-live="polite">
+      <p class="verdict" id="verdict"></p>
+      <h3 id="headline"></h3>
+      <figure>
+        <div class="page-window" id="page-window">
+          <div class="page" id="page">
+            <img class="page-image" src="img/page1.png" alt="Page 1 of the policy">
+            <img class="page-image" src="img/page2.png" alt="Page 2 of the policy" hidden>
+            <div id="marks"></div>
+          </div>
+        </div>
+        <figcaption><span id="caption"></span><span class="how-decided" id="how"></span></figcaption>
+      </figure>
+      <div class="ask" id="ask-box">
+        <p class="small">Before you sign, ask</p>
+        <p class="ask-hi" id="ask" lang="hi"></p>
+        <p class="ask-en" id="meaning"></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section money">
+  <div class="head">
+    <h2>What Is Actually Guaranteed</h2>
+    <p>She was told twelve per cent a year. These are the policy’s own figures.</p>
+  </div>
+  <dl class="figures">
+    <div><dt>Paid in, over <span data-figure="premiumYears">5</span> years</dt><dd data-figure="paid">₹5,00,000</dd></div>
+    <div><dt>Guaranteed back, after <span data-figure="termYears">15</span> years</dt><dd data-figure="back">₹5,25,000</dd></div>
+    <div><dt>A year, not counting bonuses</dt><dd class="amber"><span data-figure="rate">0.38</span>%</dd></div>
+  </dl>
+  <p class="note">How we worked it out: each premium is paid at the start of its year, the guaranteed amount arrives when the term ends, and bonuses, taxes and charges are left out.</p>
+</section>
+
+<section class="quote">
+  <blockquote>“No spoken statement by any employee, agent or distributor changes these terms.”</blockquote>
+  <p class="small">Clause 13 of the policy in this story</p>
+</section>
+
+<section class="section take" id="take">
+  <div class="head">
+    <h2>Take It With You</h2>
+    <p>Before signing, ask these. If you have already signed, the evidence pack has a complaint draft to check and send.</p>
+  </div>
+  <ol class="questions" id="questions"></ol>
+  <p class="centre"><a class="cta" href="evidence.html">Open the evidence pack<span class="round" aria-hidden="true"><i class="tri"></i></span></a></p>
+</section>
+
+<section class="section how">
+  <div class="columns">
+    <div><h3>Listen</h3><p>It takes a recording of the sales talk, in Hindi and English as people speak.</p></div>
+    <div><h3>Read</h3><p>It reads the policy or plan you are asked to sign.</p></div>
+    <div><h3>Compare</h3><p>It puts each promise beside its clause. Numbers are checked in code, and when it is not sure it says so.</p></div>
+  </div>
+  <p class="note">Today it shows one prepared case. Uploading your own comes next.</p>
+</section>
+
+<section class="section tested" id="tested">
+  <div class="head">
+    <h2>Nine of Ten</h2>
+    <p>On one conversation that we wrote and voiced ourselves, nine of the ten results matched what we expected. That shows the steps work together, not how accurate Likhit is. The miss: the health cover came out as unclear instead of “not in the document”.</p>
+  </div>
+</section>
+
+<section class="section coming">
+  <div class="head">
+    <h2>Coming Next</h2>
+    <p>Likhit checks life insurance sold as an investment today. These are not supported yet.</p>
+  </div>
+  <ul class="kinds">
+    <li>Loans</li><li>Property and builders</li><li>Rent</li><li>Coaching and gyms</li><li>Job bonds</li><li>Daily wages</li>
+  </ul>
+</section>
+
+<section class="closing">
+  <h2>Before You Sign,<br>Get It in Writing</h2>
+  <a class="cta" href="#case">Check the case<span class="round" aria-hidden="true"><i class="tri"></i></span></a>
+</section>
+</main>
+
+<footer>
+  <p>This is not legal or financial advice. Savitri Sharma, Amaltas Life and Gulmohar Bank are made up, and the voices are made with Sarvam’s latest TTS model. The photograph is an illustration and does not show anyone in the story.</p>
+  <p>Photograph by Justin Snyder on Unsplash. Built with Sarvam: Saaras, Document AI, Sarvam 105B, Sarvam Prism and Token Factory.</p>
+</footer>
+
+<div class="tour" id="tour" role="dialog" aria-label="Short tour" hidden>
+  <p class="tour-count" id="tour-count"></p>
+  <p class="tour-text" id="tour-text" aria-live="polite"></p>
+  <div class="tour-buttons">
+    <button type="button" id="tour-back">Back</button>
+    <button type="button" id="tour-next">Next</button>
+    <button type="button" id="tour-close">Close</button>
+  </div>
+</div>
+
+<audio id="audio" src="media/pitch.mp3" preload="auto"></audio>
+<script src="case-data.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>
