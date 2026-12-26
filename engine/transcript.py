@@ -3,6 +3,7 @@
 from engine.models import Utterance
 
 SENTENCE_END = ("।", "?", ".", "!", "॥")
+TAIL_GAP = 0.2  # seconds. A lone word this close to a sentence was cut off its end.
 
 
 def split_sentences(blocks: list[dict], words: list[dict]) -> list[Utterance]:
@@ -10,6 +11,10 @@ def split_sentences(blocks: list[dict], words: list[dict]) -> list[Utterance]:
     utterances: list[Utterance] = []
 
     def add(speaker: str, start: float, end: float, text: str) -> None:
+        last = utterances[-1] if utterances else None
+        if last and len(text.split()) == 1 and start - last.end <= TAIL_GAP:
+            last.end, last.text = end, f"{last.text} {text}"
+            return
         utterances.append(Utterance(id=len(utterances) + 1, speaker_id=speaker, start=start, end=end, text=text))
 
     for block in blocks:

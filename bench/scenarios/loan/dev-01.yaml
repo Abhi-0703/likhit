@@ -1,0 +1,87 @@
+# Made by bench/generate_loan.py. `key` is the answer sheet; the engine never reads this file.
+voices:
+  seller: ritu_hi_banking
+  buyer: aarti_hi_customer
+script:
+- - seller
+  - नमस्ते जी, बैठिए। आपका loan का काम आज ही हो जाएगा।
+- - buyer
+  - जी, बताइए।
+- - seller
+  - आपको सिर्फ 14 percent interest लगेगा।
+- - buyer
+  - महीने का कितना जाएगा?
+- - seller
+  - हर महीने 11,634 रुपये की EMI, 5 साल तक।
+- - buyer
+  - शुरू में कुछ देना पड़ेगा?
+- - seller
+  - नहीं जी, कोई processing fee नहीं है।
+- - seller
+  - पूरा 5,00,000 रुपये आपके account में आएगा।
+- - buyer
+  - पहले चुका दूँ तो?
+- - seller
+  - कभी भी बंद कर दीजिए, एक रुपया extra नहीं लगेगा।
+- - seller
+  - Rate पूरा fixed रहेगा, बदलेगा नहीं।
+- - buyer
+  - ठीक है, form दीजिए।
+key:
+- line: 3
+  type: interest_rate
+  verdict: written
+- line: 5
+  type: emi_amount
+  verdict: written
+- line: 5
+  type: loan_years
+  verdict: written
+- line: 7
+  type: processing_fee
+  verdict: written
+- line: 8
+  type: net_amount
+  verdict: contradicted
+- line: 10
+  type: prepayment
+  verdict: written
+- line: 11
+  type: rate_type
+  verdict: written
+policy:
+  title: Jacaranda Bank Personal Loan
+  subtitle: Key Facts Statement and main terms.
+  schedule_title: Key facts
+  schedule:
+  - - Borrower
+    - Salma Sheikh
+  - - Loan amount sanctioned
+    - Rs. 5,00,000
+  - - Annual interest rate
+    - 14 percent
+  - - Tenure
+    - 60 months
+  - - Monthly instalment (EMI)
+    - Rs. 11,634
+  - - Processing fee
+    - Rs. 0
+  - - Insurance premium deducted
+    - Rs. 15,000
+  - - Net amount paid to borrower
+    - Rs. 4,85,000
+  - - Foreclosure lock-in
+    - 0 months
+  clauses:
+  - - Interest
+    - The annual interest rate of 14 percent is fixed for the whole tenure.
+  - - Repayment
+    - The loan is repaid in 60 monthly instalments of Rs. 11,634.
+  - - Processing fee
+    - No processing fee is charged on this loan.
+  - - Insurance
+    - A credit life insurance premium of Rs. 15,000 is deducted from the loan amount. The insurance is optional and the borrower may choose any provider.
+  - - Prepayment
+    - The loan may be foreclosed at any time without any charge.
+  - - Late payment
+    - A penal charge of Rs. 500 applies to each instalment paid late.

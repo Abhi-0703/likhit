@@ -1,0 +1,54 @@
+{
+ "cases": 20,
+ "promises_given_to_a_judge": 56,
+ "judges": {
+  "Sarvam Prism": {
+   "expected": 142,
+   "correct": 114,
+   "claims": 119,
+   "claims_found": 108,
+   "claims_correct": 92,
+   "contradictions": 66,
+   "contradictions_caught": 48,
+   "said_contradicted": 53,
+   "traps": 23,
+   "traps_left_alone": 22,
+   "false_contradicted": 5,
+   "extra_findings": 12,
+   "buyer_lines": 92,
+   "buyer_lines_blamed_on_seller": 6
+  },
+  "Sarvam 105B alone": {
+   "expected": 142,
+   "correct": 125,
+   "claims": 119,
+   "claims_found": 108,
+   "claims_correct": 103,
+   "contradictions": 66,
+   "contradictions_caught": 58,
+   "said_contradicted": 72,
+   "traps": 23,
+   "traps_left_alone": 22,
+   "false_contradicted": 14,
+   "extra_findings": 12,
+   "buyer_lines": 92,
+   "buyer_lines_blamed_on_seller": 6
+  },
+  "Keyword matching": {
+   "expected": 142,
+   "correct": 95,
+   "claims": 119,
+   "claims_found": 108,
+   "claims_correct": 73,
+   "contradictions": 66,
+   "contradictions_caught": 35,
+   "said_contradicted": 39,
+   "traps": 23,
+   "traps_left_alone": 22,
+   "false_contradicted": 4,
+   "extra_findings": 12,
+   "buyer_lines": 92,
+   "buyer_lines_blamed_on_seller": 6
+  }
+ }
+}

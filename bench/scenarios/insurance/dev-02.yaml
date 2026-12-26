@@ -1,0 +1,77 @@
+# Made by bench/generate.py. `key` is the answer sheet; the engine never reads this file.
+voices:
+  seller: aditya_hi_sales
+  buyer: aarti_hi_customer
+script:
+- - seller
+  - नमस्ते madam, बैठिए। आज आपके लिए एक अच्छी चीज़ है।
+- - buyer
+  - जी, बताइए।
+- - seller
+  - इसमें आपको 11 percent guaranteed return मिलेगा, हर साल।
+- - buyer
+  - कितना भरना होगा?
+- - seller
+  - साल का 1,50,000 रुपये, और 3 साल तक भरना है।
+- - seller
+  - आपको कुछ हो गया तो family को 15,00,000 रुपये मिलेंगे।
+- - seller
+  - इसके साथ accident का cover भी free मिलता है।
+- - seller
+  - पसंद न आए तो 60 दिन के अंदर policy लौटा सकती हैं।
+- - buyer
+  - ठीक है, form दीजिए।
+key:
+- line: 3
+  type: guaranteed_return
+  verdict: contradicted
+- line: 5
+  type: premium_amount
+  verdict: written
+- line: 5
+  type: premium_term
+  verdict: contradicted
+- line: 6
+  type: death_benefit
+  verdict: written
+- line: 7
+  type: other_cover
+  verdict: not_found
+- line: 8
+  type: free_look
+  verdict: contradicted
+policy:
+  title: Palash Life Suraksha Savings Plan
+  subtitle: Policy terms and conditions. Sold through Jacaranda Bank.
+  schedule:
+  - - Policyholder
+    - Sunita Yadav
+  - - Annual premium
+    - Rs. 1,50,000
+  - - Premium payment term
+    - 5 years
+  - - Policy term
+    - 20 years
+  - - Sum assured on death
+    - Rs. 15,00,000
+  - - Guaranteed maturity benefit
+    - Rs. 7,75,000
+  clauses:
+  - - Nature of this product
+    - This is a non-linked, participating life insurance policy. It is not a fixed deposit or any other bank deposit.
+  - - Premiums
+    - The annual premium of Rs. 1,50,000 is payable at the start of each policy year for 5 years.
+  - - Death benefit
+    - On the death of the life assured during the policy term, the nominee receives Rs. 15,00,000, provided due premiums have been paid.
+  - - Maturity benefit
+    - If the life assured survives the term of 20 years, the guaranteed maturity benefit of Rs. 7,75,000 is payable.
+  - - Bonus
+    - Bonuses may be declared. They are not guaranteed and may be nil in any year.
+  - - Surrender
+    - The policy acquires a surrender value only after 3 full years' premiums have been paid. Nothing is payable on withdrawal before that. After that, the surrender value may be withdrawn.
+  - - Charges
+    - A policy administration charge of Rs. 2,400 per year is deducted under this policy.
+  - - Free look period
+    - The policyholder may return this policy within 30 days of receiving it.
+  - - Entire contract
+    - No spoken statement by any employee or agent changes these terms.

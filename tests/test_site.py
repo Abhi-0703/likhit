@@ -4,9 +4,10 @@ from pathlib import Path
 
 import yaml
 
+from bench import publish
 from engine import export, letters
 from engine.cache import file_hash
-from engine.models import Case, Promise
+from engine.models import Case, Finding, Promise
 
 ROOT = Path(__file__).parent.parent
 CASE = Case.model_validate_json((ROOT / "results/savitri/case.json").read_text())
@@ -51,3 +52,17 @@ def test_a_missing_number_falls_back_to_general_words():
 
 def test_money_is_grouped_the_indian_way():
     assert letters.money(1_000_000) == "₹10,00,000"
+
+
+def test_a_not_found_result_is_not_described_as_unsure():
+    finding = Finding(promise_id=1, verdict="not_found", method="model", reason="r")
+
+    assert "not sure" not in export.how_decided(finding)
+
+
+def test_the_results_page_shows_what_the_result_files_say():
+    assert (ROOT / "web/results-data.js").read_text() == publish.as_script(publish.build())
+    insurance = publish.build()["unseen"][0]
+    home = (ROOT / "web/index.html").read_text()
+    assert f"{insurance['claims_correct']} of {insurance['claims']}" in home
+    assert f"{insurance['said_contradicted']} times" in home and f"{insurance['false_contradicted']} were wrong" in home

@@ -18,3 +18,7 @@ __pycache__/
 node_modules/
 .next/
 .DS_Store
+bench/cases/insurance/
+# Per-case results of bench/evaluate.py; the summaries next to them are kept
+results/eval/cases/
+bench/cases/loan/

@@ -1,0 +1,91 @@
+# Made by bench/generate.py. `key` is the answer sheet; the engine never reads this file.
+voices:
+  seller: kabir_hi_conversational
+  buyer: aarti_hi_customer
+script:
+- - seller
+  - नमस्ते madam, बैठिए। आज आपके लिए एक अच्छी चीज़ है।
+- - buyer
+  - जी, बताइए।
+- - seller
+  - 20 साल बाद आपको 8,70,000 रुपये पक्के मिलेंगे।
+- - buyer
+  - बीच में पैसा चाहिए तो?
+- - seller
+  - कोई दिक्कत नहीं, जब मन करे पूरा पैसा निकाल लीजिए।
+- - buyer
+  - कितना भरना होगा?
+- - seller
+  - साल का 1,50,000 रुपये, और 5 साल तक भरना है।
+- - seller
+  - आपको कुछ हो गया तो family को 15,00,000 रुपये मिलेंगे।
+- - seller
+  - इसके साथ accident का cover भी free मिलता है।
+- - buyer
+  - कुछ कटेगा तो नहीं?
+- - seller
+  - नहीं madam, एक रुपया भी नहीं कटता।
+- - seller
+  - Company अच्छा करेगी तो bonus भी मिल सकता है।
+- - buyer
+  - ठीक है, form दीजिए।
+key:
+- line: 3
+  type: maturity_amount
+  verdict: written
+- line: 5
+  type: withdrawal
+  verdict: contradicted
+- line: 7
+  type: premium_amount
+  verdict: written
+- line: 7
+  type: premium_term
+  verdict: written
+- line: 8
+  type: death_benefit
+  verdict: written
+- line: 9
+  type: other_cover
+  verdict: not_found
+- line: 11
+  type: charges
+  verdict: contradicted
+- line: 12
+  type: bonus
+  verdict: not_flagged
+policy:
+  title: Palash Life Suraksha Savings Plan
+  subtitle: Policy terms and conditions. Sold through Tamarind Bank.
+  schedule:
+  - - Policyholder
+    - Rekha Das
+  - - Annual premium
+    - Rs. 1,50,000
+  - - Premium payment term
+    - 5 years
+  - - Policy term
+    - 20 years
+  - - Sum assured on death
+    - Rs. 15,00,000
+  - - Guaranteed maturity benefit
+    - Rs. 8,70,000
+  clauses:
+  - - Nature of this product
+    - This is a non-linked, participating life insurance policy. It is not a fixed deposit or any other bank deposit.
+  - - Premiums
+    - The annual premium of Rs. 1,50,000 is payable at the start of each policy year for 5 years.
+  - - Death benefit
+    - On the death of the life assured during the policy term, the nominee receives Rs. 15,00,000, provided due premiums have been paid.
+  - - Maturity benefit
+    - If the life assured survives the term of 20 years, the guaranteed maturity benefit of Rs. 8,70,000 is payable.
+  - - Bonus
+    - Bonuses may be declared. They are not guaranteed and may be nil in any year.
+  - - Surrender
+    - The policy acquires a surrender value only after 2 full years' premiums have been paid. Nothing is payable on withdrawal before that. After that, the surrender value may be withdrawn.
+  - - Charges
+    - A policy administration charge of Rs. 2,400 per year is deducted under this policy.
+  - - Free look period
+    - The policyholder may return this policy within 30 days of receiving it.
+  - - Entire contract
+    - No spoken statement by any employee or agent changes these terms.

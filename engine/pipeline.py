@@ -9,7 +9,7 @@ from pathlib import Path
 
 import yaml
 
-from engine import checks, document, judge, promises, retrieve, returns, verify
+from engine import checks, document, judge, promises, retrieve, returns, roles, verify
 from engine.cache import file_hash
 from engine.models import Case, Field, Finding
 from engine.sarvam import docai, stt
@@ -28,6 +28,11 @@ def real_return(fields: list[Field]) -> float | None:
     return returns.yearly_return(premium, int(premium_years), int(term), maturity)
 
 
+def _claim(type: str, claim_en: str, value: float | None = None, commitment: str = "firm") -> dict:
+    """A worked example's answer, with the parts most claims share filled in."""
+    return {"confirms_earlier": False, "type": type, "claim_en": claim_en, "value": value, "commitment": commitment}
+
+
 def run(audio: Path, paper: Path, pack: dict, case_id: str, seller: str | None = None) -> Case:
     print("1. Transcribing, with speakers separated")
     blocks, words = stt.transcribe_with_speakers(get_client, audio, pack["language"], 2, pack["keyterms"])
@@ -39,9 +44,13 @@ def run(audio: Path, paper: Path, pack: dict, case_id: str, seller: str | None =
     fields = document.fields_from_extract(docai.extract(get_client, paper, "en-IN", pack["fields"]))
 
     print("3. Finding promises")
-    seller, found, notes = promises.find_promises(get_client, utterances, pack["promise_types"], seller)
-    for utterance in utterances:
-        utterance.role = "seller" if utterance.speaker_id == seller else "buyer"
+    if seller is None:
+        roles.label_roles(get_client, utterances)
+    else:  # the user told us which voice is the seller
+        for utterance in utterances:
+            utterance.role = "seller" if utterance.speaker_id == seller else "buyer"
+    examples = [(f"LINE: {e['line']}", {"claims": [_claim(**c) for c in e["claims"]]}) for e in pack.get("examples", [])]
+    found, notes = promises.find_promises(get_client, utterances, pack["promise_types"], examples)
 
     print("4. Comparing each promise with the document")
     dropped, trusted = list(notes), []

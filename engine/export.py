@@ -71,6 +71,8 @@ def caption(verdict: str, clauses: list[Clause]) -> str:
 def how_decided(finding: Finding) -> str:
     if finding.method == "exact":
         return "Worked out in code from the figures in the policy"
+    if finding.verdict == "not_found":
+        return "Sarvam Prism found the nearest clauses silent on this"
     if finding.probability:
         return f"Judged by Sarvam Prism, {finding.probability:.0%} probability"
     return "Sarvam Prism was not sure enough either way"

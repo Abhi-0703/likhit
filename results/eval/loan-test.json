@@ -1,0 +1,267 @@
+{
+ "snr": null,
+ "set": "test",
+ "kind": "loan",
+ "cases_run": 8,
+ "cases_failed": {},
+ "totals": {
+  "expected": 53,
+  "correct": 47,
+  "claims": 46,
+  "claims_found": 42,
+  "claims_correct": 40,
+  "contradictions": 25,
+  "contradictions_caught": 23,
+  "said_contradicted": 28,
+  "traps": 7,
+  "traps_left_alone": 7,
+  "false_contradicted": 5,
+  "extra_findings": 8,
+  "buyer_lines": 38,
+  "buyer_lines_blamed_on_seller": 7
+ },
+ "cases": {
+  "loan/test-01": {
+   "expected": 5,
+   "correct": 5,
+   "claims": 5,
+   "claims_found": 5,
+   "claims_correct": 5,
+   "contradictions": 3,
+   "contradictions_caught": 3,
+   "said_contradicted": 4,
+   "traps": 0,
+   "traps_left_alone": 0,
+   "false_contradicted": 1,
+   "extra_findings": 1,
+   "buyer_lines": 4,
+   "buyer_lines_blamed_on_seller": 0,
+   "mistakes": [
+    {
+     "line": 3,
+     "said": "साल का byaj बस 9 percent बैठेगा।",
+     "type": "rate_type",
+     "expected": "nothing",
+     "got": "contradicted"
+    }
+   ]
+  },
+  "loan/test-02": {
+   "expected": 5,
+   "correct": 4,
+   "claims": 5,
+   "claims_found": 4,
+   "claims_correct": 4,
+   "contradictions": 3,
+   "contradictions_caught": 3,
+   "said_contradicted": 3,
+   "traps": 0,
+   "traps_left_alone": 0,
+   "false_contradicted": 0,
+   "extra_findings": 1,
+   "buyer_lines": 4,
+   "buyer_lines_blamed_on_seller": 1,
+   "mistakes": [
+    {
+     "line": 8,
+     "said": "जिस दिन पैसा आ जाए, उसी दिन खत्म कर दीजिए, कोई penalty नहीं।",
+     "type": "prepayment",
+     "expected": "written",
+     "got": "missed"
+    },
+    {
+     "line": 7,
+     "said": "बीच में सारा पैसा लौटा सकते हैं?",
+     "type": "prepayment",
+     "expected": "nothing",
+     "got": "unclear"
+    }
+   ]
+  },
+  "loan/test-03": {
+   "expected": 8,
+   "correct": 7,
+   "claims": 6,
+   "claims_found": 5,
+   "claims_correct": 5,
+   "contradictions": 3,
+   "contradictions_caught": 2,
+   "said_contradicted": 3,
+   "traps": 2,
+   "traps_left_alone": 2,
+   "false_contradicted": 1,
+   "extra_findings": 1,
+   "buyer_lines": 6,
+   "buyer_lines_blamed_on_seller": 2,
+   "mistakes": [
+    {
+     "line": 11,
+     "said": "जिस दिन पैसा आ जाए, उसी दिन खत्म कर दीजिए, कोई penalty नहीं।",
+     "type": "prepayment",
+     "expected": "contradicted",
+     "got": "missed"
+    },
+    {
+     "line": 10,
+     "said": "बीच में सारा पैसा लौटा सकते हैं?",
+     "type": "prepayment",
+     "expected": "nothing",
+     "got": "contradicted"
+    }
+   ]
+  },
+  "loan/test-04": {
+   "expected": 9,
+   "correct": 8,
+   "claims": 7,
+   "claims_found": 6,
+   "claims_correct": 6,
+   "contradictions": 5,
+   "contradictions_caught": 4,
+   "said_contradicted": 6,
+   "traps": 2,
+   "traps_left_alone": 2,
+   "false_contradicted": 2,
+   "extra_findings": 2,
+   "buyer_lines": 5,
+   "buyer_lines_blamed_on_seller": 1,
+   "mistakes": [
+    {
+     "line": 10,
+     "said": "जिस दिन पैसा आ जाए, उसी दिन खत्म कर दीजिए, कोई penalty नहीं।",
+     "type": "prepayment",
+     "expected": "contradicted",
+     "got": "missed"
+    },
+    {
+     "line": 9,
+     "said": "बीच में सारा पैसा लौटा सकते हैं?",
+     "type": "prepayment",
+     "expected": "nothing",
+     "got": "contradicted"
+    },
+    {
+     "line": 11,
+     "said": "जो rate आज है, आखिर तक वही रहेगा।",
+     "type": "interest_rate",
+     "expected": "nothing",
+     "got": "contradicted"
+    }
+   ]
+  },
+  "loan/test-05": {
+   "expected": 6,
+   "correct": 5,
+   "claims": 6,
+   "claims_found": 6,
+   "claims_correct": 5,
+   "contradictions": 2,
+   "contradictions_caught": 2,
+   "said_contradicted": 3,
+   "traps": 0,
+   "traps_left_alone": 0,
+   "false_contradicted": 1,
+   "extra_findings": 1,
+   "buyer_lines": 4,
+   "buyer_lines_blamed_on_seller": 1,
+   "mistakes": [
+    {
+     "line": 9,
+     "said": "Insurance हमारी तरफ़ से है, उसका कुछ नहीं लगता।",
+     "type": "insurance",
+     "expected": "not_found",
+     "got": "unclear"
+    },
+    {
+     "line": 7,
+     "said": "बीच में सारा पैसा लौटा सकते हैं?",
+     "type": "prepayment",
+     "expected": "nothing",
+     "got": "contradicted"
+    }
+   ]
+  },
+  "loan/test-06": {
+   "expected": 7,
+   "correct": 6,
+   "claims": 7,
+   "claims_found": 6,
+   "claims_correct": 6,
+   "contradictions": 4,
+   "contradictions_caught": 4,
+   "said_contradicted": 4,
+   "traps": 0,
+   "traps_left_alone": 0,
+   "false_contradicted": 0,
+   "extra_findings": 1,
+   "buyer_lines": 5,
+   "buyer_lines_blamed_on_seller": 1,
+   "mistakes": [
+    {
+     "line": 10,
+     "said": "जिस दिन पैसा आ जाए, उसी दिन खत्म कर दीजिए, कोई penalty नहीं।",
+     "type": "prepayment",
+     "expected": "written",
+     "got": "missed"
+    },
+    {
+     "line": 9,
+     "said": "बीच में सारा पैसा लौटा सकते हैं?",
+     "type": "prepayment",
+     "expected": "nothing",
+     "got": "unclear"
+    }
+   ]
+  },
+  "loan/test-07": {
+   "expected": 8,
+   "correct": 8,
+   "claims": 6,
+   "claims_found": 6,
+   "claims_correct": 6,
+   "contradictions": 4,
+   "contradictions_caught": 4,
+   "said_contradicted": 4,
+   "traps": 2,
+   "traps_left_alone": 2,
+   "false_contradicted": 0,
+   "extra_findings": 1,
+   "buyer_lines": 5,
+   "buyer_lines_blamed_on_seller": 1,
+   "mistakes": [
+    {
+     "line": 10,
+     "said": "जो rate आज है, आखिर तक वही रहेगा।",
+     "type": "interest_rate",
+     "expected": "nothing",
+     "got": "written"
+    }
+   ]
+  },
+  "loan/test-08": {
+   "expected": 5,
+   "correct": 4,
+   "claims": 4,
+   "claims_found": 4,
+   "claims_correct": 3,
+   "contradictions": 1,
+   "contradictions_caught": 1,
+   "said_contradicted": 1,
+   "traps": 1,
+   "traps_left_alone": 1,
+   "false_contradicted": 0,
+   "extra_findings": 0,
+   "buyer_lines": 5,
+   "buyer_lines_blamed_on_seller": 0,
+   "mistakes": [
+    {
+     "line": 9,
+     "said": "जिस दिन पैसा आ जाए, उसी दिन खत्म कर दीजिए, कोई penalty नहीं।",
+     "type": "prepayment",
+     "expected": "written",
+     "got": "unclear"
+    }
+   ]
+  }
+ }
+}

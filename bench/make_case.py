@@ -34,7 +34,7 @@ def make_policy(policy: dict, path: Path) -> None:
         Paragraph(policy["subtitle"], styles["Normal"]),
         Paragraph("FICTIONAL DOCUMENT, made for testing software. Not a real product.", styles["Italic"]),
         Spacer(1, 14),
-        Paragraph("Policy schedule", styles["Heading2"]),
+        Paragraph(policy.get("schedule_title", "Policy schedule"), styles["Heading2"]),
         Table(policy["schedule"], hAlign="LEFT", style=TableStyle([("GRID", (0, 0), (-1, -1), 0.5, "grey")])),
         Spacer(1, 10),
     ]

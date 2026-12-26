@@ -217,10 +217,10 @@ const CASE = {
    "time": "0:43",
    "type": "other_cover",
    "topic": "Extra cover",
-   "verdict": "unclear",
-   "headline": "We are not sure. Ask to see it in writing.",
-   "how": "Sarvam Prism was not sure enough either way",
-   "caption": "We found no clause about this, but not firmly enough to say there is none.",
+   "verdict": "not_found",
+   "headline": "Nothing in the policy mentions this.",
+   "how": "Sarvam Prism found the nearest clauses silent on this",
+   "caption": "We read the whole policy and found nothing about this.",
    "passages": [],
    "marks": [],
    "ask": {
@@ -300,7 +300,7 @@ const CASE = {
   },
   {
    "time": "0:03",
-   "who": "Seller",
+   "who": "Buyer",
    "text": "बहुत बढ़िया time है।"
   },
   {

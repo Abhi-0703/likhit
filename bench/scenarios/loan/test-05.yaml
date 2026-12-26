@@ -1,0 +1,76 @@
+# Made by bench/generate_loan.py. `key` is the answer sheet; the engine never reads this file.
+voices:
+  seller: mohit_hi_conversational
+  buyer: chaitra_hi_customer
+script:
+- - seller
+  - आइए जी, आपके लिए loan का एक अच्छा offer निकला है।
+- - buyer
+  - अच्छा, क्या offer है?
+- - seller
+  - साल का byaj बस 12 percent बैठेगा।
+- - buyer
+  - किस्त कितनी बनेगी?
+- - seller
+  - किस्त 14,100 रुपये महीना रहेगी, और 3 साल चलेगी।
+- - seller
+  - आपके हाथ में पूरे 5,00,000 रुपये आएँगे।
+- - buyer
+  - बीच में सारा पैसा लौटा सकते हैं?
+- - seller
+  - पहले 6 महीने तो चलाना पड़ेगा, उसके बाद बंद कर सकते हैं।
+- - seller
+  - Insurance हमारी तरफ़ से है, उसका कुछ नहीं लगता।
+- - buyer
+  - ठीक है, कागज़ दिखाइए।
+key:
+- line: 3
+  type: interest_rate
+  verdict: written
+- line: 5
+  type: emi_amount
+  verdict: contradicted
+- line: 5
+  type: loan_years
+  verdict: written
+- line: 6
+  type: net_amount
+  verdict: contradicted
+- line: 8
+  type: prepayment
+  verdict: written
+- line: 9
+  type: insurance
+  verdict: not_found
+policy:
+  title: Mahua Bank Personal Loan
+  subtitle: Key Facts Statement and main terms.
+  schedule_title: Key facts
+  schedule:
+  - - Borrower
+    - Deepak Sahu
+  - - Loan amount sanctioned
+    - Rs. 5,00,000
+  - - Annual interest rate
+    - 12 percent
+  - - Tenure
+    - 36 months
+  - - Monthly instalment (EMI)
+    - Rs. 16,607
+  - - Processing fee
+    - Rs. 10,000
+  - - Net amount paid to borrower
+    - Rs. 4,90,000
+  - - Foreclosure lock-in
+    - 6 months
+  clauses:
+  - - Interest
+    - Interest starts at 12 percent a year and is reset every quarter in line with an external benchmark, so it can rise.
+  - - Repayment
+    - You repay through 36 equated monthly instalments of Rs. 16,607 each.
+  - - Processing fee
+    - The bank takes a processing fee of Rs. 10,000 out of the sanctioned amount before paying you.
+  - - Prepayment
+    - Prepayment is not allowed until 6 instalments have been paid. Later prepayment attracts a charge of 3 percent.
+  - - Late payment
+    - Delayed instalments attract a penal charge of Rs. 750 each.

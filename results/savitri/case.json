@@ -1,7 +1,7 @@
 {
  "id": "savitri",
  "pack": "insurance",
- "created_at": "2026-12-25T08:07:24+00:00",
+ "created_at": "2026-12-25T20:41:04+00:00",
  "files": {
   "pitch.mp3": "4e44e23f7bdfe7e38f47aa397cd523eafa17f839eb957566383846cca9ad1b39",
   "policy.pdf": "dd0e3707943f12a2b316142eb367530882c5c7678879ee2cb9bd2068434b667c"
@@ -18,7 +18,7 @@
   {
    "id": 2,
    "speaker_id": "0",
-   "role": "seller",
+   "role": "buyer",
    "start": 3.35,
    "end": 4.232,
    "text": "बहुत बढ़िया time है।"
@@ -178,7 +178,6 @@
    "quote": "Madam, FD से अच्छा एक plan है हमारे पास, Amaltas Life का। यह बिल्कुल FD जैसा ही है।",
    "claim_en": "This plan is better than an FD.",
    "also": [
-    "It is just like an FD.",
     "This is exactly like an FD."
    ],
    "type": "product_nature",
@@ -240,7 +239,7 @@
     13
    ],
    "quote": "ऊपर से अगर आपको कुछ हो गया तो family को ₹10,00,000 मिलेंगे।",
-   "claim_en": "If something happens to you, your family will receive 1000000 rupees.",
+   "claim_en": "If you die, your family will receive 1000000 rupees.",
    "also": [],
    "type": "death_benefit",
    "value": 1000000.0,
@@ -291,7 +290,7 @@
     19
    ],
    "quote": "Market अच्छा रहा तो थोड़ा bonus भी मिल सकता है।",
-   "claim_en": "If the market remains good, a small bonus may also be received.",
+   "claim_en": "If the market remains good, you may get some bonus.",
    "also": [],
    "type": "bonus",
    "value": null,
@@ -658,9 +657,9 @@
   },
   {
    "promise_id": 7,
-   "verdict": "unclear",
+   "verdict": "not_found",
    "method": "model",
-   "reason": "We are not sure enough either way. Ask for it in writing.",
+   "reason": "No clause we read mentions this.",
    "clause_ids": [],
    "field_names": [],
    "probability": null

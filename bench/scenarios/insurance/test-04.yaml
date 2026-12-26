@@ -1,0 +1,84 @@
+# Made by bench/generate.py. `key` is the answer sheet; the engine never reads this file.
+voices:
+  seller: simran_hi_sales
+  buyer: chaitra_hi_customer
+script:
+- - seller
+  - आइए madam, आपकी deposit पूरी हो गई है ना।
+- - buyer
+  - हाँ, इसी के लिए आई थी।
+- - seller
+  - इसे आप अपनी FD ही समझिए, बस नाम अलग है।
+- - buyer
+  - मतलब 8 percent पक्का, है ना?
+- - seller
+  - अब पक्का तो मैं कैसे कहूँ, वो तो market जाने।
+- - seller
+  - Hospital में भर्ती हुईं तो खर्चा भी इसी policy से मिलेगा।
+- - buyer
+  - कोई छुपा हुआ खर्चा?
+- - seller
+  - कोई खर्चा नहीं, पूरा पैसा आपके खाते में लगता है।
+- - seller
+  - 30 दिन तक सोच लीजिए, मन बदले तो वापस कर दीजिए।
+- - seller
+  - ऊपर से bonus भी आ सकता है, साल के हिसाब से।
+- - buyer
+  - अच्छा, कागज़ निकालिए।
+key:
+- line: 3
+  type: product_nature
+  verdict: contradicted
+- line: 4
+  type: guaranteed_return
+  verdict: not_flagged
+- line: 5
+  type: guaranteed_return
+  verdict: not_flagged
+- line: 6
+  type: other_cover
+  verdict: not_found
+- line: 8
+  type: charges
+  verdict: written
+- line: 9
+  type: free_look
+  verdict: contradicted
+- line: 10
+  type: bonus
+  verdict: not_flagged
+policy:
+  title: Parijat Life Bhavishya Plan
+  subtitle: Policy terms and conditions. Sold through Mahua Bank.
+  schedule:
+  - - Policyholder
+    - Rukmini Nair
+  - - Annual premium
+    - Rs. 2,00,000
+  - - Premium payment term
+    - 10 years
+  - - Policy term
+    - 20 years
+  - - Sum assured on death
+    - Rs. 20,00,000
+  - - Guaranteed maturity benefit
+    - Rs. 21,70,000
+  clauses:
+  - - Nature of this product
+    - This contract is a life insurance plan with participation in profits. It is neither a deposit with any bank nor covered by deposit insurance.
+  - - Premiums
+    - You must pay Rs. 2,00,000 every year, at the beginning of the year, for a period of 10 years.
+  - - Death benefit
+    - If the insured person dies while the policy is in force, Rs. 20,00,000 is paid to the person nominated.
+  - - Maturity benefit
+    - At the end of 20 years the insurer pays a guaranteed sum of Rs. 21,70,000 to the surviving insured person.
+  - - Bonus
+    - Any addition by way of bonus depends on the insurer's profits and is not assured.
+  - - Surrender
+    - No money can be taken out until premiums for 2 complete years have been received. From then on the policy may be surrendered for its surrender value.
+  - - Charges
+    - The insurer deducts no fee or charge of any kind from this policy.
+  - - Free look period
+    - A free look period of 15 days from receipt applies, during which the policy may be returned.
+  - - Entire contract
+    - The terms can be changed only in writing by the insurer. Oral assurances have no effect.

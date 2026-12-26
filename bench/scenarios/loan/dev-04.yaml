@@ -1,0 +1,87 @@
+# Made by bench/generate_loan.py. `key` is the answer sheet; the engine never reads this file.
+voices:
+  seller: ritu_hi_banking
+  buyer: aarti_hi_customer
+script:
+- - seller
+  - नमस्ते जी, बैठिए। आपका loan का काम आज ही हो जाएगा।
+- - buyer
+  - जी, बताइए।
+- - seller
+  - Rate 9 percent लगेगा, नहीं नहीं, sorry, वो पक्का नहीं है।
+- - buyer
+  - महीने का कितना जाएगा?
+- - seller
+  - हर महीने 5,600 रुपये की EMI, 3 साल तक।
+- - buyer
+  - शुरू में कुछ देना पड़ेगा?
+- - seller
+  - नहीं जी, कोई processing fee नहीं है।
+- - buyer
+  - पहले चुका दूँ तो?
+- - seller
+  - कभी भी बंद कर दीजिए, एक रुपया extra नहीं लगेगा।
+- - seller
+  - Rate पूरा fixed रहेगा, बदलेगा नहीं।
+- - seller
+  - Loan के लिए ये insurance लेना ज़रूरी है।
+- - buyer
+  - ठीक है, form दीजिए।
+key:
+- line: 3
+  type: interest_rate
+  verdict: not_flagged
+- line: 5
+  type: emi_amount
+  verdict: contradicted
+- line: 5
+  type: loan_years
+  verdict: written
+- line: 7
+  type: processing_fee
+  verdict: contradicted
+- line: 9
+  type: prepayment
+  verdict: contradicted
+- line: 10
+  type: rate_type
+  verdict: written
+- line: 11
+  type: insurance
+  verdict: contradicted
+policy:
+  title: Tamarind Bank Personal Loan
+  subtitle: Key Facts Statement and main terms.
+  schedule_title: Key facts
+  schedule:
+  - - Borrower
+    - Salma Sheikh
+  - - Loan amount sanctioned
+    - Rs. 2,00,000
+  - - Annual interest rate
+    - 12 percent
+  - - Tenure
+    - 36 months
+  - - Monthly instalment (EMI)
+    - Rs. 6,643
+  - - Processing fee
+    - Rs. 4,000
+  - - Insurance premium deducted
+    - Rs. 6,000
+  - - Net amount paid to borrower
+    - Rs. 1,90,000
+  - - Foreclosure lock-in
+    - 6 months
+  clauses:
+  - - Interest
+    - The annual interest rate of 12 percent is fixed for the whole tenure.
+  - - Repayment
+    - The loan is repaid in 36 monthly instalments of Rs. 6,643.
+  - - Processing fee
+    - A processing fee of Rs. 4,000 is deducted from the loan amount at disbursal.
+  - - Insurance
+    - A credit life insurance premium of Rs. 6,000 is deducted from the loan amount. The insurance is optional and the borrower may choose any provider.
+  - - Prepayment
+    - The loan cannot be foreclosed in the first 6 months. After that, a foreclosure charge of 4 percent of the outstanding amount applies.
+  - - Late payment
+    - A penal charge of Rs. 500 applies to each instalment paid late.

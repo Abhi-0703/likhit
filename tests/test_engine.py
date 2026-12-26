@@ -46,10 +46,10 @@ def test_numbers_are_read_with_lakh_and_commas():
 
 
 def test_a_number_that_was_not_said_is_ignored():
-    line = Utterance(id=1, speaker_id="0", start=0, end=1, text="साल का ₹10,00,000")
+    line = Utterance(id=1, speaker_id="0", role="seller", start=0, end=1, text="साल का ₹10,00,000")
     claim = dict(confirms_earlier=False, type="premium_amount", claim_en="c", value=100_000, commitment="firm")
 
-    promises, notes = build_promises({1: [claim]}, [line], "0")
+    promises, notes = build_promises({1: [claim]}, [line])
 
     assert promises[0].value is None and promises[0].quote == line.text and notes
 
@@ -96,7 +96,58 @@ def test_one_point_across_two_sentences_is_one_promise():
              for i, t in ((1, "Health cover is free."), (2, "Hospital bills too."))]
     claim = dict(confirms_earlier=False, type="other_cover", claim_en="c", value=None, commitment="firm")
 
-    promises, _ = build_promises({1: [claim], 2: [claim]}, lines, "0")
+    promises, _ = build_promises({1: [claim], 2: [claim]}, lines)
 
     assert [(p.utterance_ids, p.quote) for p in promises] == [([1, 2], "Health cover is free. Hospital bills too.")]
     assert problem_with(promises[0], lines) is None
+
+
+def claim(kind: str, value: float | None) -> dict:
+    return {"confirms_earlier": False, "type": kind, "claim_en": kind, "value": value, "commitment": "firm"}
+
+
+def seller(number: int, text: str) -> Utterance:
+    return Utterance(id=number, speaker_id="0", role="seller", start=number, end=number + 1, text=text)
+
+
+def test_a_claim_borrowed_from_another_line_is_dropped():
+    lines = [seller(1, "return market पर depend करता है।"), seller(2, "family को ₹40,00,000 मिलेंगे।")]
+    found, notes = build_promises({1: [claim("other_cover", 4_000_000)]}, lines)
+
+    assert found == [] and "another line" in notes[0]
+
+
+def test_a_sum_of_money_is_not_a_yearly_return():
+    line = seller(1, "20 साल बाद आपको ₹8,70,000 पक्के मिलेंगे।")
+    found, _ = build_promises({1: [claim("maturity_amount", 870_000), claim("guaranteed_return", 870_000)]}, [line])
+
+    assert [(p.type, p.value) for p in found] == [("maturity_amount", 870_000)]
+
+
+def test_the_buyers_lines_make_no_promises():
+    line = Utterance(id=1, speaker_id="0", role="buyer", start=0, end=1, text="11% पक्का है ना?")
+
+    assert build_promises({1: [claim("guaranteed_return", 11)]}, [line]) == ([], [])
+
+
+def test_taking_a_claim_back_cancels_it():
+    lines = [seller(1, "इसमें 11% guaranteed है।"), seller(2, "नहीं नहीं, sorry, guaranteed नहीं।")]
+    back = {**claim("guaranteed_return", None), "commitment": "retracted"}
+    found, _ = build_promises({1: [claim("guaranteed_return", 11)], 2: [back]}, lines)
+
+    assert [p.commitment for p in found] == ["retracted"]
+
+
+def test_a_lone_word_right_after_a_sentence_stays_with_it():
+    blocks = [{"speaker_id": "0", "start": 0.0, "end": 2.0, "text": "guaranteed नहीं।"},
+              {"speaker_id": "1", "start": 2.1, "end": 2.3, "text": "है।"},
+              {"speaker_id": "1", "start": 3.0, "end": 3.4, "text": "अच्छा।"}]
+
+    assert [u.text for u in split_sentences(blocks, [])] == ["guaranteed नहीं। है।", "अच्छा।"]
+
+
+def test_no_charge_for_closing_early_is_one_point():
+    line = seller(1, "कभी भी बंद कर दीजिए, एक रुपया extra नहीं लगेगा।")
+    found, _ = build_promises({1: [claim("prepayment", 0), claim("charges", None)]}, [line])
+
+    assert [p.type for p in found] == ["prepayment"]

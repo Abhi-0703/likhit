@@ -11,6 +11,8 @@ This is the planned design, written on 25 December 2026 before any code. API det
 5. **The demo needs no server.** It is static files. If every API is down, it still works.
 6. **Agreement types are data.** Insurance and loans are packs: settings, not separate code paths.
 
+Built so far: `packs/insurance.yaml` and `packs/loan.yaml`; `bench/generate.py`, `generate_loan.py`, `make_case.py`, `evaluate.py`, `noise.py`, `compare.py`, `publish.py`; results in `results/eval`, shown by `web/results.html`.
+
 ## 2. Overview
 
 ```mermaid
@@ -25,7 +27,7 @@ flowchart LR
     L --> RT["Saaras realtime<br/>provisional cards"]
     L -->|"full audio when the meeting ends"| STT
     M --> DIC["Dictate"]
-    STT --> ROLE["Confirm the seller"]
+    STT --> ROLE["Decide who said each line"]
     ROLE --> EX["Extract promises<br/>Sarvam 105B"]
     DIC --> EX
     D --> PARSE["Document AI Parse<br/>clauses"]
@@ -121,14 +123,14 @@ Times are in seconds. Money is in whole rupees, stored as integers. Boxes are no
 - Batch is the only Saaras API with speaker separation. It takes up to 2 hours per file. Poll no faster than every 5 seconds.
 - **To test:** whether speaker separation, keyterms and word timestamps work together in one job.
 
-### 6.2 Confirm the seller
-The engine guesses which speaker is the seller, then the user confirms by listening to two short clips. In evaluation there is no user, so we score the guess by itself and report that error separately.
+### 6.2 Who said each line
+The language model reads the whole conversation and picks the seller's lines (`engine/roles.py`). Saaras also separates speakers by voice, but it mixed them up in three of the first five test recordings. `--seller` still overrides with a voice. Planned: the user confirms by listening. Buyer lines blamed on the seller are counted separately in testing.
 
 ### 6.3 Find promises
 - `sarvam-105b`, one call per line of the transcript, with the whole conversation as context and a few worked examples. Output per claim: type, plain-English restatement, value, commitment, and whether it only confirms an earlier claim.
 - JSON mode, checked in code with retries. The worked examples are what matter: on the first case, claims found went from 5 of 10 (strict schema) or 3 of 10 (JSON mode) to 10 of 10 with either format once examples were added.
 - The quote is the transcript line itself, copied by code. A number the model reports is used only if it appears in that line.
-- The seller is the speaker who makes the most claims. Claims of the same kind in neighbouring sentences become one promise, and each phrasing is judged on its own.
+- Claims are listed only for the seller's lines. A claim whose number belongs to another line is dropped. Claims of the same kind in neighbouring sentences become one promise, and each phrasing is judged on its own.
 - Only the seller's `firm` promises can be contradicted. Questions, hedges ("may give up to") and corrected statements are kept but not flagged.
 - If the buyer asks "12% guaranteed?" and the seller says "yes", the promise is the seller's, and it links to both lines.
 
@@ -162,7 +164,7 @@ for each firm promise by the seller:
         ask Prism: supports | contradicts | silent, for each clause
         contradicts, above the threshold  -> contradicted
         supports, above the threshold     -> written
-        all silent, and document complete -> not_found
+        all more likely silent than not, and document complete -> not_found
         otherwise                         -> unclear
 ```
 

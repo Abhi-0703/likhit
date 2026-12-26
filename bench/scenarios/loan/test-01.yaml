@@ -1,0 +1,75 @@
+# Made by bench/generate_loan.py. `key` is the answer sheet; the engine never reads this file.
+voices:
+  seller: mohit_hi_conversational
+  buyer: chaitra_hi_customer
+script:
+- - seller
+  - आइए जी, आपके लिए loan का एक अच्छा offer निकला है।
+- - buyer
+  - अच्छा, क्या offer है?
+- - seller
+  - साल का byaj बस 9 percent बैठेगा।
+- - buyer
+  - किस्त कितनी बनेगी?
+- - seller
+  - किस्त 37,659 रुपये महीना रहेगी, और 2 साल चलेगी।
+- - buyer
+  - कोई fees वगैरह?
+- - seller
+  - File का कोई पैसा नहीं कटेगा।
+- - seller
+  - जो rate आज है, आखिर तक वही रहेगा।
+- - buyer
+  - ठीक है, कागज़ दिखाइए।
+key:
+- line: 3
+  type: interest_rate
+  verdict: contradicted
+- line: 5
+  type: emi_amount
+  verdict: written
+- line: 5
+  type: loan_years
+  verdict: written
+- line: 7
+  type: processing_fee
+  verdict: contradicted
+- line: 8
+  type: rate_type
+  verdict: contradicted
+policy:
+  title: Kachnar Bank Personal Loan
+  subtitle: Key Facts Statement and main terms.
+  schedule_title: Key facts
+  schedule:
+  - - Borrower
+    - Asha Menon
+  - - Loan amount sanctioned
+    - Rs. 8,00,000
+  - - Annual interest rate
+    - 12 percent
+  - - Tenure
+    - 24 months
+  - - Monthly instalment (EMI)
+    - Rs. 37,659
+  - - Processing fee
+    - Rs. 16,000
+  - - Insurance premium deducted
+    - Rs. 24,000
+  - - Net amount paid to borrower
+    - Rs. 7,60,000
+  - - Foreclosure lock-in
+    - 0 months
+  clauses:
+  - - Interest
+    - Interest starts at 12 percent a year and is reset every quarter in line with an external benchmark, so it can rise.
+  - - Repayment
+    - You repay through 24 equated monthly instalments of Rs. 37,659 each.
+  - - Processing fee
+    - The bank takes a processing fee of Rs. 16,000 out of the sanctioned amount before paying you.
+  - - Insurance
+    - An insurance premium of Rs. 24,000 for borrower life cover is taken out of the sanctioned amount. Buying this cover is not a condition of the loan.
+  - - Prepayment
+    - Prepayment is allowed at any time and no charge is made for it.
+  - - Late payment
+    - Delayed instalments attract a penal charge of Rs. 750 each.

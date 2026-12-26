@@ -1,0 +1,88 @@
+# Made by bench/generate_loan.py. `key` is the answer sheet; the engine never reads this file.
+voices:
+  seller: sumit_hi_conversational
+  buyer: chaitra_hi_customer
+script:
+- - seller
+  - आइए जी, आपके लिए loan का एक अच्छा offer निकला है।
+- - buyer
+  - अच्छा, क्या offer है?
+- - buyer
+  - यानी 11 percent ही लगेगा, है ना?
+- - seller
+  - वो तो approval आने पर ही पता चलेगा।
+- - buyer
+  - किस्त कितनी बनेगी?
+- - seller
+  - किस्त 11,634 रुपये महीना रहेगी, और 5 साल चलेगी।
+- - buyer
+  - कोई fees वगैरह?
+- - seller
+  - File का कोई पैसा नहीं कटेगा।
+- - seller
+  - आपके हाथ में पूरे 5,00,000 रुपये आएँगे।
+- - buyer
+  - बीच में सारा पैसा लौटा सकते हैं?
+- - seller
+  - जिस दिन पैसा आ जाए, उसी दिन खत्म कर दीजिए, कोई penalty नहीं।
+- - seller
+  - जो rate आज है, आखिर तक वही रहेगा।
+- - buyer
+  - ठीक है, कागज़ दिखाइए।
+key:
+- line: 3
+  type: interest_rate
+  verdict: not_flagged
+- line: 4
+  type: interest_rate
+  verdict: not_flagged
+- line: 6
+  type: emi_amount
+  verdict: written
+- line: 6
+  type: loan_years
+  verdict: written
+- line: 8
+  type: processing_fee
+  verdict: contradicted
+- line: 9
+  type: net_amount
+  verdict: contradicted
+- line: 11
+  type: prepayment
+  verdict: contradicted
+- line: 12
+  type: rate_type
+  verdict: written
+policy:
+  title: Mahua Bank Personal Loan
+  subtitle: Key Facts Statement and main terms.
+  schedule_title: Key facts
+  schedule:
+  - - Borrower
+    - Gurpreet Kaur
+  - - Loan amount sanctioned
+    - Rs. 5,00,000
+  - - Annual interest rate
+    - 14 percent
+  - - Tenure
+    - 60 months
+  - - Monthly instalment (EMI)
+    - Rs. 11,634
+  - - Processing fee
+    - Rs. 10,000
+  - - Net amount paid to borrower
+    - Rs. 4,90,000
+  - - Foreclosure lock-in
+    - 6 months
+  clauses:
+  - - Interest
+    - Interest is charged at 14 percent a year. This rate does not change during the loan.
+  - - Repayment
+    - You repay through 60 equated monthly instalments of Rs. 11,634 each.
+  - - Processing fee
+    - The bank takes a processing fee of Rs. 10,000 out of the sanctioned amount before paying you.
+  - - Prepayment
+    - Prepayment is not allowed until 6 instalments have been paid. Later prepayment attracts a charge of 3 percent.
+  - - Late payment
+    - Delayed instalments attract a penal charge of Rs. 750 each.

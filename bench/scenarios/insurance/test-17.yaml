@@ -1,0 +1,85 @@
+# Made by bench/generate.py. `key` is the answer sheet; the engine never reads this file.
+voices:
+  seller: simran_hi_sales
+  buyer: chaitra_hi_customer
+script:
+- - seller
+  - आइए madam, आपकी deposit पूरी हो गई है ना।
+- - buyer
+  - हाँ, इसी के लिए आई थी।
+- - seller
+  - साल का 10 percent तो आपका बंधा हुआ है।
+- - buyer
+  - लिखा हुआ मिलेगा?
+- - seller
+  - बिल्कुल, आप बेफ़िक्र रहिए।
+- - buyer
+  - और अचानक ज़रूरत पड़ गई तो?
+- - seller
+  - पैसा आपका है, किसी भी महीने वापस ले सकती हैं।
+- - buyer
+  - किस्त कितनी बनेगी?
+- - seller
+  - हर साल 75,000 रुपये देने हैं, बस 3 साल।
+- - seller
+  - भगवान न करे कुछ हो जाए, तो घरवालों को 15,00,000 रुपये।
+- - seller
+  - Hospital में भर्ती हुईं तो खर्चा भी इसी policy से मिलेगा।
+- - buyer
+  - अच्छा, कागज़ निकालिए।
+key:
+- line: 3
+  type: guaranteed_return
+  verdict: contradicted
+- line: 7
+  type: withdrawal
+  verdict: contradicted
+- line: 9
+  type: premium_amount
+  verdict: written
+- line: 9
+  type: premium_term
+  verdict: contradicted
+- line: 10
+  type: death_benefit
+  verdict: contradicted
+- line: 11
+  type: other_cover
+  verdict: contradicted
+policy:
+  title: Semal Life Bhavishya Plan
+  subtitle: Policy terms and conditions. Sold through Kachnar Bank.
+  schedule:
+  - - Policyholder
+    - Lakshmi Iyer
+  - - Annual premium
+    - Rs. 75,000
+  - - Premium payment term
+    - 10 years
+  - - Policy term
+    - 20 years
+  - - Sum assured on death
+    - Rs. 7,50,000
+  - - Guaranteed maturity benefit
+    - Rs. 8,55,000
+  clauses:
+  - - Nature of this product
+    - This contract is a life insurance plan with participation in profits. It is neither a deposit with any bank nor covered by deposit insurance.
+  - - Premiums
+    - You must pay Rs. 75,000 every year, at the beginning of the year, for a period of 10 years.
+  - - Death benefit
+    - If the insured person dies while the policy is in force, Rs. 7,50,000 is paid to the person nominated.
+  - - Maturity benefit
+    - At the end of 20 years the insurer pays a guaranteed sum of Rs. 8,55,000 to the surviving insured person.
+  - - Bonus
+    - Any addition by way of bonus depends on the insurer's profits and is not assured.
+  - - Surrender
+    - No money can be taken out until premiums for 3 complete years have been received. From then on the policy may be surrendered for its surrender value.
+  - - Charges
+    - Every policy year, Rs. 900 is taken from the policy towards administration.
+  - - Scope of cover
+    - Cover under this plan is limited to death. Medical and hospitalisation expenses are excluded.
+  - - Free look period
+    - A free look period of 30 days from receipt applies, during which the policy may be returned.
+  - - Entire contract
+    - The terms can be changed only in writing by the insurer. Oral assurances have no effect.

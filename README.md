@@ -29,6 +29,7 @@ recording -> who said what -> promises -> compared with the policy -> case.json
 |---|---|
 | Transcribe, with the two speakers separated and every word timed | Saaras (batch) |
 | Read the policy into clauses with their place on the page, and pull out key numbers | Document AI: Parse and Extract |
+| Decide which lines the seller said, from the words | Sarvam 105B |
 | Find the seller's claims, one line at a time | Sarvam 105B |
 | Pick the clauses most likely to matter | EmbeddingGemma 2 on Token Factory |
 | Decide whether a clause supports, contradicts or ignores a claim | Sarvam Prism |
@@ -36,7 +37,7 @@ recording -> who said what -> promises -> compared with the policy -> case.json
 
 Numbers and dates are settled by plain code, not by a model. Quotes are copied from the transcript by code, so a model cannot reword what was said. When Likhit is not sure, it says **unclear**.
 
-## Result on the first case
+## Result on the demo case
 
 A fictional one-minute conversation in Hindi and English, and a fictional two-page policy. The expected answers are in [bench/scenarios/savitri.yaml](bench/scenarios/savitri.yaml), and the engine cannot read them.
 
@@ -47,12 +48,70 @@ A fictional one-minute conversation in Hindi and English, and a fictional two-pa
 | Withdraw all of it whenever you like | Contradicted |
 | One lakh a year, for five years only | Written |
 | Ten lakh to your family | Written |
-| Free health cover, hospital bills included | Unclear (the policy never mentions it, so "not found" was expected) |
+| Free health cover, hospital bills included | Not found: the policy never mentions it |
 | No charges | Contradicted |
 | Return it within 30 days | Written |
 | You may get a bonus | Not flagged: it was a "may", not a promise |
 
-**9 of 10 expected results.** This is the single case Likhit was developed against, with clean generated voices. It shows the pipeline works, not how accurate it is. Testing on unseen conversations and noisy audio comes next.
+**10 of 10 expected results.** Likhit was built against this case, so this shows the steps work together, not how accurate it is.
+
+## Result on 20 conversations it had not seen
+
+`bench/generate.py` makes sales talks, policies and answer keys together, voiced with Bulbul. Eight are for improving the engine. Twenty were held back and run once, on 26 December, with no change to the engine afterwards.
+
+| Measure | Held-back result |
+|---|---|
+| Promises found | 108 of 119 (91%) |
+| Right verdict | 92 of 119 (77%) |
+| Contradictions caught | 48 of 66 (73%) |
+| "Contradicted" verdicts that were right | 48 of 53 (91%) |
+| Traps left alone (the buyer says it, the seller hedges or takes it back) | 22 of 23 |
+| Buyer lines taken as the seller's | 6 of 92 |
+
+Where it fails:
+
+- **The seller's lines taken as the buyer's.** This caused 9 of the 11 missed promises.
+- **"Think of it as your FD."** All 10 times this came out unclear instead of contradicted.
+- **Taking a claim back** in the same breath can still be flagged.
+
+The twenty talks share sentence templates, so one weakness repeats many times. The scripts were written by the author of the engine, the voices are generated and nobody talks over anybody. Treat the numbers as an upper bound for this stage, not as accuracy on real sales calls. Full results: [results/eval/insurance-test.json](results/eval/insurance-test.json). The eight practice cases scored 46 of 46, which mostly shows they were tuned on.
+
+## Loans
+
+`packs/loan.yaml` checks a bank's personal loan against its Key Facts Statement: interest rate, instalment, fee, the money that actually reaches you, closing early and insurance sold with it. Code also works out what the loan really costs a year once the fee and insurance are taken out. On 8 held-back conversations: 42 of 46 promises found, 40 of 46 right, 23 of 28 "contradicted" verdicts right. The website's demo case is still insurance only.
+
+## Noise, and why Prism judges
+
+Six held-back insurance talks, with a steady rumble added:
+
+| | No added noise | 10 dB | 5 dB |
+|---|---|---|---|
+| Right verdict | 25 of 33 | 25 of 33 | 27 of 33 |
+| Wrong accusations | 1 | 2 | 2 |
+| Findings nobody asked for | 3 | 10 | 6 |
+
+This is a small set and a simple kind of noise. It does not show how a real branch sounds.
+
+The same 20 insurance talks, changing only who judges the promises that code cannot settle:
+
+| Judge | Right verdict | False promises caught | Wrong accusations |
+|---|---|---|---|
+| Sarvam Prism | 92 of 119 | 48 of 66 | 5 |
+| Sarvam 105B alone | 103 of 119 | 58 of 66 | 14 |
+| Keyword matching | 73 of 119 | 35 of 66 | 4 |
+
+The language model alone is right more often but accuses wrongly almost three times as often. A wrong accusation is the worst thing Likhit can do, so Prism judges.
+
+To run it all yourself (needs ffmpeg, and costs credits the first time):
+
+```bash
+.venv/bin/python -m bench.evaluate test
+.venv/bin/python -m bench.evaluate test --kind loan
+.venv/bin/python -m bench.evaluate test --limit 6 --snr 10
+.venv/bin/python -m bench.evaluate test --limit 6 --snr 5
+.venv/bin/python -m bench.compare
+.venv/bin/python -m bench.publish
+```
 
 ## Run it
 
@@ -84,7 +143,7 @@ To rebuild the website's data after a new run (a test fails if you forget):
 
 ## Limits
 
-Likhit is not legal or financial advice. It handles Hindi-English insurance conversations between two people. All people, companies and documents in this repo are fictional.
+Likhit is not legal or financial advice. It handles Hindi-English conversations between two people about life insurance or a personal loan. All people, companies and documents in this repo are fictional.
 
 ## License
 

@@ -1,0 +1,94 @@
+# What Likhit looks for in one kind of agreement: a personal loan from a bank.
+
+name: loan
+language: hi-IN
+
+keyterms: [loan, EMI, interest, processing fee, insurance, foreclosure, tenure, fixed, floating, KFS]
+
+promise_types:
+  interest_rate: The yearly interest rate said, in percent
+  emi_amount: The monthly instalment, in rupees
+  loan_years: For how many years the loan runs
+  processing_fee: The fee for giving the loan. The value is the amount in rupees, 0 if said there is none
+  net_amount: How much money will actually reach the borrower, in rupees
+  prepayment: Closing the loan early, including what it costs to do so. The value is the number of months to wait, 0 for any time
+  rate_type: Whether the interest rate stays the same or can change
+  insurance: Insurance or cover sold along with the loan, and whether it is free or compulsory
+  charges: Any other fee, penalty or deduction. Not the cost of closing early, which is prepayment
+  other: Any other promise about money or terms
+
+# Worked examples shown to the model, worded differently from the test conversations.
+examples:
+  - line: "हर महीने बस 4000 की EMI, 6 साल तक।"
+    claims:
+      - {type: emi_amount, claim_en: "The monthly instalment is 4000 rupees.", value: 4000}
+      - {type: loan_years, claim_en: "The loan runs for 6 years.", value: 6}
+  - line: "Sir, file charge एक पैसा भी नहीं लगेगा।"
+    claims:
+      - {type: processing_fee, claim_en: "There is no processing fee.", value: 0}
+  - line: "छह महीने के बाद जब मन करे loan बंद कर दीजिए।"
+    claims:
+      - {type: prepayment, claim_en: "You can close the loan any time after six months.", value: 6}
+  - line: "पहले निपटाना हो तो भी कोई penalty नहीं देनी पड़ेगी।"
+    claims:
+      - {type: prepayment, claim_en: "There is no penalty for closing the loan early.", value: 0}
+  - line: "नहीं, माफ़ कीजिए, वो rate वाली बात मैं वापस लेता हूँ।"
+    claims:
+      - {type: interest_rate, claim_en: "I take back what I said about the rate.", commitment: retracted}
+  - line: "आज आपके लिए बढ़िया offer लाया हूँ।"
+    claims: []
+  - line: "आइए बैठिए, पानी लेंगे?"
+    claims: []
+
+# Numbers to read from the document.
+fields:
+  loan_amount: The loan amount sanctioned, in rupees
+  annual_interest_rate: The yearly interest rate, in percent
+  tenure_months: The length of the loan, in months
+  monthly_instalment: The amount of each monthly instalment (EMI), in rupees
+  processing_fee: The processing fee, in rupees. 0 if there is none
+  insurance_premium: The insurance premium taken out of the loan, in rupees. 0 if there is none
+  net_amount_paid: The net amount actually paid to the borrower, in rupees
+  foreclosure_lock_in_months: The number of months during which the loan cannot be closed early. 0 if it can be closed at any time
+
+wording:
+  topics:
+    interest_rate: Interest rate
+    emi_amount: Monthly instalment
+    loan_years: Length of the loan
+    processing_fee: Processing fee
+    net_amount: Money you receive
+    prepayment: Closing early
+    rate_type: Fixed or changing rate
+    insurance: Insurance with the loan
+    charges: Charges
+    other: Another promise
+
+  headlines:
+    interest_rate.contradicted: "The interest rate written is not {value}%."
+    emi_amount.contradicted: "The monthly instalment written is not {money}."
+    processing_fee.contradicted: "The processing fee written is different."
+    net_amount.contradicted: "Less than {money} reaches you."
+    prepayment.contradicted: "You cannot close the loan the way you were told."
+    insurance.contradicted: "The document says something else about the insurance."
+    contradicted: "The loan papers say otherwise."
+    written: "The loan papers say this."
+    not_found: "Nothing in the loan papers mentions this."
+    unclear: "We are not sure. Ask to see it in writing."
+
+  questions:
+    interest_rate:
+      hi: "Key Facts Statement में सालाना rate कितना लिखा है? दिखाइए।"
+      en: "What yearly rate is written in the Key Facts Statement? Show me."
+    net_amount:
+      hi: "मेरे account में असल में कितने रुपये आएँगे?"
+      en: "How many rupees will actually reach my account?"
+    prepayment:
+      hi: "अगर loan पहले बंद करूँ, तो कब कर सकते हैं और कितना लगेगा?"
+      en: "If I close the loan early, when can I, and what does it cost?"
+    insurance:
+      hi: "क्या यह insurance लेना ज़रूरी है? न लूँ तो क्या होगा?"
+      en: "Must I take this insurance? What happens if I do not?"
+    default:
+      hi: "यह loan papers में कहाँ लिखा है? दिखाइए।"
+      en: "Where is this written in the loan papers? Show me."

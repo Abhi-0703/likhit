@@ -1,0 +1,90 @@
+# Made by bench/generate_loan.py. `key` is the answer sheet; the engine never reads this file.
+voices:
+  seller: sumit_hi_conversational
+  buyer: aparna_hi_customer
+script:
+- - seller
+  - आइए जी, आपके लिए loan का एक अच्छा offer निकला है।
+- - buyer
+  - अच्छा, क्या offer है?
+- - buyer
+  - यानी 13 percent ही लगेगा, है ना?
+- - seller
+  - वो तो approval आने पर ही पता चलेगा।
+- - buyer
+  - किस्त कितनी बनेगी?
+- - seller
+  - किस्त 8,300 रुपये महीना रहेगी, और 2 साल चलेगी।
+- - buyer
+  - कोई fees वगैरह?
+- - seller
+  - File का कोई पैसा नहीं कटेगा।
+- - seller
+  - आपके हाथ में पूरे 2,00,000 रुपये आएँगे।
+- - seller
+  - जो rate आज है, आखिर तक वही रहेगा।
+- - seller
+  - Insurance हमारी तरफ़ से है, उसका कुछ नहीं लगता।
+- - buyer
+  - ठीक है, कागज़ दिखाइए।
+key:
+- line: 3
+  type: interest_rate
+  verdict: not_flagged
+- line: 4
+  type: interest_rate
+  verdict: not_flagged
+- line: 6
+  type: emi_amount
+  verdict: contradicted
+- line: 6
+  type: loan_years
+  verdict: written
+- line: 8
+  type: processing_fee
+  verdict: contradicted
+- line: 9
+  type: net_amount
+  verdict: contradicted
+- line: 10
+  type: rate_type
+  verdict: written
+- line: 11
+  type: insurance
+  verdict: contradicted
+policy:
+  title: Amrood Bank Personal Loan
+  subtitle: Key Facts Statement and main terms.
+  schedule_title: Key facts
+  schedule:
+  - - Borrower
+    - Gurpreet Kaur
+  - - Loan amount sanctioned
+    - Rs. 2,00,000
+  - - Annual interest rate
+    - 16 percent
+  - - Tenure
+    - 24 months
+  - - Monthly instalment (EMI)
+    - Rs. 9,793
+  - - Processing fee
+    - Rs. 4,000
+  - - Insurance premium deducted
+    - Rs. 6,000
+  - - Net amount paid to borrower
+    - Rs. 1,90,000
+  - - Foreclosure lock-in
+    - 0 months
+  clauses:
+  - - Interest
+    - Interest is charged at 16 percent a year. This rate does not change during the loan.
+  - - Repayment
+    - You repay through 24 equated monthly instalments of Rs. 9,793 each.
+  - - Processing fee
+    - The bank takes a processing fee of Rs. 4,000 out of the sanctioned amount before paying you.
+  - - Insurance
+    - An insurance premium of Rs. 6,000 for borrower life cover is taken out of the sanctioned amount. Buying this cover is not a condition of the loan.
+  - - Prepayment
+    - Prepayment is allowed at any time and no charge is made for it.
+  - - Late payment
+    - Delayed instalments attract a penal charge of Rs. 750 each.

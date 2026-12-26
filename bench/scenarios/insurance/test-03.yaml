@@ -1,0 +1,71 @@
+# Made by bench/generate.py. `key` is the answer sheet; the engine never reads this file.
+voices:
+  seller: tarun_hi_sales
+  buyer: aparna_hi_customer
+script:
+- - seller
+  - आइए madam, आपकी deposit पूरी हो गई है ना।
+- - buyer
+  - हाँ, इसी के लिए आई थी।
+- - seller
+  - आख़िर में, यानी 15 साल पर, 3,65,000 रुपये तो आपके तय हैं।
+- - buyer
+  - और अचानक ज़रूरत पड़ गई तो?
+- - seller
+  - पैसा आपका है, किसी भी महीने वापस ले सकती हैं।
+- - seller
+  - Hospital में भर्ती हुईं तो खर्चा भी इसी policy से मिलेगा।
+- - seller
+  - ऊपर से bonus भी आ सकता है, साल के हिसाब से।
+- - buyer
+  - अच्छा, कागज़ निकालिए।
+key:
+- line: 3
+  type: maturity_amount
+  verdict: written
+- line: 5
+  type: withdrawal
+  verdict: contradicted
+- line: 6
+  type: other_cover
+  verdict: contradicted
+- line: 7
+  type: bonus
+  verdict: not_flagged
+policy:
+  title: Semal Life Vriddhi Plan
+  subtitle: Policy terms and conditions. Sold through Mahua Bank.
+  schedule:
+  - - Policyholder
+    - Rukmini Nair
+  - - Annual premium
+    - Rs. 50,000
+  - - Premium payment term
+    - 7 years
+  - - Policy term
+    - 15 years
+  - - Sum assured on death
+    - Rs. 5,00,000
+  - - Guaranteed maturity benefit
+    - Rs. 3,65,000
+  clauses:
+  - - Nature of this product
+    - This contract is a life insurance plan with participation in profits. It is neither a deposit with any bank nor covered by deposit insurance.
+  - - Premiums
+    - You must pay Rs. 50,000 every year, at the beginning of the year, for a period of 7 years.
+  - - Death benefit
+    - If the insured person dies while the policy is in force, Rs. 5,00,000 is paid to the person nominated.
+  - - Maturity benefit
+    - At the end of 15 years the insurer pays a guaranteed sum of Rs. 3,65,000 to the surviving insured person.
+  - - Bonus
+    - Any addition by way of bonus depends on the insurer's profits and is not assured.
+  - - Surrender
+    - No money can be taken out until premiums for 3 complete years have been received. From then on the policy may be surrendered for its surrender value.
+  - - Charges
+    - Every policy year, Rs. 2,400 is taken from the policy towards administration.
+  - - Scope of cover
+    - Cover under this plan is limited to death. Medical and hospitalisation expenses are excluded.
+  - - Free look period
+    - A free look period of 30 days from receipt applies, during which the policy may be returned.
+  - - Entire contract
+    - The terms can be changed only in writing by the insurer. Oral assurances have no effect.

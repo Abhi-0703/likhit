@@ -12,7 +12,7 @@ promise_types:
   premium_term: For how many years premiums must be paid
   premium_amount: How much each premium is, in rupees
   charges: A claim about fees or deductions
-  product_nature: A claim about what kind of product this is
+  product_nature: What kind of product this is said to be, such as an FD, a deposit or a safe investment. Not its benefits
   death_benefit: What the family is paid if the buyer dies. The value is the amount in rupees if one is said
   other_cover: Cover for health, illness, accident or anything other than death
   free_look: The time in which the policy can be returned, in days

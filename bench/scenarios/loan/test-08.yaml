@@ -1,0 +1,73 @@
+# Made by bench/generate_loan.py. `key` is the answer sheet; the engine never reads this file.
+voices:
+  seller: sanchita_hi_banking
+  buyer: aparna_hi_customer
+script:
+- - seller
+  - आइए जी, आपके लिए loan का एक अच्छा offer निकला है।
+- - buyer
+  - अच्छा, क्या offer है?
+- - seller
+  - Byaj 11 percent रहेगा, अरे माफ़ कीजिए, अभी तय नहीं है।
+- - buyer
+  - किस्त कितनी बनेगी?
+- - seller
+  - किस्त 14,404 रुपये महीना रहेगी, और 2 साल चलेगी।
+- - buyer
+  - कोई fees वगैरह?
+- - seller
+  - File का कोई पैसा नहीं कटेगा।
+- - buyer
+  - बीच में सारा पैसा लौटा सकते हैं?
+- - seller
+  - जिस दिन पैसा आ जाए, उसी दिन खत्म कर दीजिए, कोई penalty नहीं।
+- - buyer
+  - ठीक है, कागज़ दिखाइए।
+key:
+- line: 3
+  type: interest_rate
+  verdict: not_flagged
+- line: 5
+  type: emi_amount
+  verdict: written
+- line: 5
+  type: loan_years
+  verdict: written
+- line: 7
+  type: processing_fee
+  verdict: contradicted
+- line: 9
+  type: prepayment
+  verdict: written
+policy:
+  title: Amrood Bank Personal Loan
+  subtitle: Key Facts Statement and main terms.
+  schedule_title: Key facts
+  schedule:
+  - - Borrower
+    - Gurpreet Kaur
+  - - Loan amount sanctioned
+    - Rs. 3,00,000
+  - - Annual interest rate
+    - 14 percent
+  - - Tenure
+    - 24 months
+  - - Monthly instalment (EMI)
+    - Rs. 14,404
+  - - Processing fee
+    - Rs. 6,000
+  - - Net amount paid to borrower
+    - Rs. 2,94,000
+  - - Foreclosure lock-in
+    - 0 months
+  clauses:
+  - - Interest
+    - Interest is charged at 14 percent a year. This rate does not change during the loan.
+  - - Repayment
+    - You repay through 24 equated monthly instalments of Rs. 14,404 each.
+  - - Processing fee
+    - The bank takes a processing fee of Rs. 6,000 out of the sanctioned amount before paying you.
+  - - Prepayment
+    - Prepayment is allowed at any time and no charge is made for it.
+  - - Late payment
+    - Delayed instalments attract a penal charge of Rs. 750 each.

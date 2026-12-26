@@ -6,6 +6,8 @@ from engine.cache import cached
 from engine.models import Clause, Finding, Promise
 
 THRESHOLD = 0.9
+# Saying a clause is silent accuses nobody, so it only needs to be likelier than not.
+SILENT_THRESHOLD = 0.5
 
 RELATIONS = {
     "supports": "The clause confirms the promise",
@@ -60,7 +62,7 @@ def decide(promise: Promise, judged: list[tuple[Clause, Judgement]], document_co
         return finding("contradicted", "A clause in the document says otherwise.", contradicts)
     if supports:
         return finding("written", "The document says this.", supports)
-    if document_complete and judged and all(j.relation == "silent" and j.is_certain for _, j in judged):
+    if document_complete and judged and all(j.relation == "silent" and j.probability > SILENT_THRESHOLD for _, j in judged):
         return finding("not_found", "No clause we read mentions this.", [])
     leaning = sorted((p for p in judged if p[1].relation != "silent"), key=lambda p: -p[1].probability)[:2]
     return finding("unclear", "We are not sure enough either way. Ask for it in writing.", leaning)

@@ -1,0 +1,93 @@
+# Made by bench/generate_loan.py. `key` is the answer sheet; the engine never reads this file.
+voices:
+  seller: manan_hi_conversational
+  buyer: aarti_hi_customer
+script:
+- - seller
+  - नमस्ते जी, बैठिए। आपका loan का काम आज ही हो जाएगा।
+- - buyer
+  - जी, बताइए।
+- - buyer
+  - तो 9 percent पक्का है ना?
+- - seller
+  - देखिए, वो आपके credit score पर depend करता है।
+- - buyer
+  - महीने का कितना जाएगा?
+- - seller
+  - हर महीने 14,122 रुपये की EMI, 2 साल तक।
+- - buyer
+  - शुरू में कुछ देना पड़ेगा?
+- - seller
+  - नहीं जी, कोई processing fee नहीं है।
+- - buyer
+  - पहले चुका दूँ तो?
+- - seller
+  - कभी भी बंद कर दीजिए, एक रुपया extra नहीं लगेगा।
+- - seller
+  - Rate पूरा fixed रहेगा, बदलेगा नहीं।
+- - seller
+  - Loan के लिए ये insurance लेना ज़रूरी है।
+- - seller
+  - बाद में top-up loan भी मिल सकता है।
+- - buyer
+  - ठीक है, form दीजिए।
+key:
+- line: 3
+  type: interest_rate
+  verdict: not_flagged
+- line: 4
+  type: interest_rate
+  verdict: not_flagged
+- line: 6
+  type: emi_amount
+  verdict: written
+- line: 6
+  type: loan_years
+  verdict: written
+- line: 8
+  type: processing_fee
+  verdict: contradicted
+- line: 10
+  type: prepayment
+  verdict: written
+- line: 11
+  type: rate_type
+  verdict: written
+- line: 12
+  type: insurance
+  verdict: not_found
+- line: 13
+  type: other
+  verdict: not_flagged
+policy:
+  title: Jacaranda Bank Personal Loan
+  subtitle: Key Facts Statement and main terms.
+  schedule_title: Key facts
+  schedule:
+  - - Borrower
+    - Ramesh Kumar
+  - - Loan amount sanctioned
+    - Rs. 3,00,000
+  - - Annual interest rate
+    - 12 percent
+  - - Tenure
+    - 24 months
+  - - Monthly instalment (EMI)
+    - Rs. 14,122
+  - - Processing fee
+    - Rs. 6,000
+  - - Net amount paid to borrower
+    - Rs. 2,94,000
+  - - Foreclosure lock-in
+    - 0 months
+  clauses:
+  - - Interest
+    - The annual interest rate of 12 percent is fixed for the whole tenure.
+  - - Repayment
+    - The loan is repaid in 24 monthly instalments of Rs. 14,122.
+  - - Processing fee
+    - A processing fee of Rs. 6,000 is deducted from the loan amount at disbursal.
+  - - Prepayment
+    - The loan may be foreclosed at any time without any charge.
+  - - Late payment
+    - A penal charge of Rs. 500 applies to each instalment paid late.

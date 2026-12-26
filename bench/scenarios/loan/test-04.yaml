@@ -1,0 +1,93 @@
+# Made by bench/generate_loan.py. `key` is the answer sheet; the engine never reads this file.
+voices:
+  seller: sanchita_hi_banking
+  buyer: chaitra_hi_customer
+script:
+- - seller
+  - आइए जी, आपके लिए loan का एक अच्छा offer निकला है।
+- - buyer
+  - अच्छा, क्या offer है?
+- - seller
+  - Byaj 11 percent रहेगा, अरे माफ़ कीजिए, अभी तय नहीं है।
+- - buyer
+  - किस्त कितनी बनेगी?
+- - seller
+  - किस्त 8,200 रुपये महीना रहेगी, और 2 साल चलेगी।
+- - buyer
+  - कोई fees वगैरह?
+- - seller
+  - File का कोई पैसा नहीं कटेगा।
+- - seller
+  - आपके हाथ में पूरे 2,00,000 रुपये आएँगे।
+- - buyer
+  - बीच में सारा पैसा लौटा सकते हैं?
+- - seller
+  - जिस दिन पैसा आ जाए, उसी दिन खत्म कर दीजिए, कोई penalty नहीं।
+- - seller
+  - जो rate आज है, आखिर तक वही रहेगा।
+- - seller
+  - बिना insurance के तो loan pass ही नहीं होगा।
+- - seller
+  - आगे चलकर और पैसा भी मिल सकता है।
+- - buyer
+  - ठीक है, कागज़ दिखाइए।
+key:
+- line: 3
+  type: interest_rate
+  verdict: not_flagged
+- line: 5
+  type: emi_amount
+  verdict: contradicted
+- line: 5
+  type: loan_years
+  verdict: written
+- line: 7
+  type: processing_fee
+  verdict: contradicted
+- line: 8
+  type: net_amount
+  verdict: contradicted
+- line: 10
+  type: prepayment
+  verdict: contradicted
+- line: 11
+  type: rate_type
+  verdict: contradicted
+- line: 12
+  type: insurance
+  verdict: not_found
+- line: 13
+  type: other
+  verdict: not_flagged
+policy:
+  title: Amrood Bank Personal Loan
+  subtitle: Key Facts Statement and main terms.
+  schedule_title: Key facts
+  schedule:
+  - - Borrower
+    - Deepak Sahu
+  - - Loan amount sanctioned
+    - Rs. 2,00,000
+  - - Annual interest rate
+    - 14 percent
+  - - Tenure
+    - 24 months
+  - - Monthly instalment (EMI)
+    - Rs. 9,603
+  - - Processing fee
+    - Rs. 4,000
+  - - Net amount paid to borrower
+    - Rs. 1,96,000
+  - - Foreclosure lock-in
+    - 12 months
+  clauses:
+  - - Interest
+    - Interest starts at 14 percent a year and is reset every quarter in line with an external benchmark, so it can rise.
+  - - Repayment
+    - You repay through 24 equated monthly instalments of Rs. 9,603 each.
+  - - Processing fee
+    - The bank takes a processing fee of Rs. 4,000 out of the sanctioned amount before paying you.
+  - - Prepayment
+    - Prepayment is not allowed until 12 instalments have been paid. Later prepayment attracts a charge of 3 percent.
+  - - Late payment
+    - Delayed instalments attract a penal charge of Rs. 750 each.
