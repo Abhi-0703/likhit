@@ -6,7 +6,13 @@ People sign financial agreements because of what a salesperson says, but only wh
 
 The name comes from "लिखित में दो": give it to me in writing.
 
-> **Status:** early build, started 25 December 2026 for the Sarvam Year-End Hackathon. The website shows one prepared case with no server. With the small server running, you can also check your own recording, what you remember, or listen live. It is not online yet. The design is in [architecture.md](architecture.md).
+![A promise of 12% beside the policy's own figures, which work out to 0.38% a year](docs/screenshots/case-12-percent.jpg)
+
+*Savitri, 62, is told "12% guaranteed". The policy's own figures guarantee about 0.38% a year. Savitri, the bank and the insurer are made up.*
+
+[One-page pitch](docs/likhit-pitch.pdf) · [Demo video](docs/likhit-demo.mp4) · [How well it works](#result-on-20-conversations-it-had-not-seen) · [API for a bank](docs/api.md)
+
+> **Status:** a prototype, started 25 December 2026 for the Sarvam Year-End Hackathon. The website shows one prepared case with no server. With the small server running, you can also check your own recording, what you remember, or listen live. It is not online yet. The design is in [architecture.md](architecture.md).
 
 ## See it
 
@@ -17,6 +23,12 @@ python3 -m http.server --directory web 8000
 ```
 
 Then open http://localhost:8000. You can hear each promise, see the clause that answers it, take a short tour, and open an evidence pack with questions to ask and a complaint draft.
+
+| | |
+|---|---|
+| ![The clause about surrender, highlighted](docs/screenshots/case-withdrawal.jpg) "Take it out any time": the clauses say otherwise | ![A promised cover that the policy never mentions](docs/screenshots/case-not-found.jpg) A promised cover the policy never mentions |
+| ![The same result in Hindi](docs/screenshots/case-hindi.jpg) The result in Hindi, which can also be read aloud | ![Paid in, guaranteed back and yearly return](docs/screenshots/money.jpg) The money, worked out in code |
+| ![A complaint draft](docs/screenshots/complaint.jpg) A complaint draft from the contradicted promises only | ![Question cards in live mode](docs/screenshots/live.jpg) Live mode suggests a question to ask |
 
 ## Check your own
 
@@ -135,6 +147,22 @@ To run it all yourself (needs ffmpeg, and costs credits the first time):
 .venv/bin/python -m bench.publish
 ```
 
+## What we learned about Sarvam's APIs
+
+Observed while building, on small made-up tests. None of this is a benchmark.
+
+| Product | What happened | What we did |
+|---|---|---|
+| Saaras batch | Word timestamps, keyterms and speaker separation worked in one job. But it mixed the two voices up in 3 of 5 trial recordings, although the voices differ clearly in pitch | Decide who is selling from the words, with Sarvam 105B, and let the person correct it |
+| Saaras realtime | On our audio the finished text arrived in blocks of about 13 seconds | `silence_duration_ms="300"` (a string in the Python SDK) gave it sentence by sentence |
+| Sarvam 105B | With a strict JSON schema it once wrote four of five required fields, then newlines until it ran out of room | JSON mode, and check the shape in code |
+| Sarvam 105B | Instructions alone often returned no claims from Hindi-English lines | Four worked examples: 3 to 5 of 10 claims found became 10 of 10 on that case |
+| Sarvam 105B | While copying a quote it once turned ₹10,00,000 into ₹10,0000 | Code copies quotes; the model only points at lines |
+| Sarvam Prism | As the judge it was right less often than Sarvam 105B alone (92 against 103 of 119) but accused wrongly far less (5 against 14) | Prism judges, because a wrong accusation is the worst mistake |
+| Sarvam Prism | It rarely said "silent" with very high confidence, even when no clause was relevant | "Not found" needs every nearest clause to be more likely silent than not, in a fully read document |
+| Document AI Extract | A number written in words ("two full years") came back correct, with confidence 0 | Low confidence sends the promise to the model judge |
+| Dictate | Spoken "बारह percent" was written as "12%" | Used for "from memory", where digits are what the checks need |
+
 ## Run it
 
 You need Python 3.12 and a [Sarvam API key](https://indus.sarvam.ai/key-management).
@@ -162,6 +190,15 @@ To rebuild the website's data after a new run (a test fails if you forget):
 ```bash
 .venv/bin/python -m engine.export results/savitri/case.json --demo web/demo.yaml --out web/case-data.js
 ```
+
+## Rebuild the pitch and the video
+
+```bash
+.venv/bin/python -m bench.pitch
+.venv/bin/python -m bench.video
+```
+
+The video needs `ffmpeg` and a Sarvam key, for the voice-over. It uses macOS's Helvetica font.
 
 ## Limits
 

@@ -1,0 +1,146 @@
+# Likhit's API
+
+The website's upload pages use this API, and a bank could too. Start the server:
+
+```bash
+.venv/bin/python -m uvicorn server.app:app --port 8000
+```
+
+A complete client is [examples/bank_check.py](../examples/bank_check.py):
+
+```bash
+.venv/bin/python examples/bank_check.py talk.mp3 policy.pdf --kind insurance
+```
+
+## 1. Send the recording and the document
+
+```bash
+curl -F kind=insurance -F audio=@talk.mp3 -F document=@policy.pdf http://localhost:8000/v1/cases
+```
+
+`kind` is `insurance` or `loan`. The reply comes at once, with status 202:
+
+```json
+{"id": "a-long-random-id"}
+```
+
+## 2. Ask until it is done
+
+```bash
+curl http://localhost:8000/v1/cases/a-long-random-id
+```
+
+`status` goes from `queued` to `working` to `done`, or `failed` with an `error`. A finished case, cut down to one promise from the made-up demo:
+
+```json
+{
+  "status": "done",
+  "step": "Ready",
+  "error": null,
+  "data": {
+    "lines": [
+      {
+        "said": "इसमें आपको 12% guaranteed return मिलेगा हर साल।",
+        "start": 16.215,
+        "end": 24.829,
+        "time": "0:16",
+        "type": "guaranteed_return",
+        "topic": "Yearly return",
+        "verdict": "contradicted",
+        "headline": "About 0.38% a year is guaranteed, not 12%.",
+        "how": "Worked out in code from the figures in the policy",
+        "caption": "Page 1 of the policy, Policy schedule",
+        "passages": [
+          "Policyholder: Savitri Sharma ; Age at entry: 62 years ; Annual premium: Rs. 1,00…"
+        ],
+        "marks": [
+          {
+            "page": 1,
+            "box": [
+              0.13180169286577992,
+              0.27060548779662136,
+              0.4647427173564647,
+              0.28159267410057703
+            ]
+          },
+          {
+            "page": 1,
+            "box": [
+              0.13180169286577992,
+              0.29198595825724455,
+              0.37883293049471534,
+              0.3029731445612003
+            ]
+          },
+          {
+            "page": 1,
+            "box": [
+              0.13180169286577992,
+              0.3133664287178678,
+              0.38817314212106113,
+              0.32435361502182347
+            ]
+          },
+          {
+            "page": 1,
+            "box": [
+              0.13180169286577992,
+              0.35612736963911423,
+              0.4647427173564647,
+              0.36711455594306996
+            ]
+          }
+        ],
+        "ask": {
+          "hi": "12% कहाँ लिखा है? दिखाइए।",
+          "en": "Where is 12% written? Show me."
+        }
+      }
+    ],
+    "figures": {
+      "premium": "₹1,00,000",
+      "premiumYears": 5,
+      "termYears": 15,
+      "paid": "₹5,00,000",
+      "back": "₹5,25,000",
+      "rate": "0.38",
+      "told": "12"
+    }
+  }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `verdict` | `written`, `contradicted`, `not_found` or `unclear` |
+| `said` | The exact words, copied from the transcript |
+| `start`, `end` | Where they are in the recording, in seconds |
+| `marks` | Where to highlight on the document: page, and a box as fractions of the page |
+| `how` | Whether code or a model decided |
+| `ask` | The question to put to the seller, or `null` if the promise is written |
+
+The full reply also holds the transcript, the complaint draft and the files' fingerprints.
+
+## 3. Delete it
+
+```bash
+curl -X DELETE http://localhost:8000/v1/cases/a-long-random-id
+```
+
+Otherwise it is deleted after an hour.
+
+## Other addresses
+
+| Method and path | Purpose |
+|---|---|
+| `POST /v1/memory` | `kind`, `document`, and `text` or a short `audio` clip |
+| `POST /v1/cases/{id}/roles` | `{"seller_lines": [1, 2]}`: correct who said what and check again |
+| `GET /v1/cases/{id}/audio`, `/pages/1.png`, `/speak/0` | The recording, a page of the document, a result read aloud in Hindi |
+| `WS /v1/live` | Send 16 kHz mono 16-bit sound, receive words and questions |
+| `GET /health` | Is it running? |
+
+Errors always look like `{"error": {"code": "...", "message": "..."}}`, with a message a person can act on.
+
+## Before a bank could really use it
+
+This is a prototype. It has **no sign-in or API keys**, so it must not be exposed to the internet as it is. It would need authentication, `https`, a proper job queue, storage rules agreed with the bank, masking of personal details, and testing on real recordings.

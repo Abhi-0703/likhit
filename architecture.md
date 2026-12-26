@@ -63,15 +63,19 @@ Python 3.12 is installed on the development machine as `python3.12`. The default
 ```
 engine/
   models.py          data types, the contract for everything else
-  sarvam/            one small client per product: stt, docai, llm, prism, tts, embed
+  sarvam/            one small client per product: stt, docai, llm, speech, embed
   cache.py           saves API responses by a hash of the request
+  transcript.py      turns the speech result into numbered lines
+  roles.py           decides which lines were the seller's
   promises.py        find promises in the transcript
   document.py        clauses and key values
   retrieve.py        find likely clauses for a promise
-  checks/            exact checks: returns, lock-in, premium term, bundling
+  checks.py          exact checks: returns, lock-in, premium term, bundling
+  returns.py         the yearly-return sum
   judge.py           Prism questions and thresholds
   verify.py          quote and clause verification
   pipeline.py        runs everything, writes case.json
+  first_check.py     the small first script from Stage 1
   letters.py         headlines, question to ask, complaint draft, from fixed templates
   export.py          turns case.json into the file the website reads
 packs/
@@ -84,11 +88,18 @@ server/
   memory.py          the "from memory" way in
   live.py            relays live speech and suggests questions
 web/                 index.html (landing page and case), case-data.js (generated), evidence.html,
-                     check.html, case.html and live.html for your own cases
+                     results.html, and check.html, case.html, live.html for your own cases
 bench/
   scenarios/         scripts and answer keys
-  documents/         generator for fictional policies and loan papers
-  voice.py mix.py run.py evaluate.py probe.py
+  generate*.py       make fictional talks and documents
+  make_case.py       voice a script into a recording, and make its document
+  evaluate.py score.py noise.py compare.py
+                     run the engine on the talks and count what it got right
+  publish.py         turns result files into the numbers the website shows
+  voice_site.py      makes the Hindi read-aloud for the demo
+  pitch.py video.py  make the one-page pitch and the demo video
+examples/            bank_check.py: how a bank would call the API
+docs/                api.md, screenshots, the pitch PDF and the demo video
 results/             scored results used by the website
 tests/
 ```
