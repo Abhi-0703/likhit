@@ -28,7 +28,10 @@
       Hear the promise
       <span class="round" aria-hidden="true"><i class="tri"></i></span>
     </button>
-    <button class="quiet" type="button" id="tour-start">Take the short tour</button>
+    <div class="quiet-row">
+      <button class="quiet" type="button" id="tour-start">Take the short tour</button>
+      <a class="quiet" href="check.html">Check your own</a>
+    </div>
   </div>
 
   <div class="foot">
@@ -67,6 +70,13 @@
       </details>
     </div>
     <article class="written" aria-live="polite">
+      <div class="voice">
+        <div class="choices" role="group" aria-label="Language of the result">
+          <button type="button" data-language="en" aria-pressed="true">English</button>
+          <button type="button" data-language="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+        </div>
+        <button type="button" class="quiet" id="read-aloud">Hear it in Hindi</button>
+      </div>
       <p class="verdict" id="verdict"></p>
       <h3 id="headline"></h3>
       <figure>
@@ -80,7 +90,7 @@
         <figcaption><span id="caption"></span><span class="how-decided" id="how"></span></figcaption>
       </figure>
       <div class="ask" id="ask-box">
-        <p class="small">Before you sign, ask</p>
+        <p class="small" id="ask-label">Before you sign, ask</p>
         <p class="ask-hi" id="ask" lang="hi"></p>
         <p class="ask-en" id="meaning"></p>
       </div>
@@ -121,7 +131,7 @@
     <div><h3>Read</h3><p>It reads the policy or plan you are asked to sign.</p></div>
     <div><h3>Compare</h3><p>It puts each promise beside its clause. Numbers are checked in code, and when it is not sure it says so.</p></div>
   </div>
-  <p class="note">Today it shows one prepared case. Uploading your own comes next.</p>
+  <p class="note">The case above is prepared. You can also <a class="link" href="check.html">check your own recording</a>, or what you remember being told.</p>
 </section>
 
 <section class="section tested" id="tested">
@@ -144,7 +154,7 @@
 
 <section class="closing">
   <h2>Before You Sign,<br>Get It in Writing</h2>
-  <a class="cta" href="#case">Check the case<span class="round" aria-hidden="true"><i class="tri"></i></span></a>
+  <a class="cta" href="check.html">Check your own<span class="round" aria-hidden="true"><i class="tri"></i></span></a>
 </section>
 </main>
 

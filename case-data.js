@@ -9,8 +9,10 @@ const CASE = {
    "time": "0:09",
    "type": "product_nature",
    "topic": "What kind of product it is",
+   "topicHi": "यह किस तरह का product है",
    "verdict": "contradicted",
    "headline": "The policy describes a different kind of product.",
+   "headlineHi": "Policy के हिसाब से यह अलग तरह का product है।",
    "how": "Judged by Sarvam Prism, 95% probability",
    "caption": "Page 1 of the policy, clause 1, Nature of this product",
    "passages": [
@@ -30,7 +32,8 @@ const CASE = {
    "ask": {
     "hi": "लिखकर बताइए कि यह किस तरह का product है, और मेरा पैसा कब वापस मिलेगा।",
     "en": "Show me in writing what kind of product this is, and when I get my money back."
-   }
+   },
+   "speech": "media/say-0.mp3"
   },
   {
    "said": "इसमें आपको 12% guaranteed return मिलेगा, हर साल।",
@@ -39,8 +42,10 @@ const CASE = {
    "time": "0:16",
    "type": "guaranteed_return",
    "topic": "Yearly return",
+   "topicHi": "सालाना return",
    "verdict": "contradicted",
    "headline": "About 0.38% a year is guaranteed, not 12%.",
+   "headlineHi": "पक्का सिर्फ़ लगभग 0.38% सालाना है, 12% नहीं।",
    "how": "Worked out in code from the figures in the policy",
    "caption": "Page 1 of the policy, Policy schedule",
    "passages": [
@@ -87,7 +92,8 @@ const CASE = {
    "ask": {
     "hi": "12% कहाँ लिखा है? दिखाइए।",
     "en": "Where is 12% written? Show me."
-   }
+   },
+   "speech": "media/say-1.mp3"
   },
   {
    "said": "कोई tension नहीं, आप जब चाहें पूरा पैसा निकाल सकती हैं।",
@@ -96,8 +102,10 @@ const CASE = {
    "time": "0:28",
    "type": "withdrawal",
    "topic": "Taking money out",
+   "topicHi": "पैसा निकालना",
    "verdict": "contradicted",
    "headline": "You cannot take the money out whenever you like.",
+   "headlineHi": "आप जब चाहें पैसा नहीं निकाल सकते।",
    "how": "Judged by Sarvam Prism, 96% probability",
    "caption": "Page 1 of the policy, clauses 6 and 7",
    "passages": [
@@ -127,7 +135,8 @@ const CASE = {
    "ask": {
     "hi": "अगर एक साल बाद पैसे चाहिए, तो कितना मिलेगा?",
     "en": "If I need the money after one year, how much do I get?"
-   }
+   },
+   "speech": "media/say-2.mp3"
   },
   {
    "said": "साल का ₹1,00,000 और सिर्फ 5 साल तक भरना है।",
@@ -136,8 +145,10 @@ const CASE = {
    "time": "0:35",
    "type": "premium_amount",
    "topic": "Yearly premium",
+   "topicHi": "सालाना premium",
    "verdict": "written",
    "headline": "The yearly premium of ₹1,00,000 is written down.",
+   "headlineHi": "₹1,00,000 का सालाना premium लिखा हुआ है।",
    "how": "Worked out in code from the figures in the policy",
    "caption": "Page 1 of the policy, Policy schedule",
    "passages": [
@@ -154,7 +165,8 @@ const CASE = {
      ]
     }
    ],
-   "ask": null
+   "ask": null,
+   "speech": "media/say-3.mp3"
   },
   {
    "said": "साल का ₹1,00,000 और सिर्फ 5 साल तक भरना है।",
@@ -163,8 +175,10 @@ const CASE = {
    "time": "0:35",
    "type": "premium_term",
    "topic": "Years of paying",
+   "topicHi": "कितने साल भरना है",
    "verdict": "written",
    "headline": "Paying for 5 years is written down.",
+   "headlineHi": "5 साल तक भरना लिखा हुआ है।",
    "how": "Worked out in code from the figures in the policy",
    "caption": "Page 1 of the policy, Policy schedule",
    "passages": [
@@ -181,7 +195,8 @@ const CASE = {
      ]
     }
    ],
-   "ask": null
+   "ask": null,
+   "speech": "media/say-4.mp3"
   },
   {
    "said": "ऊपर से अगर आपको कुछ हो गया तो family को ₹10,00,000 मिलेंगे।",
@@ -190,8 +205,10 @@ const CASE = {
    "time": "0:39",
    "type": "death_benefit",
    "topic": "Paid on death",
+   "topicHi": "मौत होने पर",
    "verdict": "written",
    "headline": "The death benefit of ₹10,00,000 is written down.",
+   "headlineHi": "₹10,00,000 का death benefit लिखा हुआ है।",
    "how": "Worked out in code from the figures in the policy",
    "caption": "Page 1 of the policy, Policy schedule",
    "passages": [
@@ -208,7 +225,8 @@ const CASE = {
      ]
     }
    ],
-   "ask": null
+   "ask": null,
+   "speech": "media/say-5.mp3"
   },
   {
    "said": "और इसके साथ free health cover भी है। hospital का खर्चा भी इसी में आ जाता है।",
@@ -217,16 +235,19 @@ const CASE = {
    "time": "0:43",
    "type": "other_cover",
    "topic": "Extra cover",
+   "topicHi": "अलग से cover",
    "verdict": "not_found",
    "headline": "Nothing in the policy mentions this.",
+   "headlineHi": "Policy में इसके बारे में कुछ नहीं लिखा है।",
    "how": "Sarvam Prism found the nearest clauses silent on this",
-   "caption": "We read the whole policy and found nothing about this.",
+   "caption": "We read all of the policy and found nothing about this.",
    "passages": [],
    "marks": [],
    "ask": {
     "hi": "यह cover policy में कहाँ लिखा है?",
     "en": "Where in the policy is this cover written?"
-   }
+   },
+   "speech": "media/say-6.mp3"
   },
   {
    "said": "नहीं madam, इसमें कोई charges नहीं हैं।",
@@ -235,8 +256,10 @@ const CASE = {
    "time": "0:51",
    "type": "charges",
    "topic": "Charges",
+   "topicHi": "Charges",
    "verdict": "contradicted",
    "headline": "The policy does take charges.",
+   "headlineHi": "Policy में charges कटते हैं।",
    "how": "Judged by Sarvam Prism, 96% probability",
    "caption": "Page 2 of the policy, clause 9, Charges",
    "passages": [
@@ -256,7 +279,8 @@ const CASE = {
    "ask": {
     "hi": "हर साल कुल कितना कटेगा?",
     "en": "How much is deducted each year in total?"
-   }
+   },
+   "speech": "media/say-7.mp3"
   },
   {
    "said": "और पसंद ना आए तो 30 दिन के अंदर policy वापस कर सकती हैं।",
@@ -265,8 +289,10 @@ const CASE = {
    "time": "0:54",
    "type": "free_look",
    "topic": "Returning the policy",
+   "topicHi": "Policy लौटाना",
    "verdict": "written",
    "headline": "The 30 days to return the policy are written down.",
+   "headlineHi": "Policy लौटाने के 30 दिन लिखे हुए हैं।",
    "how": "Worked out in code from the figures in the policy",
    "caption": "Page 2 of the policy, clause 11, Free look period",
    "passages": [
@@ -283,7 +309,8 @@ const CASE = {
      ]
     }
    ],
-   "ask": null
+   "ask": null,
+   "speech": "media/say-8.mp3"
   }
  ],
  "notFlagged": [
@@ -292,103 +319,125 @@ const CASE = {
    "why": "It was a “maybe”, not a promise."
   }
  ],
+ "source": "recording",
+ "paper": "policy",
  "transcript": [
   {
+   "id": 1,
    "time": "0:00",
    "who": "Seller",
    "text": "नमस्ते सावित्री Madam, आपकी FD mature हो गई है।"
   },
   {
+   "id": 2,
    "time": "0:03",
    "who": "Buyer",
    "text": "बहुत बढ़िया time है।"
   },
   {
+   "id": 3,
    "time": "0:04",
    "who": "Buyer",
    "text": "हाँ बेटा, सोच रही थी कि फिर से FD करा दूँ।"
   },
   {
+   "id": 4,
    "time": "0:09",
    "who": "Seller",
    "text": "Madam, FD से अच्छा एक plan है हमारे पास, Amaltas Life का।"
   },
   {
+   "id": 5,
    "time": "0:13",
    "who": "Seller",
    "text": "यह बिल्कुल FD जैसा ही है।"
   },
   {
+   "id": 6,
    "time": "0:16",
    "who": "Seller",
    "text": "इसमें आपको 12% guaranteed return मिलेगा, हर साल।"
   },
   {
+   "id": 7,
    "time": "0:20",
    "who": "Buyer",
    "text": "12% पक्का है ना?"
   },
   {
+   "id": 8,
    "time": "0:22",
    "who": "Seller",
    "text": "हाँ Madam, बिल्कुल पक्का।"
   },
   {
+   "id": 9,
    "time": "0:25",
    "who": "Buyer",
    "text": "अगर बीच में पैसे की ज़रूरत पड़ गई तो?"
   },
   {
+   "id": 10,
    "time": "0:28",
    "who": "Seller",
    "text": "कोई tension नहीं, आप जब चाहें पूरा पैसा निकाल सकती हैं।"
   },
   {
+   "id": 11,
    "time": "0:32",
    "who": "Buyer",
    "text": "और पैसा कितने साल भरना पड़ेगा?"
   },
   {
+   "id": 12,
    "time": "0:35",
    "who": "Seller",
    "text": "साल का ₹1,00,000 और सिर्फ 5 साल तक भरना है।"
   },
   {
+   "id": 13,
    "time": "0:39",
    "who": "Seller",
    "text": "ऊपर से अगर आपको कुछ हो गया तो family को ₹10,00,000 मिलेंगे।"
   },
   {
+   "id": 14,
    "time": "0:43",
    "who": "Seller",
    "text": "और इसके साथ free health cover भी है।"
   },
   {
+   "id": 15,
    "time": "0:45",
    "who": "Seller",
    "text": "hospital का खर्चा भी इसी में आ जाता है।"
   },
   {
+   "id": 16,
    "time": "0:48",
    "who": "Buyer",
    "text": "कोई charges वगैरह तो नहीं कटते?"
   },
   {
+   "id": 17,
    "time": "0:51",
    "who": "Seller",
    "text": "नहीं madam, इसमें कोई charges नहीं हैं।"
   },
   {
+   "id": 18,
    "time": "0:54",
    "who": "Seller",
    "text": "और पसंद ना आए तो 30 दिन के अंदर policy वापस कर सकती हैं।"
   },
   {
+   "id": 19,
    "time": "0:58",
    "who": "Seller",
    "text": "Market अच्छा रहा तो थोड़ा bonus भी मिल सकता है।"
   },
   {
+   "id": 20,
    "time": "1:01",
    "who": "Buyer",
    "text": "ठीक है बेटा, फिर form दे दीजिए।"
