@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likhit: how well it works</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,300..400;1,5..1200,300..400&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="paper">
+<nav class="paper-bar" aria-label="Pages">
+  <a href="index.html">Back to the case</a>
+</nav>
+
+<main class="sheet">
+  <h1>How Well It Works</h1>
+  <p class="lead">We made sales talks where the right answer is known, kept some away from Likhit while building it, and counted.</p>
+  <p class="small-print">We wrote every script and voiced it by computer. Nobody talks over anybody. Real conversations will be harder than these.</p>
+
+  <section>
+    <h2>Conversations It Had Not Seen</h2>
+    <div class="scroll"><table id="unseen"></table></div>
+    <p class="small-print">Loans are the newer half, with fewer cases.</p>
+  </section>
+
+  <section>
+    <h2>With a Noisy Room</h2>
+    <div class="scroll"><table id="noise"></table></div>
+    <p class="small-print">The same six insurance talks, with a steady rumble added. It is too small a set to say noise does not matter, and real rooms have other voices and echo.</p>
+  </section>
+
+  <section>
+    <h2>Why Sarvam Prism Judges</h2>
+    <div class="scroll"><table id="judges"></table></div>
+    <p class="small-print" id="judge-note"></p>
+    <p>The language model alone is right more often, but accuses a seller wrongly far more often. Matching keywords rarely accuses wrongly, but misses much more. A wrong accusation is the worst thing Likhit can do, so Prism judges.</p>
+  </section>
+
+  <section>
+    <h2>Where It Fails</h2>
+    <ul class="fails">
+      <li><strong>Mixing up who spoke.</strong> A seller’s line that sounds like a question can be taken as the buyer’s, and the other way round. It is then missed, or blamed on the wrong person.</li>
+      <li><strong>“Think of it as your FD.”</strong> Likhit says unclear here, though the policy says it is not a deposit.</li>
+      <li><strong>Taking a claim back.</strong> “8% fixed, sorry, nothing is fixed” can still be flagged.</li>
+      <li><strong>One line, two findings.</strong> A sentence is sometimes listed twice under different topics.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Check the Numbers</h2>
+    <p class="small-print">The scripts, answer keys, scorer and result files are in the public code, under <code>bench</code> and <code>results/eval</code>. Run <code>python -m bench.evaluate test</code> to repeat them.</p>
+  </section>
+</main>
+
+<script src="results-data.js"></script>
+<script src="common.js"></script>
+<script src="results.js"></script>
+</body>
+</html>
