@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likhit: listen live</title>
+<meta name="description" content="Put the phone on the table. When a promise is heard, Likhit suggests a question to ask.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f0a07'/%3E%3Cpath d='M8 21h16' stroke='%23d9a262' stroke-width='4'/%3E%3Cpath d='M8 12h11' stroke='%23f3ecdf' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,300..400;1,5..1200,300..400&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="inner">
+<nav class="bar" aria-label="Sections">
+  <a href="index.html"><span class="lines" aria-hidden="true"></span>The example</a>
+  <a class="brand" href="index.html">Likhit</a>
+  <a href="check.html">Other ways in</a>
+</nav>
+
+<main class="section narrow">
+  <div class="head">
+    <h1>Listen Live</h1>
+    <p>Put the phone on the table. When Likhit hears a promise, it suggests a question to ask. It cannot tell the voices apart yet, so these are questions, not findings.</p>
+  </div>
+
+  <p class="note" id="offline" hidden>Live listening needs the Likhit server, which is not running here. <a class="link" href="index.html">The example case</a> works without it.</p>
+  <noscript><p class="note">This page needs JavaScript.</p></noscript>
+
+  <div id="online" hidden>
+    <form id="form">
+    <fieldset class="field">
+      <legend>What are you being asked to sign?</legend>
+      <div class="choices">
+        <label><input type="radio" name="kind" value="insurance" checked><span>A life insurance plan</span></label>
+        <label><input type="radio" name="kind" value="loan"><span>A personal loan</span></label>
+      </div>
+    </fieldset>
+      <p class="hint">Tell the other person you are recording. The sound is sent to Sarvam to be written down as you speak.</p>
+      <p><button type="button" class="cta" id="start">Start listening<span class="round" aria-hidden="true"><i class="tri"></i></span></button>
+         <button type="button" class="stop" id="stop" hidden>Stop listening</button></p>
+      <p class="problem" id="problem" role="alert"></p>
+    </form>
+
+    <p class="heard" id="status" role="status"></p>
+    <ol class="cards" id="cards" aria-live="polite"></ol>
+    <details class="transcript" id="said" hidden>
+      <summary>What has been heard</summary>
+      <ol id="lines" lang="hi"></ol>
+    </details>
+    <p class="heard" id="partial" lang="hi"></p>
+
+    <div class="after" id="after" hidden>
+      <h2>Now Check It Properly</h2>
+      <p class="hint">Add the document. The whole recording is checked again with the voices separated, and only that check gives findings.</p>
+      <div class="field">
+        <label for="document-file">The document</label>
+        <input type="file" id="document-file" accept="application/pdf,.pdf">
+      </div>
+      <p><button type="button" class="cta" id="check">Check this recording<span class="round" aria-hidden="true"><i class="tri"></i></span></button></p>
+      <p><a class="quiet" id="download" download="meeting.wav">Save the recording</a></p>
+      <p class="problem" id="after-problem" role="alert"></p>
+    </div>
+  </div>
+</main>
+
+<script src="common.js"></script>
+<script src="live.js"></script>
+</body>
+</html>

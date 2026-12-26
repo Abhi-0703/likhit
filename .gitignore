@@ -22,3 +22,5 @@ bench/cases/insurance/
 # Per-case results of bench/evaluate.py; the summaries next to them are kept
 results/eval/cases/
 bench/cases/loan/
+# People's uploads, deleted by the server itself
+uploads/

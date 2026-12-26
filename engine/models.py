@@ -70,3 +70,4 @@ class Case(BaseModel):
     findings: list[Finding]
     real_return_percent: float | None = None
     dropped: list[str] = []  # things removed because they could not be verified
+    source: str = "recording"  # recording | memory

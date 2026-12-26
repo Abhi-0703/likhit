@@ -1,37 +1,92 @@
-// The case: play a sentence from the recording and show what the policy says about it.
-// Every fact comes from CASE, in case-data.js.
+// The case: play a sentence from the recording and show what the document says about it.
+// Every fact comes from CASE: the prepared case in case-data.js, or your own, from the server.
 const audio = byId("audio");
 const list = byId("said-list");
 const pageWindow = byId("page-window");
 const page = byId("page");
+const paper = CASE.paper || "policy";
+// Where the recording is. It is null when there is none, as in a case checked from memory.
+const recording = CASE.audio === undefined ? "media/pitch.mp3" : CASE.audio;
+// Your own document's pages replace the pictures of the prepared one.
+if (CASE.pages) {
+  page.querySelectorAll(".page-image").forEach((image) => image.remove());
+  CASE.pages.forEach((source, i) => {
+    const image = make("img", "page-image");
+    image.src = source;
+    image.alt = `Page ${i + 1} of the ${paper}`;
+    image.hidden = i > 0;
+    page.insertBefore(image, byId("marks"));
+  });
+}
 const pageImages = document.querySelectorAll(".page-image");
 const marks = byId("marks");
-const clock = byId("clock");
+const clock = byId("clock"); // only the landing page has one
+const voice = new Audio(); // reads a result aloud in Hindi
+const readButton = byId("read-aloud");
 
 const headlineLine = Math.max(0, CASE.lines.findIndex((line) => line.type === "guaranteed_return"));
 let selected = headlineLine;
 let playing = null; // the button whose sentence is being heard
 let from = 0;
 let until = 0;
+let language = "en";
+
+// The words around a result, in the two languages.
+const WORDS = {
+  en: {
+    ask: "Before you sign, ask",
+    hear: "Hear it in Hindi",
+    stop: "Stop",
+    verdict: (verdict) => VERDICTS[verdict].full.replace("policy", paper),
+    word: (verdict) => VERDICTS[verdict].word,
+    caption: (line) => line.caption,
+    how: (line) => line.how,
+  },
+  hi: {
+    ask: "Sign करने से पहले पूछिए",
+    hear: "हिन्दी में सुनिए",
+    stop: "रोकिए",
+    verdict: (verdict) => HINDI_VERDICTS[verdict],
+    word: (verdict) => HINDI_VERDICTS[verdict],
+    caption: (line) =>
+      line.marks.length
+        ? `कागज़ का पन्ना ${line.marks[0].page}`
+        : line.verdict === "not_found"
+          ? "पूरा कागज़ पढ़ा, इस बारे में कुछ नहीं मिला।"
+          : "इस बारे में कोई साफ़ बात नहीं मिली।",
+    how: (line) => (line.how.startsWith("Worked out in code") ? "कागज़ के आँकड़ों से code में हिसाब" : "Sarvam Prism का फ़ैसला"),
+  },
+};
+const HINDI_VERDICTS = {
+  written: "कागज़ में लिखा है",
+  contradicted: "कागज़ कुछ और कहता है",
+  not_found: "कागज़ में नहीं मिला",
+  unclear: "पक्का नहीं",
+};
 
 // Fetch the whole recording so that jumping to a sentence works on any host.
-// If that is not possible (the page opened as a plain file), the path in the HTML is used.
-fetch("media/pitch.mp3")
-  .then((response) => (response.ok ? response.blob() : Promise.reject(response.status)))
-  .then((blob) => {
-    if (!playing) audio.src = URL.createObjectURL(blob);
-  })
-  .catch(() => {});
+// If that is not possible (the page opened as a plain file), the plain path is used.
+if (recording) {
+  if (!audio.getAttribute("src")) audio.src = recording;
+  fetch(recording)
+    .then((response) => (response.ok ? response.blob() : Promise.reject(response.status)))
+    .then((blob) => {
+      if (!playing) audio.src = URL.createObjectURL(blob);
+    })
+    .catch(() => {});
+}
 
 function setPlaying(button) {
   if (playing) playing.classList.remove("is-playing");
   playing = button;
   if (button) button.classList.add("is-playing");
   document.body.classList.toggle("is-sounding", Boolean(button));
-  if (!button) clock.textContent = "00:00";
+  if (!button && clock) clock.textContent = "00:00";
 }
 
 function play(line, button) {
+  voice.pause();
+  if (!recording) return; // nothing was recorded
   if (button && playing === button && !audio.paused) {
     audio.pause();
     return;
@@ -49,7 +104,7 @@ audio.addEventListener("loadedmetadata", () => {
 });
 audio.addEventListener("timeupdate", () => {
   const heard = Math.max(0, Math.round(audio.currentTime - from));
-  if (playing) clock.textContent = `00:${String(heard).padStart(2, "0")}`;
+  if (playing && clock) clock.textContent = `00:${String(heard).padStart(2, "0")}`;
   if (audio.currentTime >= until) audio.pause();
 });
 audio.addEventListener("pause", () => setPlaying(null));
@@ -79,20 +134,69 @@ function framePage(line) {
 }
 
 function show(index) {
+  if (!CASE.lines[index]) return; // no promise was found
   selected = index;
-  const line = CASE.lines[index];
+  voice.pause();
   list.querySelectorAll("button").forEach((button, i) => button.setAttribute("aria-pressed", i === index));
-
-  byId("verdict").textContent = VERDICTS[line.verdict].full;
-  byId("verdict").className = `verdict is-${line.verdict}`;
-  byId("headline").textContent = line.headline;
-  byId("caption").textContent = line.caption;
-  byId("how").textContent = line.how;
-  byId("ask-box").hidden = !line.ask;
-  byId("ask").textContent = line.ask ? line.ask.hi : "";
-  byId("meaning").textContent = line.ask ? line.ask.en : "";
-  framePage(line);
+  describe();
+  framePage(CASE.lines[index]);
 }
+
+// The words about the chosen sentence, in the chosen language.
+function describe() {
+  const line = CASE.lines[selected];
+  if (!line) return;
+  const words = WORDS[language];
+
+  byId("verdict").textContent = words.verdict(line.verdict);
+  byId("verdict").className = `verdict is-${line.verdict}`;
+  byId("headline").textContent = language === "hi" ? line.headlineHi : line.headline;
+  byId("headline").lang = language;
+  byId("caption").textContent = words.caption(line);
+  byId("how").textContent = words.how(line);
+  byId("ask-box").hidden = !line.ask;
+  byId("ask-label").textContent = words.ask;
+  byId("verdict").lang = byId("ask-label").lang = readButton.lang = language;
+  byId("ask").textContent = line.ask ? line.ask.hi : "";
+  byId("meaning").textContent = line.ask && language === "en" ? line.ask.en : "";
+  readButton.hidden = !line.speech;
+  readButton.textContent = words.hear;
+}
+
+// The sentence list carries the verdict and the topic, so it is redrawn when the language changes.
+function labelList() {
+  list.querySelectorAll("button").forEach((button, i) => {
+    const line = CASE.lines[i];
+    button.querySelector(".verdict").textContent = WORDS[language].word(line.verdict);
+    button.querySelector(".topic").textContent = language === "hi" ? line.topicHi : line.topic;
+    button.querySelector(".tags").lang = language;
+  });
+}
+
+document.querySelectorAll("[data-language]").forEach((choice) => {
+  choice.addEventListener("click", () => {
+    language = choice.dataset.language;
+    document.querySelectorAll("[data-language]").forEach((other) => other.setAttribute("aria-pressed", other === choice));
+    voice.pause();
+    labelList();
+    describe();
+  });
+});
+
+readButton.addEventListener("click", () => {
+  if (!voice.paused) {
+    voice.pause();
+    return;
+  }
+  audio.pause();
+  voice.src = CASE.lines[selected].speech;
+  voice.play().catch((error) => {
+    // Pausing while it loads also rejects. Only a real failure is worth a message.
+    if (error.name !== "AbortError") readButton.textContent = "Could not play it. Try again.";
+  });
+});
+voice.addEventListener("play", () => (readButton.textContent = WORDS[language].stop));
+voice.addEventListener("pause", () => (readButton.textContent = WORDS[language].hear));
 
 CASE.lines.forEach((line, index) => {
   const button = make("button");
@@ -129,7 +233,11 @@ for (const turn of CASE.transcript) {
   byId("transcript").append(item);
 }
 
+// Two promises can lead to the same question, which is worth asking only once.
+const asked = new Set();
 for (const line of CASE.lines.filter((each) => each.ask)) {
+  if (asked.has(line.ask.hi)) continue;
+  asked.add(line.ask.hi);
   const item = make("li");
   const hindi = make("p", "ask-hi", line.ask.hi);
   hindi.lang = "hi";
@@ -148,7 +256,7 @@ document.querySelectorAll(".listen").forEach((button) => {
   });
 });
 
-const reframe = () => framePage(CASE.lines[selected]);
+const reframe = () => CASE.lines[selected] && framePage(CASE.lines[selected]);
 window.addEventListener("resize", reframe);
 pageImages.forEach((image) => image.addEventListener("load", reframe));
 show(selected);

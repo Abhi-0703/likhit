@@ -3,3 +3,5 @@ buyer: Savitri Sharma
 bank: Gulmohar Bank
 insurer: Amaltas Life
 product: Amaltas Life Nischay Savings Plan
+# Spoken Hindi versions of the results, made by bench/voice_site.py
+speech: media/say-

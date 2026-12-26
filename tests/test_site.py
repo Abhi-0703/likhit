@@ -66,3 +66,21 @@ def test_the_results_page_shows_what_the_result_files_say():
     home = (ROOT / "web/index.html").read_text()
     assert f"{insurance['claims_correct']} of {insurance['claims']}" in home
     assert f"{insurance['said_contradicted']} times" in home and f"{insurance['false_contradicted']} were wrong" in home
+
+
+def test_every_result_has_its_spoken_version():
+    for line in DATA["lines"]:
+        assert (ROOT / "web" / line["speech"]).stat().st_size > 1000
+
+
+def test_hindi_headlines_exist_for_every_english_one():
+    for name in ["insurance", "loan"]:
+        wording = yaml.safe_load((ROOT / f"packs/{name}.yaml").read_text())["wording"]
+        assert wording["headlines"].keys() == wording["headlines_hi"].keys()
+        assert wording["topics"].keys() == wording["topics_hi"].keys()
+
+
+def test_no_rule_is_quoted_for_a_loan_complaint():
+    draft = letters.complaint([], "A", "B", "C", "personal loan", "loan")
+
+    assert "Rules I refer to" not in draft and "Policy number" not in draft

@@ -52,6 +52,7 @@ fields:
   foreclosure_lock_in_months: The number of months during which the loan cannot be closed early. 0 if it can be closed at any time
 
 wording:
+  paper: loan papers
   topics:
     interest_rate: Interest rate
     emi_amount: Monthly instalment
@@ -76,10 +77,40 @@ wording:
     not_found: "Nothing in the loan papers mentions this."
     unclear: "We are not sure. Ask to see it in writing."
 
+  topics_hi:
+    interest_rate: ब्याज दर
+    emi_amount: महीने की किस्त
+    loan_years: Loan कितने साल का
+    processing_fee: Processing fee
+    net_amount: हाथ में आने वाला पैसा
+    prepayment: जल्दी बंद करना
+    rate_type: Fixed या बदलने वाला rate
+    insurance: Loan के साथ insurance
+    charges: Charges
+    other: एक और वादा
+
+  headlines_hi:
+    interest_rate.contradicted: "कागज़ में ब्याज {value}% नहीं लिखा है।"
+    emi_amount.contradicted: "कागज़ में महीने की किस्त {money} नहीं है।"
+    processing_fee.contradicted: "कागज़ में processing fee अलग लिखी है।"
+    net_amount.contradicted: "आपके हाथ में {money} से कम आएगा।"
+    prepayment.contradicted: "Loan वैसे बंद नहीं होगा जैसा बताया गया।"
+    insurance.contradicted: "कागज़ में insurance के बारे में कुछ और लिखा है।"
+    contradicted: "Loan के कागज़ में कुछ और लिखा है।"
+    written: "Loan के कागज़ में यही लिखा है।"
+    not_found: "Loan के कागज़ में इसके बारे में कुछ नहीं लिखा है।"
+    unclear: "पक्का नहीं कह सकते। लिखकर माँगिए।"
+
   questions:
     interest_rate:
       hi: "Key Facts Statement में सालाना rate कितना लिखा है? दिखाइए।"
       en: "What yearly rate is written in the Key Facts Statement? Show me."
+    emi_amount:
+      hi: "महीने की EMI कागज़ में कितनी लिखी है? दिखाइए।"
+      en: "What monthly instalment is written in the papers? Show me."
+    processing_fee:
+      hi: "Processing fee कितनी लिखी है, और क्या वह loan के पैसे से कटेगी?"
+      en: "What processing fee is written, and is it taken out of the loan?"
     net_amount:
       hi: "मेरे account में असल में कितने रुपये आएँगे?"
       en: "How many rupees will actually reach my account?"

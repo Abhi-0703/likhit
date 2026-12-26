@@ -227,3 +227,74 @@ html:has(body.paper) { background: #fbf8f2; }
 .fails li { padding: 14px 0; border-top: 1px solid var(--rule); }
 .tested .quiet { display: inline-block; margin-top: 24px; color: var(--ivory); }
 .tested .head { display: flex; flex-direction: column; align-items: center; }
+
+/* The pages for your own files */
+.inner .bar { margin-bottom: 0; }
+.inner .section { padding-top: clamp(48px, 7vw, 96px); }
+.inner .head { margin-bottom: clamp(32px, 4vw, 56px); }
+.inner h1 { font-size: clamp(38px, 5.4vw, 74px); text-shadow: none; }
+.inner footer { margin-top: clamp(90px, 11vw, 170px); }
+.narrow { max-width: 760px; }
+.narrow:last-child { padding-bottom: 80px; }
+.link { text-decoration: underline; text-underline-offset: 4px; }
+.link:hover { color: var(--amber); }
+.ways { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--rule); margin-bottom: 28px; }
+.ways a { padding: 12px 20px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.ways a:hover, .ways a[aria-current] { color: var(--ivory); }
+.ways a[aria-current] { border-color: var(--amber); }
+.way-note, .hint { color: var(--muted); font-size: 14px; }
+.field { border: 0; margin: 30px 0; }
+.field > label, legend { display: block; font: 300 24px/1.3 var(--display); margin-bottom: 12px; }
+.hint { margin-top: 8px; }
+.hint .quiet { margin: 0; min-height: 0; font-size: 14px; }
+input[type="file"] { width: 100%; padding: 18px; border: 1px dashed var(--rule); color: var(--muted); font: inherit; font-size: 14px; }
+input[type="file"]::file-selector-button { font: inherit; margin-right: 16px; padding: 8px 16px; color: var(--ivory); background: none; border: 1px solid var(--amber); cursor: pointer; }
+textarea { width: 100%; padding: 16px; font: 400 19px/1.6 var(--hindi); color: var(--ivory); background: rgb(243 236 223 / .04); border: 1px solid var(--rule); resize: vertical; }
+textarea::placeholder { color: var(--muted); opacity: .6; }
+#spoken { margin-top: 12px; width: 100%; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices label { position: relative; }
+.choices input { position: absolute; opacity: 0; }
+.choices span, .choices button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border: 1px solid var(--rule); color: var(--muted); cursor: pointer; }
+.choices input:checked + span, .choices button[aria-pressed="true"] { border-color: var(--amber); color: var(--ivory); background: rgb(217 162 98 / .14); }
+.choices input:focus-visible + span { outline: 1px solid var(--amber); outline-offset: 4px; }
+form .cta, #check, #again { margin-top: 12px; }
+.cta:disabled { opacity: .4; cursor: default; }
+.cta:disabled .round { transform: none; }
+.problem { color: var(--red); margin-top: 16px; }
+.problem:empty { display: none; }
+.banner { border: 1px solid var(--gold); color: var(--gold) !important; padding: 12px 18px; font-size: 14px; }
+
+/* Language of a result, and hearing it */
+.voice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.voice .choices button { min-height: 34px; padding: 0 14px; font-size: 14px; }
+.voice .quiet { margin: 0; }
+.quiet-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
+
+/* Hindi letters join along the top, so they must not be spaced apart. */
+.verdict:lang(hi), .small:lang(hi) { letter-spacing: 0; font-size: 14px; }
+
+/* Who said what */
+.roles li { grid-template-columns: 46px 92px 1fr; }
+.roles input { width: 18px; height: 18px; margin-right: 8px; accent-color: var(--amber); vertical-align: -3px; }
+.roles label { cursor: pointer; }
+
+/* Listening live */
+.stop { min-height: 44px; margin-top: 12px; padding: 0 22px; border: 1px solid var(--red); color: var(--red); }
+.heard { color: var(--muted); margin-top: 20px; min-height: 1.6em; }
+.cards { margin-top: 12px; }
+.cards li { padding: 22px 24px; margin-bottom: 14px; border: 1px solid var(--rule); border-left: 2px solid var(--amber); }
+.cards .small, .cards .ask-en { color: var(--muted); }
+.cards .said { font-size: 16px; color: var(--muted); margin-top: 12px; }
+#lines li { padding: 8px 0; border-bottom: 1px solid var(--rule); font: 400 17px/1.55 var(--hindi); }
+.after { margin-top: 56px; border-top: 1px solid var(--rule); padding-top: 32px; }
+
+@media (max-width: 560px) {
+  .ways a { padding: 12px 10px; font-size: 14px; }
+  .roles li { grid-template-columns: 36px 84px minmax(0, 1fr); }
+}
+
+/* A case from memory has no times, so the column for them goes. */
+.said-list button:has(.time:empty), .transcript li:has(.time:empty) { grid-template-columns: minmax(0, 1fr); padding-left: 14px; }
+.time:empty { display: none; }
+.quiet-row .quiet { display: inline-flex; align-items: center; }

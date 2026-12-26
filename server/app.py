@@ -1,0 +1,202 @@
+"""The web server.
+
+    python -m uvicorn server.app:app --port 8000
+
+It serves the website, and the few addresses the website needs for people's own cases.
+"""
+
+import asyncio
+import json
+import shutil
+from contextlib import asynccontextmanager
+from urllib.parse import urlsplit
+
+from fastapi import FastAPI, File, Form, Request, UploadFile, WebSocket
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from engine.pipeline import VERSION
+from engine.sarvam.client import get_client
+from engine.sarvam.speech import speak
+from server import files, live
+from server.files import UserError
+from server.jobs import ROOT, Jobs, load_pack
+from server.memory import MAX_CLIP_SECONDS, MAX_TYPED
+
+READ_ALOUD_VOICE = "kavya_hi_conversational"
+MAX_REQUEST_BYTES = files.MAX_AUDIO_BYTES + files.MAX_PDF_BYTES + 100_000  # both files and the form around them
+jobs = Jobs()
+live_sessions: set[WebSocket] = set()
+
+
+async def sweep_forever() -> None:
+    """Delete cases older than an hour, even if nobody else comes along."""
+    while True:
+        await asyncio.sleep(300)
+        jobs.sweep()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    jobs.clear_leftovers()  # from a run that was stopped suddenly
+    sweeping = asyncio.create_task(sweep_forever())
+    yield
+    sweeping.cancel()
+    jobs.clear_leftovers()
+
+
+app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None)
+
+
+def fail(message: str, status: int, code: str) -> JSONResponse:
+    return JSONResponse({"error": {"code": code, "message": message}}, status_code=status)
+
+
+@app.exception_handler(UserError)
+async def user_error(request: Request, error: UserError):
+    return fail(error.message, error.status, "refused")
+
+
+def same_site(origin: str | None, host: str | None) -> bool:
+    """Browsers say which website a request came from. Only our own pages may spend credits here."""
+    return origin is None or urlsplit(origin).netloc == host
+
+
+@app.middleware("http")
+async def only_our_pages(request: Request, call_next):
+    if not same_site(request.headers.get("origin"), request.headers.get("host")):
+        return fail("This request came from another website.", 403, "origin")
+    # Refuse a huge upload from its stated size, before any of it is saved. A browser always states it.
+    size = request.headers.get("content-length", "")
+    if request.method == "POST" and not (size.isdigit() and int(size) <= MAX_REQUEST_BYTES):
+        return fail("The upload is too large.", 413, "refused")
+    return await call_next(request)
+
+
+async def read(upload: UploadFile, limit: int) -> bytes:
+    """Read a file, stopping as soon as it is too big."""
+    data = await upload.read(limit + 1)
+    if len(data) > limit:
+        raise UserError(f"The file is larger than {limit // 1_000_000} MB.", 413)
+    return data
+
+
+@app.get("/health")
+def health() -> dict:
+    return {"ok": True, "version": VERSION}
+
+
+@app.post("/v1/cases", status_code=202)
+async def new_case(kind: str = Form(), audio: UploadFile = File(), document: UploadFile = File()) -> dict:
+    job = jobs.new(kind, "recording")
+    try:
+        files.save_document(await read(document, files.MAX_PDF_BYTES), job.folder)
+        files.save_audio(await read(audio, files.MAX_AUDIO_BYTES), job.folder)
+    except Exception:
+        shutil.rmtree(job.folder, ignore_errors=True)
+        raise
+    jobs.start(job)
+    return {"id": job.id}
+
+
+@app.post("/v1/memory", status_code=202)
+async def from_memory(kind: str = Form(), document: UploadFile = File(), text: str = Form(""),
+                      audio: UploadFile | None = File(None)) -> dict:
+    if not text.strip() and not audio:
+        raise UserError("Say or type what you were promised.")
+    if len(text) > MAX_TYPED:
+        raise UserError(f"Please keep it under {MAX_TYPED} characters.")
+    job = jobs.new(kind, "memory")
+    job.typed = text
+    try:
+        files.save_document(await read(document, files.MAX_PDF_BYTES), job.folder)
+        if audio:
+            files.save_audio(await read(audio, files.MAX_AUDIO_BYTES), job.folder, MAX_CLIP_SECONDS)
+    except Exception:
+        shutil.rmtree(job.folder, ignore_errors=True)
+        raise
+    jobs.start(job)
+    return {"id": job.id}
+
+
+@app.get("/v1/cases/{case_id}")
+def case(case_id: str) -> dict:
+    job = jobs.get(case_id)
+    data = json.loads((job.folder / "data.json").read_text()) if job.status == "done" else None
+    return {"status": job.status, "step": job.step, "error": job.error, "data": data}
+
+
+class SellerLines(BaseModel):
+    seller_lines: list[int]
+
+
+@app.post("/v1/cases/{case_id}/roles", status_code=202)
+def correct_roles(case_id: str, chosen: SellerLines) -> dict:
+    """The person says which lines were the seller's, and the case is checked again."""
+    jobs.check_again(case_id, set(chosen.seller_lines))
+    return {"id": case_id}
+
+
+def ready_file(case_id: str, name: str, media_type: str) -> FileResponse:
+    path = jobs.get(case_id).folder / name
+    if not path.exists():
+        raise UserError("Not found.", 404)
+    return FileResponse(path, media_type=media_type)
+
+
+@app.get("/v1/cases/{case_id}/audio")
+def case_audio(case_id: str) -> FileResponse:
+    return ready_file(case_id, "audio.mp3", "audio/mpeg")
+
+
+@app.get("/v1/cases/{case_id}/pages/{number}.png")
+def case_page(case_id: str, number: int) -> FileResponse:
+    return ready_file(case_id, f"page{number}.png", "image/png")
+
+
+@app.get("/v1/cases/{case_id}/speak/{number}")
+def read_aloud(case_id: str, number: int) -> FileResponse:
+    """Say one result in Hindi. Only our own result text is ever voiced, never text sent to us."""
+    job = jobs.get(case_id)
+    if job.status != "done":
+        raise UserError("Not ready yet.", 409)
+    lines = json.loads((job.folder / "data.json").read_text())["lines"]
+    if not 0 <= number < len(lines):
+        raise UserError("Not found.", 404)
+    path = job.folder / f"say-{number}.wav"
+    if not path.exists():
+        line = lines[number]
+        text = " ".join(filter(None, [line["headlineHi"], line["ask"] and line["ask"]["hi"]]))
+        path.write_bytes(speak(get_client(), text, READ_ALOUD_VOICE))
+    return FileResponse(path, media_type="audio/wav")
+
+
+@app.delete("/v1/cases/{case_id}")
+def delete_case(case_id: str) -> dict:
+    jobs.delete(case_id)
+    return {"deleted": True}
+
+
+@app.websocket("/v1/live")
+async def live_mode(socket: WebSocket, kind: str = "insurance"):
+    if not same_site(socket.headers.get("origin"), socket.headers.get("host")) or kind not in ("insurance", "loan"):
+        await socket.close(code=1008)
+        return
+    await socket.accept()
+    if live_sessions:
+        await socket.send_json({"event": "error", "message": "Another live session is running."})
+        await socket.close()
+        return
+    live_sessions.add(socket)
+    try:
+        await live.relay(socket, load_pack(kind))
+    finally:
+        live_sessions.discard(socket)
+        try:
+            await socket.close()
+        except RuntimeError:
+            pass  # already closed by the browser
+
+
+app.mount("/", StaticFiles(directory=ROOT / "web", html=True))

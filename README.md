@@ -6,7 +6,7 @@ People sign financial agreements because of what a salesperson says, but only wh
 
 The name comes from "लिखित में दो": give it to me in writing.
 
-> **Status:** early build, started 25 December 2026 for the Sarvam Year-End Hackathon. The engine checks one whole recorded sales pitch against its policy document, and a website shows the result for that one case. Uploading your own is not built yet. The design is in [architecture.md](architecture.md).
+> **Status:** early build, started 25 December 2026 for the Sarvam Year-End Hackathon. The website shows one prepared case with no server. With the small server running, you can also check your own recording, what you remember, or listen live. It is not online yet. The design is in [architecture.md](architecture.md).
 
 ## See it
 
@@ -17,6 +17,25 @@ python3 -m http.server --directory web 8000
 ```
 
 Then open http://localhost:8000. You can hear each promise, see the clause that answers it, take a short tour, and open an evidence pack with questions to ask and a complaint draft.
+
+## Check your own
+
+```bash
+.venv/bin/pip install -e ".[server]"
+.venv/bin/python -m uvicorn server.app:app --port 8000
+```
+
+Then open http://localhost:8000/check.html. This needs your Sarvam key in `.env` (see [Run it](#run-it)) and ffmpeg, and spends credits.
+
+| Way in | What happens | How much to trust it |
+|---|---|---|
+| **A recording** and the document | The same engine as the example. You can then say which lines the seller spoke and check again | The strongest |
+| **From memory**, typed or spoken | Your sentences are compared with the document and labelled "from memory" everywhere | Weak: your memory against their paper |
+| **Listen live** | Each sentence is written down as it is said, and a promise brings up a question to ask. No verdicts, because live transcription does not separate voices. Afterwards you can run the full check on the recording | A prompt to ask, nothing more |
+
+Results can be read in English or Hindi, and heard in Hindi.
+
+Your files are sent to Sarvam's services to be read. Our server deletes them after an hour, when you press delete, or when it stops. Live mode and spoken memory need the browser's microphone, which browsers allow only on `localhost` or a secure (`https`) address.
 
 ## What it does today
 
@@ -33,6 +52,9 @@ recording -> who said what -> promises -> compared with the policy -> case.json
 | Find the seller's claims, one line at a time | Sarvam 105B |
 | Pick the clauses most likely to matter | EmbeddingGemma 2 on Token Factory |
 | Decide whether a clause supports, contradicts or ignores a claim | Sarvam Prism |
+| Write down a spoken memory | Dictate |
+| Write down speech as it happens, in live mode | Saaras (realtime) |
+| Read a result aloud in Hindi | Bulbul |
 | Voice the test conversation | Sarvam's latest TTS model (the code uses Bulbul unless told otherwise) |
 
 Numbers and dates are settled by plain code, not by a model. Quotes are copied from the transcript by code, so a model cannot reword what was said. When Likhit is not sure, it says **unclear**.

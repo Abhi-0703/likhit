@@ -51,32 +51,65 @@ def question(promise: Promise, wording: dict) -> dict[str, str]:
     return filled if all(filled.values()) else questions["default"]
 
 
-def complaint(problems: list[dict], buyer: str, bank: str, insurer: str, product: str) -> str:
+# What differs between kinds of complaint. `rules` are only quoted where we have read them.
+COMPLAINTS = {
+    "insurance": {
+        "to": "To: The Grievance Officer, {bank}\nCopy to: The Grievance Officer, {insurer}",
+        "subject": "Complaint about how the {product} was sold to me",
+        "number": "Policy number: [policy number]",
+        "offered": "I was offered this policy at your bank",
+        "paper": "policy document",
+        "copy": "policy",
+        "remedy": "if you find the policy was mis-sold, cancel the sale, refund the amount I paid and compensate any loss as your approved policy provides.",
+        "rules": True,
+    },
+    "loan": {
+        "to": "To: The Grievance Officer, {bank}",
+        "subject": "Complaint about how the {product} was explained to me",
+        "number": "Loan account number: [account number]",
+        "offered": "I was offered this loan by your bank",
+        "paper": "loan papers",
+        "copy": "loan papers",
+        "remedy": "correct the terms to what I was told, or let me close the loan without any charge and refund what was deducted.",
+        "rules": False,
+    },
+}
+
+
+def complaint(problems: list[dict], buyer: str, bank: str, insurer: str, product: str,
+              kind: str = "insurance", from_memory: bool = False) -> str:
     """A complaint draft for after signing.
 
     `problems` holds only contradicted promises, each with `time`, `said` and `answer`.
     Unclear promises are left out: we do not accuse anyone on a guess.
     """
-    items = "\n\n".join(
-        f"{number}. At {p['time']} in the recording I was told: “{p['said']}”\n   {p['answer']}"
-        for number, p in enumerate(problems, start=1)
-    )
-    return f"""To: The Grievance Officer, {bank}
-Copy to: The Grievance Officer, {insurer}
+    words = COMPLAINTS[kind]
+    if from_memory:
+        told = [f"I remember being told: “{p['said']}”" for p in problems]
+        evidence = (f"What I remember being told does not match the {words['paper']}. "
+                    f"I did not record the conversation. I have a copy of the {words['copy']}.")
+        proof = f"the {words['paper']} and your record of the sale"
+    else:
+        told = [f"At {p['time']} in the recording I was told: “{p['said']}”" for p in problems]
+        evidence = (f"What I was told in the sales conversation does not match the {words['paper']}. "
+                    f"I have a recording of the conversation and a copy of the {words['copy']}.")
+        proof = f"the recording and the {words['copy']}"
+    items = "\n\n".join(f"{n}. {line}\n   {p['answer']}" for n, (line, p) in enumerate(zip(told, problems), start=1))
+    rules = (f"\n\nRules I refer to: {RBI_RULES['name']}, paragraphs {RBI_RULES['paragraphs']}. "
+             f"They take effect on {RBI_RULES['starts']}, so they may not cover an earlier sale.") if words["rules"] else ""
+    return f"""{words['to'].format(bank=bank, insurer=insurer)}
 Date: [date]
 
-Subject: Complaint about how the {product} was sold to me
-Policy number: [policy number]
+Subject: {words['subject'].format(product=product)}
+{words['number']}
 
-I am {buyer}. I was offered this policy at your bank. What I was told in the sales conversation does not match the policy document. I have a recording of the conversation and a copy of the policy.
+I am {buyer}. {words['offered']}. {evidence}
 
 {items}
 
 I ask you to:
-(a) check the recording and the policy, and tell me your finding in writing;
-(b) if you find the policy was mis-sold, cancel the sale, refund the amount I paid and compensate any loss as your approved policy provides.
-
-Rules I refer to: {RBI_RULES['name']}, paragraphs {RBI_RULES['paragraphs']}. They take effect on {RBI_RULES['starts']}, so they may not cover an earlier sale.
+(a) check {proof}, and tell me your finding in writing;
+(b) {words['remedy']}{rules}
 
 Yours faithfully,
 {buyer}

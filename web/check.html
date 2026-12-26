@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likhit: check your own</title>
+<meta name="description" content="Upload a recording of a sales talk and the document, and see which promises are written.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f0a07'/%3E%3Cpath d='M8 21h16' stroke='%23d9a262' stroke-width='4'/%3E%3Cpath d='M8 12h11' stroke='%23f3ecdf' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,300..400;1,5..1200,300..400&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="inner">
+<nav class="bar" aria-label="Sections">
+  <a href="index.html"><span class="lines" aria-hidden="true"></span>The example</a>
+  <a class="brand" href="index.html">Likhit</a>
+  <a href="results.html">How well it works</a>
+</nav>
+
+<main class="section narrow">
+  <div class="head">
+    <h1>Check Your Own</h1>
+    <p>Give Likhit what you were told and what you are asked to sign.</p>
+  </div>
+
+  <p class="note" id="offline" hidden>Checking your own files needs the Likhit server, which is not running here. <a class="link" href="index.html">The example case</a> works without it.</p>
+  <noscript><p class="note">This page needs JavaScript.</p></noscript>
+
+  <div id="online" hidden>
+    <nav class="ways" aria-label="Three ways in">
+      <a href="#recording" data-way="recording">I have a recording</a>
+      <a href="#memory" data-way="memory">From memory</a>
+      <a href="live.html">Listen live</a>
+    </nav>
+
+    <form id="form">
+      <p class="way-note" data-for="recording">The strongest check. The voices are separated, and you can hear each promise again.</p>
+      <p class="way-note" data-for="memory" hidden>Weak evidence: it is your memory against their paper, and it is always labelled that way. Useful for knowing what to ask.</p>
+    <fieldset class="field">
+      <legend>What are you being asked to sign?</legend>
+      <div class="choices">
+        <label><input type="radio" name="kind" value="insurance" checked><span>A life insurance plan</span></label>
+        <label><input type="radio" name="kind" value="loan"><span>A personal loan</span></label>
+      </div>
+    </fieldset>
+
+      <div class="field" data-for="recording">
+        <label for="audio-file">The recording</label>
+        <input type="file" id="audio-file" accept="audio/*,.m4a,.webm">
+        <p class="hint">Up to 10 minutes and 25 MB. WAV, MP3, M4A, OGG, WebM, FLAC or AAC.</p>
+      </div>
+
+      <div class="field" data-for="memory" hidden>
+        <label for="text">What were you promised?</label>
+        <textarea id="text" rows="5" maxlength="2000" lang="hi" placeholder="उन्होंने कहा था कि 12% guaranteed return मिलेगा, और जब चाहें पैसा निकाल सकते हैं।"></textarea>
+        <p class="hint">Write it in Hindi, English or both, or <button type="button" class="quiet" id="record">say it instead</button> (up to 30 seconds).</p>
+        <audio id="spoken" controls hidden></audio>
+      </div>
+
+      <div class="field">
+        <label for="document-file">The document</label>
+        <input type="file" id="document-file" accept="application/pdf,.pdf">
+        <p class="hint">A PDF of up to 10 pages and 5 MB.</p>
+      </div>
+
+      <p class="hint">Only share what you have a right to share. Your files are sent to Sarvam’s services to be read. This server deletes its copy after an hour, or as soon as you press delete.</p>
+      <p><button type="submit" class="cta">Check it<span class="round" aria-hidden="true"><i class="tri"></i></span></button></p>
+      <p class="problem" id="problem" role="alert"></p>
+    </form>
+  </div>
+</main>
+
+<script src="common.js"></script>
+<script src="check.js"></script>
+</body>
+</html>

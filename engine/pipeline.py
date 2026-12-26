@@ -6,12 +6,13 @@
 import argparse
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Callable
 
 import yaml
 
 from engine import checks, document, judge, promises, retrieve, returns, roles, verify
 from engine.cache import file_hash
-from engine.models import Case, Field, Finding
+from engine.models import Case, Field, Finding, Utterance
 from engine.sarvam import docai, stt
 from engine.sarvam.client import get_client
 from engine.transcript import split_sentences
@@ -33,26 +34,27 @@ def _claim(type: str, claim_en: str, value: float | None = None, commitment: str
     return {"confirms_earlier": False, "type": type, "claim_en": claim_en, "value": value, "commitment": commitment}
 
 
-def run(audio: Path, paper: Path, pack: dict, case_id: str, seller: str | None = None) -> Case:
-    print("1. Transcribing, with speakers separated")
+def listen(audio: Path, pack: dict) -> list[Utterance]:
+    """Turn a recording into timed sentences, with the voices separated."""
     blocks, words = stt.transcribe_with_speakers(get_client, audio, pack["language"], 2, pack["keyterms"])
-    utterances = split_sentences(blocks, words)
+    return split_sentences(blocks, words)
 
-    print("2. Reading the document")
+
+def check(utterances: list[Utterance], paper: Path, pack: dict, case_id: str, files: dict[str, str],
+          on_step: Callable[[str], None] = print, source: str = "recording") -> Case:
+    """Compare what was said with the document. Lines that already have a role keep it."""
+    on_step("Reading the document")
     parsed = docai.parse(get_client, paper, "en-IN")
     clauses = document.clauses_from_parse(parsed)
     fields = document.fields_from_extract(docai.extract(get_client, paper, "en-IN", pack["fields"]))
 
-    print("3. Finding promises")
-    if seller is None:
+    on_step("Finding promises")
+    if all(u.role == "unknown" for u in utterances):
         roles.label_roles(get_client, utterances)
-    else:  # the user told us which voice is the seller
-        for utterance in utterances:
-            utterance.role = "seller" if utterance.speaker_id == seller else "buyer"
     examples = [(f"LINE: {e['line']}", {"claims": [_claim(**c) for c in e["claims"]]}) for e in pack.get("examples", [])]
     found, notes = promises.find_promises(get_client, utterances, pack["promise_types"], examples)
 
-    print("4. Comparing each promise with the document")
+    on_step("Comparing each promise with the document")
     dropped, trusted = list(notes), []
     for promise in found:
         if problem := verify.problem_with(promise, utterances):
@@ -83,10 +85,20 @@ def run(audio: Path, paper: Path, pack: dict, case_id: str, seller: str | None =
 
     return Case(
         id=case_id, pack=pack["name"], created_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        files={audio.name: file_hash(audio), paper.name: file_hash(paper)},
+        files={**files, paper.name: file_hash(paper)}, source=source,
         utterances=utterances, promises=trusted, clauses=clauses, fields=fields,
         findings=sorted(findings, key=lambda f: f.promise_id), real_return_percent=rate, dropped=dropped,
     )
+
+
+def run(audio: Path, paper: Path, pack: dict, case_id: str, seller: str | None = None,
+        on_step: Callable[[str], None] = print) -> Case:
+    on_step("Transcribing, with speakers separated")
+    utterances = listen(audio, pack)
+    if seller is not None:  # the user told us which voice is the seller
+        for utterance in utterances:
+            utterance.role = "seller" if utterance.speaker_id == seller else "buyer"
+    return check(utterances, paper, pack, case_id, {audio.name: file_hash(audio)}, on_step)
 
 
 def report(case: Case) -> None:

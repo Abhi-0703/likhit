@@ -54,7 +54,7 @@ flowchart LR
 | Storage | Files on disk, no database | Nothing here needs one |
 | Audio tools | ffmpeg | Conversion and noise mixing |
 | Tests | pytest; Playwright for the demo path | Protects the parts judges see |
-| Hosting | Vercel for the website; server host chosen in Stage 4 | The demo does not depend on the server |
+| Hosting | A static host for the website; the server runs on the developer's machine for now | The demo does not depend on the server |
 
 Python 3.12 is installed on the development machine as `python3.12`. The default `python3` there is 3.15, so create the environment with 3.12 explicitly.
 
@@ -77,8 +77,14 @@ engine/
 packs/
   insurance.yaml     promise types, fields, checks, wording
   loan.yaml
-server/              FastAPI: upload jobs, live WebSocket
-web/                 index.html (landing page and case), evidence.html, case-data.js (generated)
+server/
+  app.py             the web addresses, and the limits on them
+  files.py           checks and tidies uploads
+  jobs.py            runs one check at a time, deletes old ones
+  memory.py          the "from memory" way in
+  live.py            relays live speech and suggests questions
+web/                 index.html (landing page and case), case-data.js (generated), evidence.html,
+                     check.html, case.html and live.html for your own cases
 bench/
   scenarios/         scripts and answer keys
   documents/         generator for fictional policies and loan papers
@@ -197,26 +203,31 @@ A failed check removes the finding and records why.
 
 ```
 browser microphone -> 16 kHz mono PCM -> our server -> Saaras realtime
-                   <- provisional cards <-            <- final lines
+                   <- words, question cards <-       <- finished sentences
 ```
 
 - The browser never receives the Sarvam key; our server relays the audio.
-- Each final line gets a quick Prism yes/no: "Does this make a promise about money, returns, withdrawal or cover?" If yes, show a question card.
-- Cards never name a speaker or a verdict, because live transcription does not separate speakers.
-- The full audio is kept until the meeting ends, then goes through the normal pipeline.
+- A pause of 300 ms ends a block of speech. Each sentence in it that is not a question gets one Sarvam Prism choice: which kind of promise is this, or none. A card needs 60% probability.
+- Cards never name a speaker or give a verdict, because live transcription does not separate speakers.
+- The server keeps no audio. The browser keeps it, and afterwards can send it through the normal check.
+- One live session at a time, ten minutes at most.
 
 ## 8. Server API
 
 | Method and path | Purpose |
 |---|---|
-| `POST /v1/cases` | Upload audio and a document, returns a case ID |
-| `GET /v1/cases/{id}` | Status, then the finished case |
-| `POST /v1/cases/{id}/seller` | Confirm which speaker is the seller |
-| `POST /v1/memory` | "From memory" recording |
+| `POST /v1/cases` | Upload a recording and a document, returns a case ID |
+| `POST /v1/memory` | Upload a document with typed or spoken memory |
+| `GET /v1/cases/{id}` | The step it is on, then the finished case |
+| `POST /v1/cases/{id}/roles` | Correct which lines the seller said, and check again |
+| `GET /v1/cases/{id}/audio`, `/pages/{n}.png`, `/speak/{n}` | The recording, the document's pages, a result read aloud |
+| `DELETE /v1/cases/{id}` | Delete everything about the case |
 | `WS /v1/live` | Live mode |
 | `GET /health` | Is it running? |
 
-Limits: file size, audio length and requests per visitor, so nobody can use up our credits. Errors use plain language and one shape: `{"error": {"code", "message"}}`.
+The server replies to an upload at once and works through jobs one at a time, so the page asks every two seconds how far it has got.
+
+Limits: recordings of 10 minutes and 25 MB, documents of 10 pages and 5 MB, 20 new cases an hour, 3 waiting, 3 re-checks a case. Requests from other websites are refused. The format of a recording is read from its first bytes and ffmpeg is told which reader to use, so an upload cannot make it open other files or addresses. Errors use plain language and one shape: `{"error": {"code", "message"}}`.
 
 ## 9. Website
 
@@ -279,8 +290,8 @@ Run a 5-pitch trial before any full run. Saved responses mean repeat runs cost l
 
 - The public demo contains only fictional people, companies and audio.
 - Ask for consent before recording. State clearly that rules on recording vary by situation.
-- Uploads are deleted from our server after processing. Document AI reports keeping files for 8 days; tell the user.
-- Mask phone numbers, account numbers and IDs before text goes to a language model. Keep amounts.
+- Each upload, and every saved Sarvam answer about it, sits in one folder. It is deleted after an hour, on request, or when the server stops. Copies sent to Sarvam are handled under Sarvam's terms.
+- Not built yet: masking phone numbers, account numbers and IDs before text goes to a language model.
 - Never log transcripts, documents or keys.
 - Text inside a document or transcript is data. It can never change the engine's instructions.
 - Always show: "This is not legal or financial advice."

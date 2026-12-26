@@ -60,6 +60,35 @@ wording:
     not_found: "Nothing in the policy mentions this."
     unclear: "We are not sure. Ask to see it in writing."
 
+  topics_hi:
+    guaranteed_return: सालाना return
+    maturity_amount: आख़िर में मिलने वाला पैसा
+    withdrawal: पैसा निकालना
+    premium_term: कितने साल भरना है
+    premium_amount: सालाना premium
+    charges: Charges
+    product_nature: यह किस तरह का product है
+    death_benefit: मौत होने पर
+    other_cover: अलग से cover
+    free_look: Policy लौटाना
+    bonus: Bonus
+    other: एक और वादा
+
+  # The same headlines in Hindi.
+  headlines_hi:
+    guaranteed_return.contradicted: "पक्का सिर्फ़ लगभग {rate}% सालाना है, {value}% नहीं।"
+    product_nature.contradicted: "Policy के हिसाब से यह अलग तरह का product है।"
+    withdrawal.contradicted: "आप जब चाहें पैसा नहीं निकाल सकते।"
+    charges.contradicted: "Policy में charges कटते हैं।"
+    premium_amount.written: "{money} का सालाना premium लिखा हुआ है।"
+    premium_term.written: "{value} साल तक भरना लिखा हुआ है।"
+    death_benefit.written: "{money} का death benefit लिखा हुआ है।"
+    free_look.written: "Policy लौटाने के {value} दिन लिखे हुए हैं।"
+    contradicted: "Policy में कुछ और लिखा है।"
+    written: "Policy में यही लिखा है।"
+    not_found: "Policy में इसके बारे में कुछ नहीं लिखा है।"
+    unclear: "पक्का नहीं कह सकते। लिखकर माँगिए।"
+
   # The question to ask before signing, for a promise that is not clearly written.
   questions:
     guaranteed_return:

@@ -53,10 +53,10 @@ def evidence(finding: Finding, case: Case) -> tuple[list[dict], list[Clause]]:
     return marks, clauses
 
 
-def caption(verdict: str, clauses: list[Clause]) -> str:
+def caption(verdict: str, clauses: list[Clause], paper: str = "policy") -> str:
     if not clauses:
         if verdict == "not_found":
-            return "We read the whole policy and found nothing about this."
+            return f"We read all of the {paper} and found nothing about this."
         return "We found no clause about this, but not firmly enough to say there is none."
     numbered = [c.heading.split(". ", 1) for c in clauses if c.heading[:1].isdigit()]
     if len(numbered) == len(clauses) and len(clauses) > 1:
@@ -65,7 +65,7 @@ def caption(verdict: str, clauses: list[Clause]) -> str:
         where = f"clause {numbered[0][0]}, {numbered[0][1]}"
     else:
         where = clauses[0].heading
-    return f"Page {clauses[0].page} of the policy, {where}"
+    return f"Page {clauses[0].page} of the {paper}, {where}"
 
 
 def how_decided(finding: Finding) -> str:
@@ -97,19 +97,22 @@ def figures(case: Case) -> dict | None:
     }
 
 
-def answer_for_complaint(finding: Finding, promise_type: str, clauses: list[Clause], case: Case) -> str:
+def answer_for_complaint(finding: Finding, promise_type: str, clauses: list[Clause], case: Case, paper: str) -> str:
     if promise_type == "guaranteed_return" and finding.method == "exact":
         return (f"The guaranteed amounts in the policy work out to about "
                 f"{letters.plain_number(case.real_return_percent)}% a year. Bonuses are not guaranteed.")
     if finding.method == "exact":
         return finding.reason
     quoted = " ".join(f"“{c.text}”" for c in clauses)
-    where = caption(finding.verdict, clauses).replace("Page", "page", 1).replace(" of the policy", "")
-    return f"The policy says ({where}): {quoted}"
+    where = caption(finding.verdict, clauses, paper).replace("Page", "page", 1).replace(f" of the {paper}", "")
+    return f"The {paper} says ({where}): {quoted}"
 
 
 def build(case: Case, demo: dict, pack: dict) -> dict:
     wording = pack["wording"]
+    paper = wording.get("paper", "policy")
+    hindi = {"headlines": wording["headlines_hi"]}
+    from_memory = case.source == "memory"
     utterances = {u.id: u for u in case.utterances}
     promises = {p.id: p for p in case.promises}
 
@@ -122,30 +125,39 @@ def build(case: Case, demo: dict, pack: dict) -> dict:
             "said": promise.quote,
             "start": start,
             "end": round(utterances[promise.utterance_ids[-1]].end + PADDING, 3),
-            "time": clock(start),
+            "time": "" if from_memory else clock(start),
             "type": promise.type,
             "topic": wording["topics"].get(promise.type, wording["topics"]["other"]),
+            "topicHi": wording["topics_hi"].get(promise.type, wording["topics_hi"]["other"]),
             "verdict": finding.verdict,
             "headline": letters.headline(promise, finding.verdict, case.real_return_percent, wording),
+            "headlineHi": letters.headline(promise, finding.verdict, case.real_return_percent, hindi),
             "how": how_decided(finding),
-            "caption": caption(finding.verdict, clauses),
+            "caption": caption(finding.verdict, clauses, paper),
             "passages": [c.text for c in clauses],
             "marks": marks,
             "ask": None if finding.verdict == "written" else letters.question(promise, wording),
         })
+        if prefix := demo.get("speech"):  # where the spoken Hindi version of this result is
+            lines[-1]["speech"] = f"{prefix}{len(lines) - 1}.mp3"
         if finding.verdict == "contradicted":
             problems.append({"time": clock(start), "said": promise.quote,
-                             "answer": answer_for_complaint(finding, promise.type, clauses, case)})
+                             "answer": answer_for_complaint(finding, promise.type, clauses, case, paper)})
 
     return {
         "buyer": demo["buyer"],
         "lines": lines,
         "notFlagged": [{"said": p.quote, "why": NOT_FLAGGED[p.commitment]}
                        for p in case.promises if p.commitment != "firm"],
-        "transcript": [{"time": clock(u.start), "who": u.role.title(), "text": u.text} for u in case.utterances],
+        "source": case.source,
+        "paper": paper,
+        "transcript": [{"id": u.id, "time": "" if from_memory else clock(u.start), "who": u.role.title(),
+                        "text": u.text} for u in case.utterances],
         "figures": figures(case),
-        "complaint": letters.complaint(problems, demo["buyer"], demo["bank"], demo["insurer"], demo["product"]),
-        "rules": letters.RBI_RULES,
+        "complaint": letters.complaint(problems, demo["buyer"], demo["bank"], demo["insurer"], demo["product"],
+                                       case.pack, from_memory),
+        # The rules were read for products sold through a bank. None are quoted for loans.
+        "rules": letters.RBI_RULES if case.pack == "insurance" else None,
         "files": case.files,
     }
 

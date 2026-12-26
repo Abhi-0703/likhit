@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likhit: your case</title>
+<meta name="description" content="What you were told, beside what the document says.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f0a07'/%3E%3Cpath d='M8 21h16' stroke='%23d9a262' stroke-width='4'/%3E%3Cpath d='M8 12h11' stroke='%23f3ecdf' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,300..400;1,5..1200,300..400&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="inner">
+<nav class="bar" aria-label="Sections">
+  <a href="index.html"><span class="lines" aria-hidden="true"></span>The example</a>
+  <a class="brand" href="index.html">Likhit</a>
+  <a href="check.html">Check another</a>
+</nav>
+
+<main>
+<section class="section narrow" id="waiting">
+  <div class="head">
+    <h1 id="waiting-title">Reading Your Case</h1>
+    <p id="step" role="status">Starting</p>
+  </div>
+  <p class="note" id="patience">This takes under a minute for a short talk, longer for a long one. You can leave this page open.</p>
+</section>
+
+<div id="result" hidden>
+  <section class="section case" id="case">
+    <div class="head">
+      <h1 id="count"></h1>
+      <p id="count-note">Choose a sentence, and read what the document says on the same matter.</p>
+      <p class="banner" id="memory-banner" hidden>From memory. This is what you remember, not a recording, so treat it as a list of things to ask about.</p>
+    </div>
+  <div class="case-grid">
+    <div>
+      <ol class="said-list" id="said-list"></ol>
+      <ul class="not-flagged" id="not-flagged"></ul>
+    </div>
+    <article class="written" aria-live="polite">
+      <div class="voice">
+        <div class="choices" role="group" aria-label="Language of the result">
+          <button type="button" data-language="en" aria-pressed="true">English</button>
+          <button type="button" data-language="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+        </div>
+        <button type="button" class="quiet" id="read-aloud">Hear it in Hindi</button>
+      </div>
+      <p class="verdict" id="verdict"></p>
+      <h3 id="headline"></h3>
+      <figure>
+        <div class="page-window" id="page-window">
+          <div class="page" id="page">
+            <div id="marks"></div>
+          </div>
+        </div>
+        <figcaption><span id="caption"></span><span class="how-decided" id="how"></span></figcaption>
+      </figure>
+      <div class="ask" id="ask-box">
+        <p class="small" id="ask-label">Before you sign, ask</p>
+        <p class="ask-hi" id="ask" lang="hi"></p>
+        <p class="ask-en" id="meaning"></p>
+      </div>
+    </article>
+  </div>
+  </section>
+
+  <section class="section money" id="money" hidden>
+    <div class="head">
+      <h2>What Is Actually Guaranteed</h2>
+      <p>Worked out from the figures in your document.</p>
+    </div>
+    <dl class="figures">
+      <div><dt>Paid in, over <span data-figure="premiumYears"></span> years</dt><dd data-figure="paid"></dd></div>
+      <div><dt>Guaranteed back, after <span data-figure="termYears"></span> years</dt><dd data-figure="back"></dd></div>
+      <div><dt>A year, not counting bonuses</dt><dd class="amber"><span data-figure="rate"></span>%</dd></div>
+    </dl>
+    <p class="note">Each premium is taken as paid at the start of its year, the guaranteed amount as arriving when the term ends. Bonuses, taxes and charges are left out.</p>
+  </section>
+
+  <section class="section take" id="take">
+    <div class="head">
+      <h2>Ask These</h2>
+      <p>Before you sign. If you have already signed, the evidence pack has a complaint draft.</p>
+    </div>
+    <ol class="questions" id="questions"></ol>
+    <p class="centre"><a class="cta" id="evidence" href="evidence.html">Open the evidence pack<span class="round" aria-hidden="true"><i class="tri"></i></span></a></p>
+  </section>
+
+  <section class="section narrow" id="who">
+    <div class="head">
+      <h2>Who Said What</h2>
+      <p>Likhit decides who is selling from what is said. Untick anything the seller did not say, tick what it missed, and check again.</p>
+    </div>
+    <ol class="transcript roles" id="transcript"></ol>
+    <p class="centre"><button type="button" class="cta" id="again" disabled>Check again<span class="round" aria-hidden="true"><i class="tri"></i></span></button></p>
+  </section>
+
+  <section class="section narrow centre">
+    <p class="note">These files are deleted from the server after an hour.</p>
+    <p><button type="button" class="quiet" id="delete">Delete my files now</button></p>
+    <p class="problem" id="problem" role="alert"></p>
+  </section>
+</div>
+</main>
+
+<footer><p>This is not legal or financial advice. Likhit can be wrong. Check every line against your own document before you act on it.</p></footer>
+
+<audio id="audio" preload="auto"></audio>
+<script src="common.js"></script>
+<script src="case.js"></script>
+</body>
+</html>
