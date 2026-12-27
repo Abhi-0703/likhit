@@ -8,9 +8,8 @@ from fastapi.testclient import TestClient
 from reportlab.pdfgen.canvas import Canvas
 
 from engine import cache
-from server import access
 from server import app as server
-from server import files
+from server import files, limits
 from server.files import UserError
 from server.jobs import Jobs
 from server.memory import sentences
@@ -43,10 +42,9 @@ def client(tmp_path, monkeypatch):
     jobs = Jobs(tmp_path / "uploads")
     monkeypatch.setattr(jobs, "start", lambda job: jobs.all.__setitem__(job.id, job))
     monkeypatch.setattr(server, "jobs", jobs)
-    monkeypatch.delenv("LIKHIT_ACCESS_CODE", raising=False)
-    monkeypatch.delenv("LIKHIT_DAILY_LIMIT", raising=False)
-    monkeypatch.setattr(access, "wrong", [])
-    monkeypatch.setattr(access, "spent", [])
+    for setting in ["LIKHIT_VISITOR_LIMIT", "LIKHIT_DAILY_LIMIT", "LIKHIT_VISITOR_HEADER"]:
+        monkeypatch.delenv(setting, raising=False)
+    monkeypatch.setattr(limits, "spent", [])
     return TestClient(server.app)
 
 
@@ -148,56 +146,53 @@ def test_the_person_can_correct_who_said_what(client):
     assert reply.status_code == 202 and server.jobs.get(case_id).seller_lines == {2, 3}
 
 
-def test_a_locked_server_takes_nothing_without_the_code(client, monkeypatch):
-    monkeypatch.setenv("LIKHIT_ACCESS_CODE", "mango-river-42")
-
-    reply = upload(client, silence(1), pdf())
-
-    assert reply.status_code == 401
-    assert client.get("/health").json()["locked"] is True
-    assert not server.jobs.uploads.exists()
+def from_address(client, address: str):
+    return upload(client, silence(1), pdf(), **{"cf-connecting-ip": address})
 
 
-def test_a_program_can_send_the_code_in_a_header(client, monkeypatch):
-    monkeypatch.setenv("LIKHIT_ACCESS_CODE", "mango-river-42")
-
-    reply = upload(client, silence(1), pdf(), **{"x-access-code": "mango-river-42"})
-
-    assert reply.status_code == 202
+def test_nothing_is_limited_unless_set(client):
+    assert client.get("/health").json()["left"] is None
 
 
-def test_a_person_types_the_code_once(client, monkeypatch):
-    monkeypatch.setenv("LIKHIT_ACCESS_CODE", "mango-river-42")
+def test_one_visitor_cannot_use_more_than_their_share(client, monkeypatch):
+    monkeypatch.setenv("LIKHIT_VISITOR_LIMIT", "1")
+    monkeypatch.setenv("LIKHIT_VISITOR_HEADER", "cf-connecting-ip")
 
-    assert client.post("/v1/unlock", json={"code": "guess"}).status_code == 401
-    unlocked = client.post("/v1/unlock", json={"code": "mango-river-42"})
+    first, second, other = (from_address(client, a) for a in ["203.0.113.5", "203.0.113.5", "203.0.113.9"])
 
-    assert "mango" not in unlocked.headers["set-cookie"]
-    assert "HttpOnly" in unlocked.headers["set-cookie"]
-    assert client.get("/health").json()["locked"] is False
-    assert upload(client, silence(1), pdf()).status_code == 202
-
-
-def test_guessing_the_code_is_stopped(client, monkeypatch):
-    monkeypatch.setenv("LIKHIT_ACCESS_CODE", "mango-river-42")
-
-    for _ in range(access.MAX_WRONG_PER_HOUR):
-        client.post("/v1/unlock", json={"code": "guess"})
-
-    assert client.post("/v1/unlock", json={"code": "mango-river-42"}).status_code == 429
+    assert [first.status_code, second.status_code, other.status_code] == [202, 429, 202]
+    assert len(list(server.jobs.uploads.iterdir())) == 2  # the refused upload left nothing
+    assert client.get("/health", headers={"cf-connecting-ip": "203.0.113.5"}).json()["left"] == 0
 
 
-def test_the_daily_limit_holds_and_keeps_nothing(client, monkeypatch):
-    monkeypatch.setenv("LIKHIT_DAILY_LIMIT", "1")
+def test_a_header_is_believed_only_when_the_host_is_said_to_write_it(client, monkeypatch):
+    monkeypatch.setenv("LIKHIT_VISITOR_LIMIT", "1")
 
-    first, second = upload(client, silence(1), pdf()), upload(client, silence(1), pdf())
+    first, pretending = from_address(client, "203.0.113.5"), from_address(client, "198.51.100.7")
+
+    assert (first.status_code, pretending.status_code) == (202, 429)
+
+
+def test_new_addresses_from_one_connection_count_as_one_visitor(client, monkeypatch):
+    monkeypatch.setenv("LIKHIT_VISITOR_LIMIT", "1")
+    monkeypatch.setenv("LIKHIT_VISITOR_HEADER", "cf-connecting-ip")
+
+    first, second = from_address(client, "2001:db8:1:2::1"), from_address(client, "2001:db8:1:2:ffff::9")
 
     assert (first.status_code, second.status_code) == (202, 429)
-    assert [p.name for p in server.jobs.uploads.iterdir()] == [first.json()["id"]]
 
 
-def test_a_live_session_needs_the_code_too(client, monkeypatch):
-    monkeypatch.setenv("LIKHIT_ACCESS_CODE", "mango-river-42")
+def test_everybody_together_has_a_limit_too(client, monkeypatch):
+    monkeypatch.setenv("LIKHIT_DAILY_LIMIT", "1")
+    monkeypatch.setenv("LIKHIT_VISITOR_HEADER", "cf-connecting-ip")
+
+    first, second = from_address(client, "203.0.113.5"), from_address(client, "203.0.113.9")
+
+    assert (first.status_code, second.status_code) == (202, 429)
+
+
+def test_a_live_session_counts_too(client, monkeypatch):
+    monkeypatch.setenv("LIKHIT_VISITOR_LIMIT", "0")
 
     with client.websocket_connect("/v1/live?kind=insurance") as socket:
-        assert socket.receive_json() == {"event": "error", "message": "Enter the access code first."}
+        assert socket.receive_json()["message"].startswith("You have used")

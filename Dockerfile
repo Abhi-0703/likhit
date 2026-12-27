@@ -20,6 +20,5 @@ COPY web web
 RUN useradd --create-home likhit && chown -R likhit /app
 USER likhit
 
-# The host says which port to listen on, in PORT. The last two settings tell the server it sits
-# behind the host's front door, so it knows visitors arrived over https.
-CMD ["sh", "-c", "exec uvicorn server.app:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips '*'"]
+# The host says which port to listen on, in PORT.
+CMD ["sh", "-c", "exec uvicorn server.app:app --host 0.0.0.0 --port ${PORT:-8000} --no-proxy-headers"]

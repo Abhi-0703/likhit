@@ -19,7 +19,7 @@ from pydantic import BaseModel
 from engine.pipeline import VERSION
 from engine.sarvam.client import get_client
 from engine.sarvam.speech import speak
-from server import access, files, live
+from server import files, limits, live
 from server.files import UserError
 from server.jobs import ROOT, Jobs, load_pack
 from server.memory import MAX_CLIP_SECONDS, MAX_TYPED
@@ -71,13 +71,6 @@ async def only_our_pages(request: Request, call_next):
     size = request.headers.get("content-length", "")
     if request.method == "POST" and not (size.isdigit() and int(size) <= MAX_REQUEST_BYTES):
         return fail("The upload is too large.", 413, "refused")
-    # Everything that is sent to us can cost credits. Refuse it here, before reading what was sent.
-    if request.method == "POST" and request.url.path != "/v1/unlock":
-        try:
-            if not access.allowed(request):
-                return fail("Enter the access code first.", 401, "locked")
-        except UserError as error:
-            return fail(error.message, error.status, "locked")
     return await call_next(request)
 
 
@@ -91,31 +84,17 @@ async def read(upload: UploadFile, limit: int) -> bytes:
 
 @app.get("/health")
 def health(request: Request) -> dict:
-    return {"ok": True, "version": VERSION, "locked": not access.allowed(request)}
-
-
-class Code(BaseModel):
-    code: str
-
-
-@app.post("/v1/unlock")
-def unlock(given: Code, request: Request) -> JSONResponse:
-    """Trade the access code for a cookie, so a person types it once a day."""
-    if access.code() and not access.try_code(given.code):
-        raise UserError("That code is not right.", 401)
-    reply = JSONResponse({"ok": True})
-    reply.set_cookie(access.COOKIE, access.mark(), max_age=access.COOKIE_SECONDS, httponly=True,
-                     samesite="strict", secure=request.url.scheme == "https")
-    return reply
+    return {"ok": True, "version": VERSION, "left": limits.left(limits.visitor(request))}
 
 
 @app.post("/v1/cases", status_code=202)
-async def new_case(kind: str = Form(), audio: UploadFile = File(), document: UploadFile = File()) -> dict:
+async def new_case(request: Request, kind: str = Form(), audio: UploadFile = File(),
+                   document: UploadFile = File()) -> dict:
     job = jobs.new(kind, "recording")
     try:
         files.save_document(await read(document, files.MAX_PDF_BYTES), job.folder)
         files.save_audio(await read(audio, files.MAX_AUDIO_BYTES), job.folder)
-        access.spend()
+        limits.spend(limits.visitor(request))
     except Exception:
         shutil.rmtree(job.folder, ignore_errors=True)
         raise
@@ -124,7 +103,7 @@ async def new_case(kind: str = Form(), audio: UploadFile = File(), document: Upl
 
 
 @app.post("/v1/memory", status_code=202)
-async def from_memory(kind: str = Form(), document: UploadFile = File(), text: str = Form(""),
+async def from_memory(request: Request, kind: str = Form(), document: UploadFile = File(), text: str = Form(""),
                       audio: UploadFile | None = File(None)) -> dict:
     if not text.strip() and not audio:
         raise UserError("Say or type what you were promised.")
@@ -136,7 +115,7 @@ async def from_memory(kind: str = Form(), document: UploadFile = File(), text: s
         files.save_document(await read(document, files.MAX_PDF_BYTES), job.folder)
         if audio:
             files.save_audio(await read(audio, files.MAX_AUDIO_BYTES), job.folder, MAX_CLIP_SECONDS)
-        access.spend()
+        limits.spend(limits.visitor(request))
     except Exception:
         shutil.rmtree(job.folder, ignore_errors=True)
         raise
@@ -156,9 +135,9 @@ class SellerLines(BaseModel):
 
 
 @app.post("/v1/cases/{case_id}/roles", status_code=202)
-def correct_roles(case_id: str, chosen: SellerLines) -> dict:
+def correct_roles(case_id: str, chosen: SellerLines, request: Request) -> dict:
     """The person says which lines were the seller's, and the case is checked again."""
-    access.spend()
+    limits.spend(limits.visitor(request))
     jobs.check_again(case_id, set(chosen.seller_lines))
     return {"id": case_id}
 
@@ -210,11 +189,9 @@ async def live_mode(socket: WebSocket, kind: str = "insurance"):
         return
     await socket.accept()
     try:
-        if not access.allowed(socket):
-            raise UserError("Enter the access code first.", 401)
         if live_sessions:
             raise UserError("Another live session is running.", 429)
-        access.spend()
+        limits.spend(limits.visitor(socket))
     except UserError as error:
         await socket.send_json({"event": "error", "message": error.message})
         await socket.close()

@@ -10,7 +10,9 @@ services:
     envVars:
       - key: SARVAM_API_KEY
         sync: false
-      - key: LIKHIT_ACCESS_CODE
-        sync: false
+      - key: LIKHIT_VISITOR_LIMIT
+        value: "5"
       - key: LIKHIT_DAILY_LIMIT
-        value: "15"
+        value: "25"
+      - key: LIKHIT_VISITOR_HEADER
+        value: cf-connecting-ip

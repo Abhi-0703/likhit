@@ -11,13 +11,15 @@ const byId = (id) => document.getElementById(id);
 // Where the hosted server lives. The static copy of the site points people there.
 const HOSTED = "";
 
-// Show the part of a page that needs our server: the access code box, the page itself, or why not.
+// Show the part of a page that needs our server, or say why it cannot be used.
 function needServer() {
   fetch("health")
     .then((response) => response.json())
     .then((reply) => {
       if (!reply.ok) throw new Error();
-      byId(reply.locked ? "locked" : "online").hidden = false;
+      byId("online").hidden = false;
+      // A public server limits each visitor, so say how many are left before anything is sent.
+      if (reply.left !== null) byId("online").prepend(make("p", "hint", `Checks left for you today: ${reply.left}.`));
     })
     .catch(() => {
       byId("offline").hidden = false;
@@ -26,18 +28,6 @@ function needServer() {
       link.href = HOSTED + location.pathname.split("/").pop() + location.hash;
       byId("offline").append(" ", link);
     });
-
-  byId("locked").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const response = await fetch("v1/unlock", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: byId("code").value }),
-    });
-    if (!response.ok) return void (byId("locked-problem").textContent = (await response.json()).error.message);
-    byId("locked").hidden = true;
-    byId("online").hidden = false;
-  });
 }
 
 // Make an element. Text is set as text, never as HTML, so nothing in a document can run as code.

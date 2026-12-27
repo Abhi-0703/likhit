@@ -141,16 +141,10 @@ Otherwise it is deleted after an hour.
 
 Errors always look like `{"error": {"code": "...", "message": "..."}}`, with a message a person can act on.
 
-## Access code
+## Limits on a public server
 
-A public server is started with `LIKHIT_ACCESS_CODE`. Every `POST`, and the live connection, then needs it:
-
-```bash
-curl -H "X-Access-Code: your-code" -F kind=insurance -F audio=@talk.mp3 -F document=@policy.pdf https://your-server/v1/cases
-```
-
-Browsers send it once to `POST /v1/unlock` (`{"code": "..."}`) and get a cookie for a day. The example client takes `--code`.
+No key or sign-in is needed. Each visitor, told apart by network address, may start a set number of checks and live sessions in 24 hours, and so may everybody together. Over either limit the reply is `429`. `GET /health` says how many you have left in `left` (`null` when nothing is limited).
 
 ## Before a bank could really use it
 
-This is a prototype. **One shared access code is not sign-in**: there are no separate users or keys, and no record of who did what. A bank would need those, a proper job queue, storage rules agreed with the bank, masking of personal details, and testing on real recordings.
+This is a prototype. It has **no sign-in or API keys**: the limits above only slow misuse down, since a network address can be changed. A bank would need authentication, a proper job queue, storage rules agreed with the bank, masking of personal details, and testing on real recordings.

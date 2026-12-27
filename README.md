@@ -55,11 +55,14 @@ Your files are sent to Sarvam's services to be read. Our server deletes them aft
 
 The [Dockerfile](Dockerfile) builds the server, and [render.yaml](render.yaml) describes it to [Render](https://render.com) (New > Blueprint). Set these on the host:
 
+There is no sign-in, so that anyone can try it. Instead each visitor and the server as a whole have a daily limit.
+
 | Setting | Use |
 |---|---|
 | `SARVAM_API_KEY` | Your key |
-| `LIKHIT_ACCESS_CODE` | Always set this on a public server: without the code, nobody can start a check |
-| `LIKHIT_DAILY_LIMIT` | The most checks and live sessions in 24 hours |
+| `LIKHIT_VISITOR_LIMIT` | Checks and live sessions one visitor may start in 24 hours |
+| `LIKHIT_DAILY_LIMIT` | The most for everybody together in 24 hours |
+| `LIKHIT_VISITOR_HEADER` | The header the host writes with the visitor's address (`cf-connecting-ip` on Render) |
 
 A free server sleeps when nobody is using it, takes about a minute to wake, and forgets all cases when it does.
 

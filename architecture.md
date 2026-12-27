@@ -83,7 +83,7 @@ packs/
   loan.yaml
 server/
   app.py             the web addresses, and the limits on them
-  access.py          access code and daily limit, for a public server
+  limits.py          daily limits per visitor and in total, for a public server
   files.py           checks and tidies uploads
   jobs.py            runs one check at a time, deletes old ones
   memory.py          the "from memory" way in
@@ -236,12 +236,11 @@ browser microphone -> 16 kHz mono PCM -> our server -> Saaras realtime
 | `GET /v1/cases/{id}/audio`, `/pages/{n}.png`, `/speak/{n}` | The recording, the document's pages, a result read aloud |
 | `DELETE /v1/cases/{id}` | Delete everything about the case |
 | `WS /v1/live` | Live mode |
-| `POST /v1/unlock` | Trade the access code for a cookie |
-| `GET /health` | Is it running, and does it want the code? |
+| `GET /health` | Is it running, and how many checks has this visitor left? |
 
 The server replies to an upload at once and works through jobs one at a time, so the page asks every two seconds how far it has got.
 
-Limits: recordings of 10 minutes and 25 MB, documents of 10 pages and 5 MB, 20 new cases an hour, 3 waiting, 3 re-checks a case. Requests from other websites are refused. On a public server, an access code (`server/access.py`) is needed for every `POST` and for live mode, a daily limit caps spending, and 30 wrong codes an hour stops guessing. The format of a recording is read from its first bytes and ffmpeg is told which reader to use, so an upload cannot make it open other files or addresses. Errors use plain language and one shape: `{"error": {"code", "message"}}`.
+Limits: recordings of 10 minutes and 25 MB, documents of 10 pages and 5 MB, 20 new cases an hour, 3 waiting, 3 re-checks a case. Requests from other websites are refused. On a public server there is no sign-in; instead each visitor (by network address) and everybody together have a daily limit on checks and live sessions (`server/limits.py`). The counts are kept in memory, so they restart when the server does. The format of a recording is read from its first bytes and ffmpeg is told which reader to use, so an upload cannot make it open other files or addresses. Errors use plain language and one shape: `{"error": {"code", "message"}}`.
 
 ## 9. Website
 
@@ -315,8 +314,9 @@ Run a 5-pitch trial before any full run. Saved responses mean repeat runs cost l
 | Variable | Use |
 |---|---|
 | `SARVAM_API_KEY` | Required for the engine and server |
-| `LIKHIT_ACCESS_CODE` | On a public server: needed to start a check or a live session |
-| `LIKHIT_DAILY_LIMIT` | The most checks and live sessions in 24 hours; no limit if unset |
+| `LIKHIT_VISITOR_LIMIT` | Checks and live sessions one visitor may start in 24 hours; no limit if unset |
+| `LIKHIT_DAILY_LIMIT` | The same for everybody together |
+| `LIKHIT_VISITOR_HEADER` | The header the host's front door writes with the visitor's address |
 | `TTS_MODEL` | Voice model; defaults to `bulbul:v4-flash` |
 | `MOCK=1` | Uses saved responses, with no API calls. Never used for results |
 
