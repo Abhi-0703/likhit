@@ -9,6 +9,7 @@ from pydantic import BaseModel
 
 from engine.models import Utterance
 from engine.sarvam.llm import ask_json
+from engine.verify import takes_back
 
 INSTRUCTIONS = """You are given a conversation between a seller and a customer, in Hindi mixed with English,
 one numbered line at a time. Say which lines the seller spoke.
@@ -32,9 +33,21 @@ class SellerLines(BaseModel):
     seller_lines: list[int]
 
 
+def keep_corrections_with_the_seller(utterances: list[Utterance]) -> None:
+    """Give the seller a correction that was labelled as the customer's.
+
+    Only the one selling takes a claim back. The model often missed that, and then the withdrawn
+    claim was still checked, and the seller accused of something they had already corrected.
+    """
+    for before, line in zip(utterances, utterances[1:]):
+        if before.role == "seller" and takes_back(line.text):
+            line.role = "seller"
+
+
 def label_roles(get_client, utterances: list[Utterance]) -> None:
     """Set each line's role to seller or buyer."""
     numbered = "\n".join(f"{u.id}. {u.text}" for u in utterances)
     seller = set(ask_json(get_client, INSTRUCTIONS, numbered, SellerLines, EXAMPLES).seller_lines)
     for utterance in utterances:
         utterance.role = "seller" if utterance.id in seller else "buyer"
+    keep_corrections_with_the_seller(utterances)

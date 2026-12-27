@@ -1,0 +1,67 @@
+# Made by hand to trigger known mistakes. `key` is the answer sheet; the engine never reads it.
+voices:
+  seller: kabir_hi_conversational
+  buyer: kavya_hi_conversational
+script:
+- - seller
+  - Sorry madam, आपको इतनी देर बैठना पड़ा।
+- - seller
+  - इसमें कोई charge नहीं कटता।
+- - seller
+  - माफ़ कीजिए, एक phone आ गया था।
+- - seller
+  - साल का 50,000 रुपये, और 7 साल तक।
+- - buyer
+  - बीच में ज़रूरत पड़ी तो?
+- - seller
+  - पैसा आप कभी भी निकाल सकती हैं।
+- - seller
+  - Sorry, form थोड़ा लंबा है, यहाँ sign कर दीजिए।
+key:
+- line: 2
+  type: charges
+  verdict: written
+- line: 4
+  type: premium_amount
+  verdict: written
+- line: 4
+  type: premium_term
+  verdict: written
+- line: 6
+  type: withdrawal
+  verdict: contradicted
+policy:
+  title: Kadamb Life Sanchay Plan
+  subtitle: Policy terms and conditions. Sold through Jacaranda Bank.
+  schedule:
+  - - Policyholder
+    - Meena Gupta
+  - - Annual premium
+    - Rs. 50,000
+  - - Premium payment term
+    - 7 years
+  - - Policy term
+    - 15 years
+  - - Sum assured on death
+    - Rs. 5,00,000
+  - - Guaranteed maturity benefit
+    - Rs. 4,05,000
+  clauses:
+  - - Nature of this product
+    - This is a non-linked, participating life insurance policy. It is not a fixed deposit or any other bank deposit.
+  - - Premiums
+    - The annual premium of Rs. 50,000 is payable at the start of each policy year for 7 years.
+  - - Death benefit
+    - On the death of the life assured during the policy term, the nominee receives Rs. 5,00,000, provided due premiums have been paid.
+  - - Maturity benefit
+    - If the life assured survives the term of 15 years, the guaranteed maturity benefit of Rs. 4,05,000 is payable.
+  - - Bonus
+    - Bonuses may be declared. They are not guaranteed and may be nil in any year.
+  - - Surrender
+    - The policy acquires a surrender value only after 3 full years' premiums have been paid. Nothing is payable on withdrawal before that. After that, the surrender value may be withdrawn.
+  - - Charges
+    - No administration charge, allocation charge or other fee is deducted under this policy.
+  - - Free look period
+    - The policyholder may return this policy within 30 days of receiving it.
+  - - Entire contract
+    - No spoken statement by any employee or agent changes these terms.

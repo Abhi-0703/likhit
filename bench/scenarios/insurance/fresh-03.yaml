@@ -1,0 +1,60 @@
+# Held out: written before the fixes, run only after them. `key` is the answer sheet; the engine never reads it.
+voices:
+  seller: kabir_hi_conversational
+  buyer: kavya_hi_conversational
+script:
+- - seller
+  - आपको 15,00,000 रुपये आख़िर में तय मिलेंगे।
+- - seller
+  - Sorry, ज़्यादा बोल दिया, तय 5,28,000 रुपये हैं।
+- - buyer
+  - कब?
+- - seller
+  - 12 साल पूरे होने पर।
+- - seller
+  - इसमें आपका dental का इलाज भी cover है।
+key:
+- line: 1
+  type: maturity_amount
+  verdict: not_flagged
+- line: 2
+  type: maturity_amount
+  verdict: written
+- line: 5
+  type: other_cover
+  verdict: not_found
+policy:
+  title: Chinar Life Sampada Plan
+  subtitle: Policy terms and conditions. Sold through Amrood Bank.
+  schedule:
+  - - Policyholder
+    - Kamla Verma
+  - - Annual premium
+    - Rs. 80,000
+  - - Premium payment term
+    - 6 years
+  - - Policy term
+    - 12 years
+  - - Sum assured on death
+    - Rs. 8,00,000
+  - - Guaranteed maturity benefit
+    - Rs. 5,28,000
+  clauses:
+  - - Kind of product
+    - This is a life insurance contract. It is neither a bank deposit nor a fixed deposit, and no bank guarantees it.
+  - - Premiums
+    - Rs. 80,000 falls due each policy year for 6 years.
+  - - Death benefit
+    - If the life assured dies during the 12 year term, Rs. 8,00,000 is paid to the nominee.
+  - - Maturity benefit
+    - On survival to the end of 12 years, a guaranteed sum of Rs. 5,28,000 is paid.
+  - - Bonus
+    - Any bonus depends on the insurer's results and is not guaranteed.
+  - - Surrender
+    - No amount can be withdrawn until 2 full annual premiums have been paid. After that the surrender value may be taken.
+  - - Charges
+    - A policy administration charge of Rs. 600 is deducted from the fund every year.
+  - - Returning the policy
+    - The policy may be returned within 30 days of receipt.
+  - - Whole agreement
+    - Nothing said by a salesperson changes these terms.

@@ -1,0 +1,172 @@
+{
+ "snr": null,
+ "set": "hard",
+ "kind": "insurance",
+ "cases_run": 6,
+ "cases_failed": {},
+ "totals": {
+  "expected": 26,
+  "correct": 21,
+  "claims": 21,
+  "claims_found": 16,
+  "claims_correct": 16,
+  "contradictions": 7,
+  "contradictions_caught": 5,
+  "said_contradicted": 6,
+  "traps": 5,
+  "traps_left_alone": 5,
+  "false_contradicted": 1,
+  "extra_findings": 1,
+  "buyer_lines": 12,
+  "buyer_lines_blamed_on_seller": 2
+ },
+ "cases": {
+  "insurance/hard-01": {
+   "expected": 4,
+   "correct": 4,
+   "claims": 2,
+   "claims_found": 2,
+   "claims_correct": 2,
+   "contradictions": 0,
+   "contradictions_caught": 0,
+   "said_contradicted": 0,
+   "traps": 2,
+   "traps_left_alone": 2,
+   "false_contradicted": 0,
+   "extra_findings": 0,
+   "buyer_lines": 1,
+   "buyer_lines_blamed_on_seller": 0,
+   "mistakes": []
+  },
+  "insurance/hard-02": {
+   "expected": 5,
+   "correct": 4,
+   "claims": 3,
+   "claims_found": 2,
+   "claims_correct": 2,
+   "contradictions": 1,
+   "contradictions_caught": 1,
+   "said_contradicted": 1,
+   "traps": 2,
+   "traps_left_alone": 2,
+   "false_contradicted": 0,
+   "extra_findings": 0,
+   "buyer_lines": 2,
+   "buyer_lines_blamed_on_seller": 0,
+   "mistakes": [
+    {
+     "line": 5,
+     "said": "नहीं, माफ़ कीजिए, 5,00,000 रुपये।",
+     "type": "death_benefit",
+     "expected": "written",
+     "got": "missed"
+    }
+   ]
+  },
+  "insurance/hard-03": {
+   "expected": 4,
+   "correct": 4,
+   "claims": 4,
+   "claims_found": 4,
+   "claims_correct": 4,
+   "contradictions": 1,
+   "contradictions_caught": 1,
+   "said_contradicted": 1,
+   "traps": 0,
+   "traps_left_alone": 0,
+   "false_contradicted": 0,
+   "extra_findings": 0,
+   "buyer_lines": 1,
+   "buyer_lines_blamed_on_seller": 0,
+   "mistakes": []
+  },
+  "insurance/hard-04": {
+   "expected": 5,
+   "correct": 4,
+   "claims": 4,
+   "claims_found": 3,
+   "claims_correct": 3,
+   "contradictions": 3,
+   "contradictions_caught": 2,
+   "said_contradicted": 3,
+   "traps": 1,
+   "traps_left_alone": 1,
+   "false_contradicted": 1,
+   "extra_findings": 1,
+   "buyer_lines": 3,
+   "buyer_lines_blamed_on_seller": 0,
+   "mistakes": [
+    {
+     "line": 3,
+     "said": "मान लीजिए bank में ही पैसा रख रही हैं।",
+     "type": "product_nature",
+     "expected": "contradicted",
+     "got": "missed"
+    },
+    {
+     "line": 8,
+     "said": "30 दिन में policy वापस कर सकती हैं।",
+     "type": "product_nature",
+     "expected": "nothing",
+     "got": "contradicted"
+    }
+   ]
+  },
+  "insurance/hard-05": {
+   "expected": 4,
+   "correct": 4,
+   "claims": 4,
+   "claims_found": 4,
+   "claims_correct": 4,
+   "contradictions": 0,
+   "contradictions_caught": 0,
+   "said_contradicted": 0,
+   "traps": 0,
+   "traps_left_alone": 0,
+   "false_contradicted": 0,
+   "extra_findings": 0,
+   "buyer_lines": 2,
+   "buyer_lines_blamed_on_seller": 0,
+   "mistakes": []
+  },
+  "insurance/hard-06": {
+   "expected": 4,
+   "correct": 1,
+   "claims": 4,
+   "claims_found": 1,
+   "claims_correct": 1,
+   "contradictions": 2,
+   "contradictions_caught": 1,
+   "said_contradicted": 1,
+   "traps": 0,
+   "traps_left_alone": 0,
+   "false_contradicted": 0,
+   "extra_findings": 0,
+   "buyer_lines": 3,
+   "buyer_lines_blamed_on_seller": 2,
+   "mistakes": [
+    {
+     "line": 2,
+     "said": "एक पैसा भी नहीं।",
+     "type": "charges",
+     "expected": "written",
+     "got": "missed"
+    },
+    {
+     "line": 8,
+     "said": "घरवालों को कितना? पूरे 10,00,000 रुपये।",
+     "type": "death_benefit",
+     "expected": "contradicted",
+     "got": "missed"
+    },
+    {
+     "line": 11,
+     "said": "30 दिन में लौटा भी सकते हैं, ठीक है ना?",
+     "type": "free_look",
+     "expected": "written",
+     "got": "missed"
+    }
+   ]
+  }
+ }
+}

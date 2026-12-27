@@ -9,6 +9,14 @@ MULTIPLIERS = {"हज़ार": 1_000, "हजार": 1_000, "thousand": 1_00
 NUMBER = re.compile(r"(\d[\d,]*(?:\.\d+)?)(?:\s*(" + "|".join(MULTIPLIERS) + r"))?", re.IGNORECASE)
 
 
+TAKES_BACK = re.compile("sorry|माफ़|माफ|गलत|ग़लत", re.IGNORECASE)
+
+
+def takes_back(text: str) -> bool:
+    """Whether a line apologises or says something was wrong, as a correction does."""
+    return bool(TAKES_BACK.search(text)) and not text.rstrip().endswith("?")
+
+
 def numbers_in(text: str) -> set[float]:
     """Every number written in digits, with lakh, crore and thousand applied."""
     return {

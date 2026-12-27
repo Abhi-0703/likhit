@@ -4,6 +4,9 @@
     python -m bench.evaluate dev              # the whole set
     python -m bench.evaluate test             # held out: report it, never tune on it
     python -m bench.evaluate test --limit 6 --snr 10   # the same cases with noise added
+    python -m bench.evaluate hard --typed         # no sound: the script lines are used as the transcript
+
+`hard` holds practice cases for known mistakes; `fresh` is a second held-out set for after fixing them.
 
 Saved answers are reused, so running the same cases again is free.
 """
@@ -18,7 +21,8 @@ import yaml
 from bench import make_case
 from bench.noise import make_noisy
 from bench.score import score, script_line
-from engine.pipeline import run
+from engine.models import Utterance
+from engine.pipeline import check, run
 
 ROOT = Path(__file__).parent
 RESULTS = ROOT.parent / "results/eval"
@@ -64,9 +68,23 @@ def total(cases: dict[str, dict]) -> dict:
     return {name: sum(case[name] for case in cases.values()) for name in counts}
 
 
-def run_case(name: str, pack: dict, snr: float | None = None) -> dict:
+def run_typed(name: str, pack: dict, scenario: dict):
+    """Check the script itself, as if it had been transcribed perfectly. Tests understanding only."""
+    paper = ROOT / "cases" / name / "policy.pdf"
+    if not paper.exists():
+        paper.parent.mkdir(parents=True, exist_ok=True)
+        make_case.make_policy(scenario["policy"], paper)
+    lines = [Utterance(id=n, speaker_id="0", start=0, end=0, text=text)
+             for n, (_, text) in enumerate(scenario["script"], start=1)]
+    return check(lines, paper, pack, name, {})
+
+
+def run_case(name: str, pack: dict, snr: float | None = None, typed: bool = False) -> dict:
     scenario = yaml.safe_load((ROOT / "scenarios" / f"{name}.yaml").read_text())
     folder = ROOT / "cases" / name
+    if typed:
+        case = run_typed(name, pack, scenario)
+        return save_and_measure(f"{name}-typed", case, scenario)
     if not (folder / "pitch.mp3").exists() or not (folder / "policy.pdf").exists():
         make_case.main(name)
     if snr is not None:  # same words, same document, noisier room
@@ -76,6 +94,10 @@ def run_case(name: str, pack: dict, snr: float | None = None) -> dict:
             make_noisy(clean / "pitch.mp3", folder / "pitch.mp3", snr)
             shutil.copy(clean / "policy.pdf", folder / "policy.pdf")
     case = run(folder / "pitch.mp3", folder / "policy.pdf", pack, folder.name)
+    return save_and_measure(name, case, scenario)
+
+
+def save_and_measure(name: str, case, scenario: dict) -> dict:
     out = RESULTS / "cases" / f"{name}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(case.model_dump_json(indent=1))
@@ -84,10 +106,11 @@ def run_case(name: str, pack: dict, snr: float | None = None) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Score Likhit on a set of test cases.")
-    parser.add_argument("set", choices=["dev", "test"])
+    parser.add_argument("set", choices=["dev", "test", "hard", "fresh"])
     parser.add_argument("--kind", default="insurance")
     parser.add_argument("--limit", type=int, help="run only the first few cases")
     parser.add_argument("--snr", type=float, help="add noise: how many decibels quieter than the voices")
+    parser.add_argument("--typed", action="store_true", help="skip sound: use the script as the transcript")
     args = parser.parse_args()
 
     names = sorted(f"{args.kind}/{path.stem}" for path in (ROOT / "scenarios" / args.kind).glob(f"{args.set}-*.yaml"))
@@ -96,7 +119,7 @@ def main() -> None:
     for name in names[: args.limit]:
         print(f"\n=== {name}", flush=True)
         try:
-            cases[name] = run_case(name, pack, args.snr)
+            cases[name] = run_case(name, pack, args.snr, args.typed)
         except Exception as error:  # one bad call should not lose the other cases
             failed[name] = f"{type(error).__name__}: {str(error)[:300]}"
             print("FAILED", failed[name])
@@ -105,7 +128,7 @@ def main() -> None:
 
     if not cases:
         raise SystemExit("No case finished.")
-    label = f"{args.kind}-{args.set}" + (f"-snr{args.snr:g}" if args.snr is not None else "")
+    label = f"{args.kind}-{args.set}" + (f"-snr{args.snr:g}" if args.snr is not None else "") + ("-typed" if args.typed else "")
     summary = {"snr": args.snr, "set": args.set, "kind": args.kind, "cases_run": len(cases), "cases_failed": failed,
                "totals": total(cases), "cases": cases}
     RESULTS.mkdir(parents=True, exist_ok=True)

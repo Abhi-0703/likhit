@@ -120,11 +120,26 @@ A fictional one-minute conversation in Hindi and English, and a fictional two-pa
 | Traps left alone (the buyer says it, the seller hedges or takes it back) | 22 of 23 |
 | Buyer lines taken as the seller's | 6 of 92 |
 
-Where it fails:
+That run describes the engine as it was on 26 December.
+
+### Change of 27 December: corrections
+
+A seller who said a figure, then "sorry" and the right one, could still be accused of the first. Code now cancels it. We wrote 8 new conversations full of corrections and awkward comparisons before making the change, and ran them once on both versions, as typed text (no audio):
+
+| Measure | Before | After |
+|---|---|---|
+| Right verdict | 15 of 27 | 18 of 27 |
+| Wrong "contradicted" | 4 | 3 |
+| Take-back traps left alone | 1 of 3 | 3 of 3 |
+
+These are deliberately hard, and typed text skips the listening step, so they are not comparable with the table above.
+
+Where it fails (26 December run):
 
 - **The seller's lines taken as the buyer's.** This caused 9 of the 11 missed promises.
 - **"Think of it as your FD."** All 10 times this came out unclear instead of contradicted.
-- **Taking a claim back** in the same breath can still be flagged.
+- **Taking a claim back** in the same breath can still be flagged. A correction in a new sentence that says "sorry" or "wrong" now cancels it.
+- **Different answers on different runs.** The language model is not fully repeatable.
 
 The twenty talks share sentence templates, so one weakness repeats many times. The scripts were written by the author of the engine, the voices are generated and nobody talks over anybody. Treat the numbers as an upper bound for this stage, not as accuracy on real sales calls. Full results: [results/eval/insurance-test.json](results/eval/insurance-test.json). The eight practice cases scored 46 of 46, which mostly shows they were tuned on.
 

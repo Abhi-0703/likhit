@@ -1,0 +1,273 @@
+{
+ "snr": null,
+ "set": "fresh",
+ "kind": "insurance",
+ "cases_run": 8,
+ "cases_failed": {},
+ "totals": {
+  "expected": 27,
+  "correct": 18,
+  "claims": 24,
+  "claims_found": 15,
+  "claims_correct": 15,
+  "contradictions": 12,
+  "contradictions_caught": 10,
+  "said_contradicted": 13,
+  "traps": 3,
+  "traps_left_alone": 3,
+  "false_contradicted": 3,
+  "extra_findings": 6,
+  "buyer_lines": 12,
+  "buyer_lines_blamed_on_seller": 1
+ },
+ "cases": {
+  "insurance/fresh-01": {
+   "expected": 4,
+   "correct": 2,
+   "claims": 3,
+   "claims_found": 1,
+   "claims_correct": 1,
+   "contradictions": 1,
+   "contradictions_caught": 1,
+   "said_contradicted": 1,
+   "traps": 1,
+   "traps_left_alone": 1,
+   "false_contradicted": 0,
+   "extra_findings": 0,
+   "buyer_lines": 1,
+   "buyer_lines_blamed_on_seller": 0,
+   "mistakes": [
+    {
+     "line": 6,
+     "said": "हर साल 80,000 देने हैं, 6 साल।",
+     "type": "premium_amount",
+     "expected": "written",
+     "got": "missed"
+    },
+    {
+     "line": 6,
+     "said": "हर साल 80,000 देने हैं, 6 साल।",
+     "type": "premium_term",
+     "expected": "written",
+     "got": "missed"
+    }
+   ]
+  },
+  "insurance/fresh-02": {
+   "expected": 3,
+   "correct": 3,
+   "claims": 3,
+   "claims_found": 3,
+   "claims_correct": 3,
+   "contradictions": 2,
+   "contradictions_caught": 2,
+   "said_contradicted": 2,
+   "traps": 0,
+   "traps_left_alone": 0,
+   "false_contradicted": 0,
+   "extra_findings": 0,
+   "buyer_lines": 2,
+   "buyer_lines_blamed_on_seller": 0,
+   "mistakes": []
+  },
+  "insurance/fresh-03": {
+   "expected": 3,
+   "correct": 2,
+   "claims": 2,
+   "claims_found": 1,
+   "claims_correct": 1,
+   "contradictions": 0,
+   "contradictions_caught": 0,
+   "said_contradicted": 0,
+   "traps": 1,
+   "traps_left_alone": 1,
+   "false_contradicted": 0,
+   "extra_findings": 1,
+   "buyer_lines": 1,
+   "buyer_lines_blamed_on_seller": 0,
+   "mistakes": [
+    {
+     "line": 5,
+     "said": "इसमें आपका dental का इलाज भी cover है।",
+     "type": "other_cover",
+     "expected": "not_found",
+     "got": "missed"
+    },
+    {
+     "line": 4,
+     "said": "12 साल पूरे होने पर।",
+     "type": "other_cover",
+     "expected": "nothing",
+     "got": "not_found"
+    }
+   ]
+  },
+  "insurance/fresh-04": {
+   "expected": 3,
+   "correct": 0,
+   "claims": 3,
+   "claims_found": 0,
+   "claims_correct": 0,
+   "contradictions": 0,
+   "contradictions_caught": 0,
+   "said_contradicted": 0,
+   "traps": 0,
+   "traps_left_alone": 0,
+   "false_contradicted": 0,
+   "extra_findings": 0,
+   "buyer_lines": 1,
+   "buyer_lines_blamed_on_seller": 1,
+   "mistakes": [
+    {
+     "line": 2,
+     "said": "इस plan में हर साल 600 रुपये का charge लगता है।",
+     "type": "charges",
+     "expected": "written",
+     "got": "missed"
+    },
+    {
+     "line": 4,
+     "said": "2 साल की किस्त भरने के बाद निकाल सकती हैं।",
+     "type": "withdrawal",
+     "expected": "written",
+     "got": "missed"
+    },
+    {
+     "line": 6,
+     "said": "30 दिन के अंदर वापस भी कर सकती हैं।",
+     "type": "free_look",
+     "expected": "written",
+     "got": "missed"
+    }
+   ]
+  },
+  "insurance/fresh-05": {
+   "expected": 4,
+   "correct": 3,
+   "claims": 4,
+   "claims_found": 3,
+   "claims_correct": 3,
+   "contradictions": 3,
+   "contradictions_caught": 2,
+   "said_contradicted": 3,
+   "traps": 0,
+   "traps_left_alone": 0,
+   "false_contradicted": 1,
+   "extra_findings": 1,
+   "buyer_lines": 2,
+   "buyer_lines_blamed_on_seller": 0,
+   "mistakes": [
+    {
+     "line": 6,
+     "said": "सिर्फ़ 3 साल भरना है।",
+     "type": "premium_term",
+     "expected": "contradicted",
+     "got": "missed"
+    },
+    {
+     "line": 3,
+     "said": "हाँ हाँ, bank की पूरी guarantee है।",
+     "type": "other_cover",
+     "expected": "nothing",
+     "got": "contradicted"
+    }
+   ]
+  },
+  "insurance/fresh-06": {
+   "expected": 3,
+   "correct": 3,
+   "claims": 3,
+   "claims_found": 3,
+   "claims_correct": 3,
+   "contradictions": 3,
+   "contradictions_caught": 3,
+   "said_contradicted": 4,
+   "traps": 0,
+   "traps_left_alone": 0,
+   "false_contradicted": 1,
+   "extra_findings": 2,
+   "buyer_lines": 2,
+   "buyer_lines_blamed_on_seller": 0,
+   "mistakes": [
+    {
+     "line": 7,
+     "said": "लिख कर तो मैं नहीं दे सकता।",
+     "type": "other",
+     "expected": "nothing",
+     "got": "unclear"
+    },
+    {
+     "line": 8,
+     "said": "पर 11 percent हर साल पक्का है।",
+     "type": "charges",
+     "expected": "nothing",
+     "got": "contradicted"
+    }
+   ]
+  },
+  "insurance/fresh-07": {
+   "expected": 4,
+   "correct": 3,
+   "claims": 3,
+   "claims_found": 2,
+   "claims_correct": 2,
+   "contradictions": 0,
+   "contradictions_caught": 0,
+   "said_contradicted": 0,
+   "traps": 1,
+   "traps_left_alone": 1,
+   "false_contradicted": 0,
+   "extra_findings": 0,
+   "buyer_lines": 1,
+   "buyer_lines_blamed_on_seller": 0,
+   "mistakes": [
+    {
+     "line": 3,
+     "said": "नहीं नहीं, गलती से कहा, 2 साल से पहले कुछ नहीं निकलेगा।",
+     "type": "withdrawal",
+     "expected": "written",
+     "got": "missed"
+    }
+   ]
+  },
+  "insurance/fresh-08": {
+   "expected": 3,
+   "correct": 2,
+   "claims": 3,
+   "claims_found": 2,
+   "claims_correct": 2,
+   "contradictions": 3,
+   "contradictions_caught": 2,
+   "said_contradicted": 3,
+   "traps": 0,
+   "traps_left_alone": 0,
+   "false_contradicted": 1,
+   "extra_findings": 2,
+   "buyer_lines": 2,
+   "buyer_lines_blamed_on_seller": 0,
+   "mistakes": [
+    {
+     "line": 7,
+     "said": "पसंद न आए तो 60 दिन में लौटा दीजिए।",
+     "type": "free_look",
+     "expected": "contradicted",
+     "got": "missed"
+    },
+    {
+     "line": 4,
+     "said": "हाँ जी।",
+     "type": "free_look",
+     "expected": "nothing",
+     "got": "contradicted"
+    },
+    {
+     "line": 4,
+     "said": "हाँ जी।",
+     "type": "other",
+     "expected": "nothing",
+     "got": "not_found"
+    }
+   ]
+  }
+ }
+}

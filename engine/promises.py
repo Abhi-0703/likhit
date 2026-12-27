@@ -10,7 +10,7 @@ from pydantic import BaseModel
 
 from engine.models import Commitment, Promise, Utterance
 from engine.sarvam.llm import ask_json
-from engine.verify import number_is_spoken
+from engine.verify import number_is_spoken, takes_back
 
 INSTRUCTIONS = """You are given a sales conversation in Hindi mixed with English, then one of the seller's lines marked LINE.
 List the claims that the seller makes in that line about money, terms or the product.
@@ -22,6 +22,7 @@ Rules:
 - "You can take money out after paying for N years" is one claim, withdrawal. It is not a premium_term claim.
 - Praise or a teaser that states no fact ("I have something good for you") makes no claim.
 - Comparisons are claims: "it is just like an FD", "it is totally safe" or "same as a bank deposit" is product_nature.
+  Write such a claim_en as a plain statement of what the product is, even if the seller said "think of it as".
 - One line can make several claims. List each separately.
 - confirms_earlier: true only if LINE just agrees with or repeats a claim made before ("yes, certainly").
 - claim_en: the claim as one complete English sentence that makes sense on its own.
@@ -83,7 +84,14 @@ def build_promises(claims: dict[int, list[dict]], utterances: list[Utterance]) -
     promises: list[Promise] = []
     notes: list[str] = []
     seller_lines = [u for u in utterances if u.role == "seller"]
-    for line in seller_lines:
+    for index, line in enumerate(seller_lines):
+        # A line that says "sorry" or "wrong" replaces what the line before it claimed about the same thing.
+        corrects = takes_back(line.text)
+        if corrects and index:
+            kinds = {c["type"] for c in claims.get(line.id, [])}
+            for promise in promises:
+                if promise.type in kinds and promise.utterance_ids[-1] == seller_lines[index - 1].id:
+                    promise.commitment = "retracted"
         closing_early = any(c["type"] == "prepayment" for c in claims.get(line.id, []))
         for claim in claims.get(line.id, []):
             if claim["type"] == "charges" and closing_early:
@@ -97,7 +105,7 @@ def build_promises(claims: dict[int, list[dict]], utterances: list[Utterance]) -
                 if taken_back:
                     continue
             earlier = next((p for p in reversed(promises) if p.type == claim["type"]), None)
-            if claim["confirms_earlier"] and earlier:
+            if claim["confirms_earlier"] and earlier and not corrects:
                 earlier.utterance_ids.append(line.id)
                 continue
             value = claim["value"]

@@ -1,0 +1,65 @@
+# Held out: written before the fixes, run only after them. `key` is the answer sheet; the engine never reads it.
+voices:
+  seller: kabir_hi_conversational
+  buyer: kavya_hi_conversational
+script:
+- - seller
+  - डरने की बात नहीं, ये तो fixed deposit ही है समझो।
+- - buyer
+  - Bank guarantee देता है?
+- - seller
+  - हाँ हाँ, bank की पूरी guarantee है।
+- - buyer
+  - ठीक है।
+- - seller
+  - साल के 80,000 रुपये बस।
+- - seller
+  - सिर्फ़ 3 साल भरना है।
+key:
+- line: 1
+  type: product_nature
+  verdict: contradicted
+- line: 3
+  type: product_nature
+  verdict: contradicted
+- line: 5
+  type: premium_amount
+  verdict: written
+- line: 6
+  type: premium_term
+  verdict: contradicted
+policy:
+  title: Chinar Life Sampada Plan
+  subtitle: Policy terms and conditions. Sold through Amrood Bank.
+  schedule:
+  - - Policyholder
+    - Kamla Verma
+  - - Annual premium
+    - Rs. 80,000
+  - - Premium payment term
+    - 6 years
+  - - Policy term
+    - 12 years
+  - - Sum assured on death
+    - Rs. 8,00,000
+  - - Guaranteed maturity benefit
+    - Rs. 5,28,000
+  clauses:
+  - - Kind of product
+    - This is a life insurance contract. It is neither a bank deposit nor a fixed deposit, and no bank guarantees it.
+  - - Premiums
+    - Rs. 80,000 falls due each policy year for 6 years.
+  - - Death benefit
+    - If the life assured dies during the 12 year term, Rs. 8,00,000 is paid to the nominee.
+  - - Maturity benefit
+    - On survival to the end of 12 years, a guaranteed sum of Rs. 5,28,000 is paid.
+  - - Bonus
+    - Any bonus depends on the insurer's results and is not guaranteed.
+  - - Surrender
+    - No amount can be withdrawn until 2 full annual premiums have been paid. After that the surrender value may be taken.
+  - - Charges
+    - A policy administration charge of Rs. 600 is deducted from the fund every year.
+  - - Returning the policy
+    - The policy may be returned within 30 days of receipt.
+  - - Whole agreement
+    - Nothing said by a salesperson changes these terms.

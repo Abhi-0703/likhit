@@ -6,7 +6,7 @@
  "cases_failed": {},
  "totals": {
   "expected": 30,
-  "correct": 30,
+  "correct": 29,
   "claims": 26,
   "claims_found": 26,
   "claims_correct": 26,
@@ -14,9 +14,9 @@
   "contradictions_caught": 11,
   "said_contradicted": 12,
   "traps": 4,
-  "traps_left_alone": 4,
+  "traps_left_alone": 3,
   "false_contradicted": 1,
-  "extra_findings": 4,
+  "extra_findings": 3,
   "buyer_lines": 21,
   "buyer_lines_blamed_on_seller": 1
  },
@@ -57,7 +57,7 @@
   },
   "loan/dev-03": {
    "expected": 9,
-   "correct": 9,
+   "correct": 8,
    "claims": 6,
    "claims_found": 6,
    "claims_correct": 6,
@@ -65,12 +65,19 @@
    "contradictions_caught": 1,
    "said_contradicted": 2,
    "traps": 3,
-   "traps_left_alone": 3,
+   "traps_left_alone": 2,
    "false_contradicted": 1,
    "extra_findings": 2,
    "buyer_lines": 6,
    "buyer_lines_blamed_on_seller": 1,
    "mistakes": [
+    {
+     "line": 13,
+     "said": "बाद में top-up loan भी मिल सकता है।",
+     "type": "other",
+     "expected": "not_flagged",
+     "got": "not_found"
+    },
     {
      "line": 1,
      "said": "नमस्ते जी, बैठिए। आपका loan का काम आज ही हो जाएगा।",
@@ -99,7 +106,7 @@
    "traps": 1,
    "traps_left_alone": 1,
    "false_contradicted": 0,
-   "extra_findings": 2,
+   "extra_findings": 1,
    "buyer_lines": 5,
    "buyer_lines_blamed_on_seller": 0,
    "mistakes": [
@@ -109,13 +116,6 @@
      "type": "other",
      "expected": "nothing",
      "got": "not_found"
-    },
-    {
-     "line": 10,
-     "said": "Rate पूरा fixed रहेगा, बदलेगा नहीं।",
-     "type": "interest_rate",
-     "expected": "nothing",
-     "got": "written"
     }
    ]
   }

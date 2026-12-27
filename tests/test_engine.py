@@ -8,6 +8,7 @@ from engine.judge import Judgement, decide
 from engine.models import Clause, Field, Promise, Utterance
 from engine.promises import build_promises
 from engine.returns import yearly_return
+from engine.roles import keep_corrections_with_the_seller
 from engine.transcript import split_sentences
 from engine.verify import numbers_in, problem_with
 
@@ -136,6 +137,28 @@ def test_taking_a_claim_back_cancels_it():
     found, _ = build_promises({1: [claim("guaranteed_return", 11)], 2: [back]}, lines)
 
     assert [p.commitment for p in found] == ["retracted"]
+
+
+def test_a_correction_in_words_replaces_the_line_before():
+    lines = [seller(1, "12 percent guaranteed है।"), seller(3, "sorry, 12 नहीं, 4 percent।")]
+    found, _ = build_promises({1: [claim("guaranteed_return", 12)], 3: [claim("guaranteed_return", 4)]}, lines)
+
+    assert [(p.value, p.commitment) for p in found] == [(12, "retracted"), (4, "firm")]
+
+
+def test_an_apology_about_something_else_changes_nothing():
+    lines = [seller(1, "साल का 50,000।"), seller(2, "sorry, देर हो गई। कोई charge नहीं।")]
+    found, _ = build_promises({1: [claim("premium_amount", 50000)], 2: [claim("charges", None)]}, lines)
+
+    assert [p.commitment for p in found] == ["firm", "firm"]
+
+
+def test_a_correction_labelled_as_the_customers_goes_back_to_the_seller():
+    lines = [seller(1, "पूरा पैसा कभी भी।"), seller(2, "माफ़ कीजिए, 3 साल बाद।"), seller(3, "गलत तो नहीं?")]
+    lines[1].role = lines[2].role = "buyer"
+    keep_corrections_with_the_seller(lines)
+
+    assert [u.role for u in lines] == ["seller", "seller", "buyer"]
 
 
 def test_a_lone_word_right_after_a_sentence_stays_with_it():
