@@ -51,6 +51,18 @@ Results can be read in English or Hindi, and heard in Hindi.
 
 Your files are sent to Sarvam's services to be read. Our server deletes them after an hour, when you press delete, or when it stops. Live mode and spoken memory need the browser's microphone, which browsers allow only on `localhost` or a secure (`https`) address.
 
+### Hosting it
+
+The [Dockerfile](Dockerfile) builds the server, and [render.yaml](render.yaml) describes it to [Render](https://render.com) (New > Blueprint). Set these on the host:
+
+| Setting | Use |
+|---|---|
+| `SARVAM_API_KEY` | Your key |
+| `LIKHIT_ACCESS_CODE` | Always set this on a public server: without the code, nobody can start a check |
+| `LIKHIT_DAILY_LIMIT` | The most checks and live sessions in 24 hours |
+
+A free server sleeps when nobody is using it, takes about a minute to wake, and forgets all cases when it does.
+
 ## What it does today
 
 ```

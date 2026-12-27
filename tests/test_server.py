@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from reportlab.pdfgen.canvas import Canvas
 
 from engine import cache
+from server import access
 from server import app as server
 from server import files
 from server.files import UserError
@@ -42,6 +43,10 @@ def client(tmp_path, monkeypatch):
     jobs = Jobs(tmp_path / "uploads")
     monkeypatch.setattr(jobs, "start", lambda job: jobs.all.__setitem__(job.id, job))
     monkeypatch.setattr(server, "jobs", jobs)
+    monkeypatch.delenv("LIKHIT_ACCESS_CODE", raising=False)
+    monkeypatch.delenv("LIKHIT_DAILY_LIMIT", raising=False)
+    monkeypatch.setattr(access, "wrong", [])
+    monkeypatch.setattr(access, "spent", [])
     return TestClient(server.app)
 
 
@@ -141,3 +146,58 @@ def test_the_person_can_correct_who_said_what(client):
     reply = client.post(f"/v1/cases/{case_id}/roles", json={"seller_lines": [2, 3]})
 
     assert reply.status_code == 202 and server.jobs.get(case_id).seller_lines == {2, 3}
+
+
+def test_a_locked_server_takes_nothing_without_the_code(client, monkeypatch):
+    monkeypatch.setenv("LIKHIT_ACCESS_CODE", "mango-river-42")
+
+    reply = upload(client, silence(1), pdf())
+
+    assert reply.status_code == 401
+    assert client.get("/health").json()["locked"] is True
+    assert not server.jobs.uploads.exists()
+
+
+def test_a_program_can_send_the_code_in_a_header(client, monkeypatch):
+    monkeypatch.setenv("LIKHIT_ACCESS_CODE", "mango-river-42")
+
+    reply = upload(client, silence(1), pdf(), **{"x-access-code": "mango-river-42"})
+
+    assert reply.status_code == 202
+
+
+def test_a_person_types_the_code_once(client, monkeypatch):
+    monkeypatch.setenv("LIKHIT_ACCESS_CODE", "mango-river-42")
+
+    assert client.post("/v1/unlock", json={"code": "guess"}).status_code == 401
+    unlocked = client.post("/v1/unlock", json={"code": "mango-river-42"})
+
+    assert "mango" not in unlocked.headers["set-cookie"]
+    assert "HttpOnly" in unlocked.headers["set-cookie"]
+    assert client.get("/health").json()["locked"] is False
+    assert upload(client, silence(1), pdf()).status_code == 202
+
+
+def test_guessing_the_code_is_stopped(client, monkeypatch):
+    monkeypatch.setenv("LIKHIT_ACCESS_CODE", "mango-river-42")
+
+    for _ in range(access.MAX_WRONG_PER_HOUR):
+        client.post("/v1/unlock", json={"code": "guess"})
+
+    assert client.post("/v1/unlock", json={"code": "mango-river-42"}).status_code == 429
+
+
+def test_the_daily_limit_holds_and_keeps_nothing(client, monkeypatch):
+    monkeypatch.setenv("LIKHIT_DAILY_LIMIT", "1")
+
+    first, second = upload(client, silence(1), pdf()), upload(client, silence(1), pdf())
+
+    assert (first.status_code, second.status_code) == (202, 429)
+    assert [p.name for p in server.jobs.uploads.iterdir()] == [first.json()["id"]]
+
+
+def test_a_live_session_needs_the_code_too(client, monkeypatch):
+    monkeypatch.setenv("LIKHIT_ACCESS_CODE", "mango-river-42")
+
+    with client.websocket_connect("/v1/live?kind=insurance") as socket:
+        assert socket.receive_json() == {"event": "error", "message": "Enter the access code first."}

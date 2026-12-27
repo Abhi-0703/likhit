@@ -141,6 +141,16 @@ Otherwise it is deleted after an hour.
 
 Errors always look like `{"error": {"code": "...", "message": "..."}}`, with a message a person can act on.
 
+## Access code
+
+A public server is started with `LIKHIT_ACCESS_CODE`. Every `POST`, and the live connection, then needs it:
+
+```bash
+curl -H "X-Access-Code: your-code" -F kind=insurance -F audio=@talk.mp3 -F document=@policy.pdf https://your-server/v1/cases
+```
+
+Browsers send it once to `POST /v1/unlock` (`{"code": "..."}`) and get a cookie for a day. The example client takes `--code`.
+
 ## Before a bank could really use it
 
-This is a prototype. It has **no sign-in or API keys**, so it must not be exposed to the internet as it is. It would need authentication, `https`, a proper job queue, storage rules agreed with the bank, masking of personal details, and testing on real recordings.
+This is a prototype. **One shared access code is not sign-in**: there are no separate users or keys, and no record of who did what. A bank would need those, a proper job queue, storage rules agreed with the bank, masking of personal details, and testing on real recordings.

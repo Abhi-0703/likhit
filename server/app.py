@@ -19,7 +19,7 @@ from pydantic import BaseModel
 from engine.pipeline import VERSION
 from engine.sarvam.client import get_client
 from engine.sarvam.speech import speak
-from server import files, live
+from server import access, files, live
 from server.files import UserError
 from server.jobs import ROOT, Jobs, load_pack
 from server.memory import MAX_CLIP_SECONDS, MAX_TYPED
@@ -71,6 +71,13 @@ async def only_our_pages(request: Request, call_next):
     size = request.headers.get("content-length", "")
     if request.method == "POST" and not (size.isdigit() and int(size) <= MAX_REQUEST_BYTES):
         return fail("The upload is too large.", 413, "refused")
+    # Everything that is sent to us can cost credits. Refuse it here, before reading what was sent.
+    if request.method == "POST" and request.url.path != "/v1/unlock":
+        try:
+            if not access.allowed(request):
+                return fail("Enter the access code first.", 401, "locked")
+        except UserError as error:
+            return fail(error.message, error.status, "locked")
     return await call_next(request)
 
 
@@ -83,8 +90,23 @@ async def read(upload: UploadFile, limit: int) -> bytes:
 
 
 @app.get("/health")
-def health() -> dict:
-    return {"ok": True, "version": VERSION}
+def health(request: Request) -> dict:
+    return {"ok": True, "version": VERSION, "locked": not access.allowed(request)}
+
+
+class Code(BaseModel):
+    code: str
+
+
+@app.post("/v1/unlock")
+def unlock(given: Code, request: Request) -> JSONResponse:
+    """Trade the access code for a cookie, so a person types it once a day."""
+    if access.code() and not access.try_code(given.code):
+        raise UserError("That code is not right.", 401)
+    reply = JSONResponse({"ok": True})
+    reply.set_cookie(access.COOKIE, access.mark(), max_age=access.COOKIE_SECONDS, httponly=True,
+                     samesite="strict", secure=request.url.scheme == "https")
+    return reply
 
 
 @app.post("/v1/cases", status_code=202)
@@ -93,6 +115,7 @@ async def new_case(kind: str = Form(), audio: UploadFile = File(), document: Upl
     try:
         files.save_document(await read(document, files.MAX_PDF_BYTES), job.folder)
         files.save_audio(await read(audio, files.MAX_AUDIO_BYTES), job.folder)
+        access.spend()
     except Exception:
         shutil.rmtree(job.folder, ignore_errors=True)
         raise
@@ -113,6 +136,7 @@ async def from_memory(kind: str = Form(), document: UploadFile = File(), text: s
         files.save_document(await read(document, files.MAX_PDF_BYTES), job.folder)
         if audio:
             files.save_audio(await read(audio, files.MAX_AUDIO_BYTES), job.folder, MAX_CLIP_SECONDS)
+        access.spend()
     except Exception:
         shutil.rmtree(job.folder, ignore_errors=True)
         raise
@@ -134,6 +158,7 @@ class SellerLines(BaseModel):
 @app.post("/v1/cases/{case_id}/roles", status_code=202)
 def correct_roles(case_id: str, chosen: SellerLines) -> dict:
     """The person says which lines were the seller's, and the case is checked again."""
+    access.spend()
     jobs.check_again(case_id, set(chosen.seller_lines))
     return {"id": case_id}
 
@@ -184,8 +209,14 @@ async def live_mode(socket: WebSocket, kind: str = "insurance"):
         await socket.close(code=1008)
         return
     await socket.accept()
-    if live_sessions:
-        await socket.send_json({"event": "error", "message": "Another live session is running."})
+    try:
+        if not access.allowed(socket):
+            raise UserError("Enter the access code first.", 401)
+        if live_sessions:
+            raise UserError("Another live session is running.", 429)
+        access.spend()
+    except UserError as error:
+        await socket.send_json({"event": "error", "message": error.message})
         await socket.close()
         return
     live_sessions.add(socket)

@@ -250,6 +250,7 @@ html:has(body.paper) { background: #fbf8f2; }
 input[type="file"] { width: 100%; padding: 18px; border: 1px dashed var(--rule); color: var(--muted); font: inherit; font-size: 14px; }
 input[type="file"]::file-selector-button { font: inherit; margin-right: 16px; padding: 8px 16px; color: var(--ivory); background: none; border: 1px solid var(--amber); cursor: pointer; }
 textarea { width: 100%; padding: 16px; font: 400 19px/1.6 var(--hindi); color: var(--ivory); background: rgb(243 236 223 / .04); border: 1px solid var(--rule); resize: vertical; }
+input[type="password"] { width: 100%; margin-top: 12px; padding: 14px 16px; font: inherit; color: var(--ivory); background: rgb(243 236 223 / .04); border: 1px solid var(--rule); }
 textarea::placeholder { color: var(--muted); opacity: .6; }
 #spoken { margin-top: 12px; width: 100%; }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; }

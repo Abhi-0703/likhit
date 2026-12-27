@@ -8,10 +8,7 @@ let clip = null; // the sound of a "from memory" recording
 let recorder = null;
 
 // Without the server there is nowhere to send files, so say so and hide the form.
-fetch("health")
-  .then((response) => response.json())
-  .then((reply) => (byId(reply.ok ? "online" : "offline").hidden = false))
-  .catch(() => (byId("offline").hidden = false));
+needServer();
 
 function choose() {
   way = location.hash === "#memory" ? "memory" : "recording";

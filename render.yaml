@@ -1,0 +1,16 @@
+# Tells Render what to run. Secrets are typed into Render's own page, never written here.
+services:
+  - type: web
+    name: likhit
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /health
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: LIKHIT_ACCESS_CODE
+        sync: false
+      - key: LIKHIT_DAILY_LIMIT
+        value: "15"

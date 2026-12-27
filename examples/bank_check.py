@@ -8,6 +8,7 @@ It prints what a compliance officer would want to look at: every promise the doc
 """
 
 import argparse
+import os
 import sys
 import time
 from pathlib import Path
@@ -43,10 +44,13 @@ def main() -> None:
     parser.add_argument("document", type=Path)
     parser.add_argument("--kind", choices=["insurance", "loan"], default="insurance")
     parser.add_argument("--server", default="http://localhost:8000")
+    parser.add_argument("--code", default=os.environ.get("LIKHIT_ACCESS_CODE"), help="if the server asks for one")
     args = parser.parse_args()
 
     try:
         with httpx.Client(base_url=args.server, timeout=60) as http:
+            if args.code:
+                http.headers["x-access-code"] = args.code
             case = check(http, args.recording, args.document, args.kind)
     except httpx.ConnectError:
         sys.exit(f"Could not reach {args.server}. Is the server running?")

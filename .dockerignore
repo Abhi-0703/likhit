@@ -1,0 +1,8 @@
+.git*
+.notes.git
+.env
+.venv
+.cache
+uploads
+resources
+lessons
