@@ -10,7 +10,8 @@ The name comes from "लिखित में दो": give it to me in writing
 
 *Savitri, 62, is told "12% guaranteed". The policy's own figures guarantee about 0.38% a year. Savitri, the bank and the insurer are made up.*
 
-**[Try it in your browser](https://abhi-0703.github.io/likhit/)**: the made-up case, no login.
+**[Try it in your browser](https://abhi-0703.github.io/likhit/)**: the made-up case, no login.  
+**[Check your own files](https://likhit-mvvc.onrender.com/check.html)**: a free server, so the first visit can take a minute to wake.
 
 [One-page pitch](docs/likhit-pitch.pdf) · [Demo video](docs/likhit-demo.mp4) · [How well it works](#result-on-20-conversations-it-had-not-seen) · [API for a bank](docs/api.md)
 

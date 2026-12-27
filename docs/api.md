@@ -143,6 +143,8 @@ Errors always look like `{"error": {"code": "...", "message": "..."}}`, with a m
 
 ## Limits on a public server
 
+The hosted server is at `https://likhit-mvvc.onrender.com`; give the example `--server` with that address.
+
 No key or sign-in is needed. Each visitor, told apart by network address, may start a set number of checks and live sessions in 24 hours, and so may everybody together. Over either limit the reply is `429`. `GET /health` says how many you have left in `left` (`null` when nothing is limited).
 
 ## Before a bank could really use it
