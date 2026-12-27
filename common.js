@@ -8,8 +8,8 @@ const VERDICTS = {
 
 const byId = (id) => document.getElementById(id);
 
-// Where the hosted server lives. The static copy of the site points people there.
-const HOSTED = "";
+// Where the hosted server lives. The static copy of the site sends people there.
+const HOSTED = "https://likhit-mvvc.onrender.com/";
 
 // Show the part of a page that needs our server, or say why it cannot be used.
 function needServer() {
@@ -22,11 +22,11 @@ function needServer() {
       if (reply.left !== null) byId("online").prepend(make("p", "hint", `Checks left for you today: ${reply.left}.`));
     })
     .catch(() => {
+      // No server here. Go to the same page on the one that has it (unless this is that one).
+      if (HOSTED && !HOSTED.startsWith(location.origin)) {
+        return location.replace(HOSTED + location.pathname.split("/").pop() + location.hash);
+      }
       byId("offline").hidden = false;
-      if (!HOSTED) return;
-      const link = make("a", "link", "Use the hosted checker. It can take a minute to wake.");
-      link.href = HOSTED + location.pathname.split("/").pop() + location.hash;
-      byId("offline").append(" ", link);
     });
 }
 
