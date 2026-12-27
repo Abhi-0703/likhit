@@ -1,7 +1,7 @@
 """Make the one-page pitch. Every result on it is read from the files in results/eval.
 
     python -m bench.pitch
-    python -m bench.pitch --link https://where-the-demo-is.example
+    python -m bench.pitch --link https://somewhere-else.example
 """
 
 import argparse
@@ -18,6 +18,7 @@ from bench import publish
 ROOT = Path(__file__).parent.parent
 OUT = ROOT / "docs/likhit-pitch.pdf"
 REPO = "https://github.com/Abhi-0703/likhit"
+LIVE = "https://abhi-0703.github.io/likhit/"
 
 INK, MUTED, AMBER, RULE, PAPER = (HexColor(c) for c in ("#1c140e", "#6b5f52", "#9a6318", "#d9d0c2", "#fbf8f2"))
 WIDTH, HEIGHT = A4
@@ -124,7 +125,7 @@ def build(link: str | None = None, out: Path = OUT) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Make the one-page pitch PDF.")
-    parser.add_argument("--link", help="address of the live demo")
+    parser.add_argument("--link", default=LIVE, help="address of the live demo")
     print(f"Saved {build(parser.parse_args().link)}")
 
 

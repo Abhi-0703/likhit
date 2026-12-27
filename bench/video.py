@@ -91,7 +91,8 @@ def frame(screenshot: str | None, caption: str) -> Image.Image:
         font, top = ImageFont.truetype(FONT, 28), 646
     else:
         for words, size, colour, y in [("Likhit", 108, IVORY, 200), ("They said it. Is it in writing?", 40, AMBER, 350),
-                                       ("github.com/Abhi-0703/likhit", 28, IVORY, 450)]:
+                                       ("abhi-0703.github.io/likhit", 32, IVORY, 450),
+                                       ("github.com/Abhi-0703/likhit", 26, IVORY, 505)]:
             draw.text((SIZE[0] / 2, y), words, font=ImageFont.truetype(FONT, size), fill=colour, anchor="ma")
         font, top = ImageFont.truetype(FONT, 24), 620
     for number, line in enumerate(wrap(draw, caption, font, 1150)):
