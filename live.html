@@ -26,6 +26,14 @@
   <p class="note" id="offline" hidden>Live listening needs the Likhit server, which is not running here. <a class="link" href="index.html">The example case</a> works without it.</p>
   <noscript><p class="note">This page needs JavaScript.</p></noscript>
 
+  <form id="locked" class="field" hidden>
+    <label for="code">Access code</label>
+    <p class="hint">Checking files uses paid services, so this server asks for a code. <a class="link" href="index.html">The example case</a> needs none.</p>
+    <input type="password" id="code" autocomplete="off" required>
+    <p><button type="submit" class="cta">Unlock<span class="round" aria-hidden="true"><i class="tri"></i></span></button></p>
+    <p class="problem" id="locked-problem" role="alert"></p>
+  </form>
+
   <div id="online" hidden>
     <form id="form">
     <fieldset class="field">

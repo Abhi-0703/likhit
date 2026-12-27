@@ -8,10 +8,7 @@ const problem = byId("problem");
 let socket, context, microphone;
 let chunks = [];
 
-fetch("health")
-  .then((response) => response.json())
-  .then((reply) => (byId(reply.ok ? "online" : "offline").hidden = false))
-  .catch(() => (byId("offline").hidden = false));
+needServer();
 
 const kind = () => byId("form").elements.kind.value;
 
