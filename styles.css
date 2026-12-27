@@ -185,6 +185,27 @@ html:has(body.paper) { background: #fbf8f2; }
 #copy { margin-top: 12px; margin-right: 10px; }
 .files dt { font-weight: 500; margin-top: 10px; }
 .files dd { font: 400 12px/1.6 ui-monospace, monospace; overflow-wrap: anywhere; color: var(--muted); }
+.paper-bar span { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.slip-title { font: 300 26px/1.3 var(--display); margin-top: 6px; }
+.slip .lead { margin-top: 18px; }
+.promises { margin-top: 36px; counter-reset: promise; }
+.promises li { padding: 20px 0; border-top: 1px solid var(--rule); break-inside: avoid; counter-increment: promise; }
+.promises li .said::before { content: counter(promise) ". "; }
+.promises .tick { margin-top: 10px; white-space: pre-wrap; }
+.signing { margin-top: 40px; break-inside: avoid; }
+.signing p { display: flex; gap: 12px; align-items: flex-end; margin-top: 26px; }
+.signing span { flex: 1; border-bottom: 1px solid currentColor; }
+.cards .answer { margin-top: 14px; color: var(--muted); }
+.cards .answer .verdict { margin-top: 14px; }
+.cards .answer-en { color: var(--ivory); font: 300 22px/1.35 var(--display); margin-top: 4px; }
+.cards .answer-hi { color: var(--ivory); font: 400 17px/1.6 var(--hindi); }
+.cards .small-note { font-size: 13px; margin-top: 6px; }
+.cards blockquote { font-size: 15px; line-height: 1.5; margin-top: 8px; padding-left: 12px; border-left: 1px solid var(--rule); }
+.cards li[data-verdict="contradicted"] { border-left-color: var(--red); }
+.cards li[data-verdict="written"] { border-left-color: var(--sage); }
+.cards li.withdrawn { opacity: .5; }
+.cards li.withdrawn .said { text-decoration: line-through; }
+button:disabled { opacity: .5; cursor: default; }
 @media print {
   .paper-bar, .no-print { display: none; }
   .sheet { padding: 0; }

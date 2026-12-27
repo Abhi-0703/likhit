@@ -48,6 +48,7 @@ function show_case(data) {
   byId("memory-banner").hidden = data.source !== "memory";
   byId("money").hidden = !data.figures;
   byId("evidence").href = `evidence.html?id=${encodeURIComponent(id)}`;
+  byId("slip").href = `slip.html?id=${encodeURIComponent(id)}`;
 
   const script = make("script");
   script.src = "app.js";

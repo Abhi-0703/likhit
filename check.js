@@ -51,15 +51,15 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   problem.textContent = "";
   const audio = byId("audio-file").files[0];
-  const paper = byId("document-file").files[0];
+  const papers = byId("document-file").files;
   const text = byId("text").value.trim();
   if (way === "recording" && !audio) return void (problem.textContent = "Choose the recording.");
   if (way === "memory" && !text && !clip) return void (problem.textContent = "Say or type what you were promised.");
-  if (!paper) return void (problem.textContent = "Choose the document.");
+  if (!papers.length) return void (problem.textContent = "Choose the document, or take photos of it.");
 
   const body = new FormData();
   body.append("kind", form.elements.kind.value);
-  body.append("document", paper);
+  await addDocument(body, papers);
   if (way === "recording") body.append("audio", audio);
   else {
     // A spoken memory is used in place of typed words.

@@ -1,4 +1,5 @@
-// Listen live: send the microphone to our server, and show a question when a promise is heard.
+// Listen live: send the microphone to our server, and when a promise is heard, show a question
+// and what the paper says about it.
 // The sound is also kept here in the browser, so the whole meeting can be checked afterwards.
 const RATE = 16000;
 const start = byId("start");
@@ -7,10 +8,54 @@ const status = byId("status");
 const problem = byId("problem");
 let socket, context, microphone;
 let chunks = [];
+let paper = null; // the id of the paper the server has read
+let reading = 0; // which upload of the paper we are waiting for
 
 needServer();
 
 const kind = () => byId("form").elements.kind.value;
+const papers = () => byId("document-file").files;
+
+// Send the paper as soon as it is chosen, and wait until it has been read.
+async function readPaper() {
+  const turn = ++reading;
+  const note = byId("paper-status");
+  paper = null;
+  problem.textContent = "";
+  start.disabled = false;
+  if (!papers().length) return void (note.textContent = "");
+  start.disabled = true;
+  note.textContent = "Reading the paper. This takes about a minute…";
+  try {
+    const body = new FormData();
+    body.append("kind", kind());
+    await addDocument(body, papers());
+    let response = await fetch("v1/papers", { method: "POST", body });
+    let reply = await response.json();
+    if (!response.ok) throw new Error(reply.error.message);
+    const id = reply.id;
+    do {
+      await new Promise((done) => setTimeout(done, 2000));
+      response = await fetch(`v1/papers/${id}`);
+      reply = await response.json();
+      if (!response.ok) throw new Error(reply.error.message);
+      if (turn !== reading) return; // another paper was chosen meanwhile
+    } while (reply.status === "queued" || reply.status === "working");
+    if (reply.status !== "done") throw new Error(reply.error);
+    paper = id;
+    note.textContent = "The paper is read. Likhit will check what it hears against it.";
+  } catch (error) {
+    if (turn !== reading) return;
+    note.textContent = `${error.message} You can still listen, with questions only.`;
+  }
+  start.disabled = false;
+}
+
+byId("document-file").addEventListener("change", readPaper);
+// The paper is read differently for a loan, so read it again if that choice changes.
+byId("form").addEventListener("change", (event) => {
+  if (event.target.name === "kind" && papers().length) readPaper();
+});
 
 // A WAV file is a short header describing the sound, followed by the sound itself.
 function wav(pieces) {
@@ -50,15 +95,54 @@ function finish() {
     byId("download").href = URL.createObjectURL(wav(chunks));
     byId("after").hidden = false;
   }
+  offerSlip();
 }
 
-function card({ topic, heard, ask }) {
+function card({ id, topic, topicHi, heard, ask, checking }) {
   const item = make("li");
+  item.dataset.card = id;
+  Object.assign(item.dataset, { said: heard, topic, topicHi });
   const said = make("p", "said", `“${heard}”`);
   const hindi = make("p", "ask-hi", ask.hi);
   said.lang = hindi.lang = "hi";
-  item.append(make("p", "small", `Heard: ${topic}. Ask:`), hindi, make("p", "ask-en", ask.en), said);
-  byId("cards").prepend(item); // the newest question on top
+  item.append(make("p", "small", `Heard: ${topic}`), said,
+    make("div", "answer", checking ? "Checking the paper…" : ""), make("p", "small", "Ask:"), hindi, make("p", "ask-en", ask.en));
+  byId("cards").prepend(item); // the newest on top
+}
+
+// What the paper says, added to a card that is already showing.
+function checked({ id, results, note }) {
+  const item = document.querySelector(`[data-card="${id}"]`);
+  if (!item) return;
+  const answer = item.querySelector(".answer");
+  answer.replaceChildren();
+  if (note) answer.append(make("p", "small-note", note));
+  for (const result of results) {
+    const hindi = make("p", "answer-hi", result.headlineHi);
+    hindi.lang = "hi";
+    answer.append(make("p", `verdict is-${result.verdict}`, VERDICTS[result.verdict].word),
+      make("p", "answer-en", result.headline), hindi, make("p", "small-note", result.caption));
+    if (result.passage) answer.append(make("blockquote", "", result.passage));
+  }
+  if (results.length) item.dataset.verdict = results[0].verdict; // the worst comes first
+  offerSlip();
+}
+
+function withdrawn({ id }) {
+  const item = document.querySelector(`[data-card="${id}"]`);
+  if (!item) return;
+  item.classList.add("withdrawn");
+  item.querySelector(".answer").replaceChildren(make("p", "small-note", "Taken back just afterwards."));
+  offerSlip();
+}
+
+// Keep what is not clearly written, so it can be put on a page for the seller to sign.
+function offerSlip() {
+  const lines = [...byId("cards").children].reverse()
+    .filter((item) => !item.classList.contains("withdrawn") && item.dataset.verdict !== "written")
+    .map(({ dataset }) => ({ said: dataset.said, topic: dataset.topic, topicHi: dataset.topicHi, verdict: dataset.verdict }));
+  sessionStorage.setItem("likhit_slip", JSON.stringify(lines));
+  byId("slip-link").hidden = !lines.length || !stop.hidden;
 }
 
 function receive(message) {
@@ -70,6 +154,8 @@ function receive(message) {
     byId("lines").append(make("li", "", reply.text));
   }
   if (reply.event === "card") card(reply);
+  if (reply.event === "checked") checked(reply);
+  if (reply.event === "withdrawn") withdrawn(reply);
   if (reply.event === "error") {
     problem.textContent = reply.message;
     finish();
@@ -86,6 +172,8 @@ start.addEventListener("click", async () => {
   byId("cards").replaceChildren();
   byId("lines").replaceChildren();
   byId("after").hidden = true;
+  byId("slip-link").hidden = true;
+  sessionStorage.removeItem("likhit_slip");
   start.hidden = true;
   status.textContent = "Connecting…";
   try {
@@ -95,7 +183,7 @@ start.addEventListener("click", async () => {
     const worklet = new AudioWorkletNode(context, "pcm");
     context.createMediaStreamSource(microphone).connect(worklet);
 
-    const address = new URL(`v1/live?kind=${kind()}`, location.href);
+    const address = new URL(`v1/live?kind=${kind()}${paper ? `&paper=${paper}` : ""}`, location.href);
     address.protocol = location.protocol === "https:" ? "wss:" : "ws:";
     socket = new WebSocket(address);
     socket.addEventListener("message", receive);
@@ -115,7 +203,7 @@ start.addEventListener("click", async () => {
       if (JSON.parse(message.data).event !== "ready") return;
       socket.removeEventListener("message", ready);
       stop.hidden = false;
-      status.textContent = "Listening. Questions will appear here.";
+      status.textContent = paper ? "Listening. What the paper says will appear here." : "Listening. Questions will appear here.";
     });
   } catch {
     release();
@@ -129,12 +217,11 @@ stop.addEventListener("click", finish);
 
 byId("check").addEventListener("click", async () => {
   const note = byId("after-problem");
-  const paper = byId("document-file").files[0];
-  if (!paper) return void (note.textContent = "Choose the document.");
+  if (!papers().length) return void (note.textContent = "Choose the paper above.");
   const body = new FormData();
   body.append("kind", kind());
   body.append("audio", wav(chunks), "meeting.wav");
-  body.append("document", paper);
+  await addDocument(body, papers());
   note.textContent = "Sending the recording…";
   try {
     const response = await fetch("v1/cases", { method: "POST", body });
