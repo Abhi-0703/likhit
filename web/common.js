@@ -30,6 +30,26 @@ function needServer() {
     });
 }
 
+// Phone photos are large, so make them smaller before sending. A PDF is sent as it is.
+async function smaller(file) {
+  if (!file.type.startsWith("image/")) return file;
+  try {
+    const photo = await createImageBitmap(file); // turns it the right way up
+    const scale = Math.min(1, 1800 / Math.max(photo.width, photo.height));
+    const canvas = Object.assign(document.createElement("canvas"),
+      { width: Math.round(photo.width * scale), height: Math.round(photo.height * scale) });
+    canvas.getContext("2d").drawImage(photo, 0, 0, canvas.width, canvas.height);
+    return await new Promise((done) => canvas.toBlob((blob) => done(blob || file), "image/jpeg", 0.85));
+  } catch {
+    return file; // the server will say what is wrong with it
+  }
+}
+
+// Put the chosen document, a PDF or photos of its pages, into a form that is about to be sent.
+async function addDocument(body, files) {
+  for (const file of files) body.append("document", await smaller(file), file.name);
+}
+
 // Make an element. Text is set as text, never as HTML, so nothing in a document can run as code.
 function make(tag, className, text) {
   const element = document.createElement(tag);

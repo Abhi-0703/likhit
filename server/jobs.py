@@ -20,7 +20,7 @@ from pathlib import Path
 import yaml
 from sarvamai.core.api_error import ApiError
 
-from engine import cache, export
+from engine import cache, export, paper
 from engine.models import Utterance
 from engine.pipeline import check, listen
 from engine.sarvam.client import get_client
@@ -50,7 +50,7 @@ class Job:
     id: str
     folder: Path
     kind: str
-    source: str  # recording | memory
+    source: str  # recording | memory | paper (read now, for a live session to use)
     status: str = "queued"  # queued | working | done | failed
     step: str = "Waiting for its turn"
     error: str | None = None
@@ -58,6 +58,8 @@ class Job:
     seller_lines: set[int] | None = None  # set when the person corrects who said what
     typed: str = ""  # "from memory", written instead of spoken
     rechecks: int = 0
+    read: paper.Paper | None = None  # what a "paper" job found
+    listened: bool = False  # whether a live session has used it
 
 
 class Jobs:
@@ -154,6 +156,12 @@ class Jobs:
 
         pack = load_pack(job.kind)
         document, audio = job.folder / "document.pdf", job.folder / "audio.mp3"
+        if job.source == "paper":
+            step("Reading the paper")
+            job.read = paper.read(get_client, document, pack)
+            if not job.read.clauses:
+                raise UserError("No writing could be read on that paper. Try a clearer photo.")
+            return
         if job.source == "memory":
             step("Writing down what you remember")
             utterances = memory.lines(get_client, job.typed, audio if audio.exists() else None)

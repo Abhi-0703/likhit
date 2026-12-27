@@ -3,8 +3,10 @@
 import io
 import wave
 
+import pypdfium2 as pdfium
 import pytest
 from fastapi.testclient import TestClient
+from PIL import Image
 from reportlab.pdfgen.canvas import Canvas
 
 from engine import cache
@@ -12,6 +14,7 @@ from server import app as server
 from server import files, limits
 from server.files import UserError
 from server.jobs import Jobs
+from server.live import own_claims
 from server.memory import sentences
 
 
@@ -64,7 +67,7 @@ def test_an_upload_is_accepted_and_tidied(client):
 @pytest.mark.parametrize("audio, document, message", [
     (b"hello", pdf(), "does not look like a recording"),
     (b"#EXTM3U\nhttp://example.com/a.mp3\n", pdf(), "does not look like a recording"),
-    (silence(1), b"hello", "must be a PDF"),
+    (silence(1), b"hello", "must be one PDF"),
     (silence(1), pdf(files.MAX_PAGES + 1), "pages"),
 ])
 def test_a_wrong_file_is_refused_and_nothing_is_kept(client, audio, document, message):
@@ -73,6 +76,42 @@ def test_a_wrong_file_is_refused_and_nothing_is_kept(client, audio, document, me
     assert reply.status_code == 400
     assert message in reply.json()["error"]["message"]
     assert list(server.jobs.uploads.iterdir()) == []
+
+
+def photo(width: int = 600, height: int = 800, turned: bool = False) -> bytes:
+    out = io.BytesIO()
+    picture = Image.new("RGB", (width, height), "white")
+    exif = picture.getexif()
+    if turned:
+        exif[0x0112] = 6  # "turn me a quarter to the right", as a phone held sideways writes
+    picture.save(out, "JPEG", exif=exif)
+    return out.getvalue()
+
+
+def test_photos_of_the_pages_become_one_pdf_the_right_way_up(tmp_path):
+    path = files.save_document([photo(), photo(800, 600, turned=True)], tmp_path)
+
+    pages = pdfium.PdfDocument(path)
+    assert len(pages) == 2
+    assert all(page.get_width() < page.get_height() for page in pages)
+
+
+@pytest.mark.parametrize("parts, message", [
+    ([photo(), pdf()], "must be one PDF"),
+    ([pdf(), pdf()], "must be one PDF"),
+    ([b"\xff\xd8\xff not really a photo"], "could not be opened"),
+])
+def test_a_mix_or_a_broken_photo_is_refused(tmp_path, parts, message):
+    with pytest.raises(UserError, match=message):
+        files.save_document(parts, tmp_path)
+
+
+def test_photos_can_be_uploaded(client):
+    reply = client.post("/v1/cases", data={"kind": "insurance"},
+                        files=[("audio", ("a.wav", silence(1))), ("document", ("1.jpg", photo())),
+                               ("document", ("2.jpg", photo()))])
+
+    assert reply.status_code == 202
 
 
 def test_a_recording_over_the_time_limit_is_refused(tmp_path):
@@ -196,3 +235,54 @@ def test_a_live_session_counts_too(client, monkeypatch):
 
     with client.websocket_connect("/v1/live?kind=insurance") as socket:
         assert socket.receive_json()["message"].startswith("You have used")
+
+
+def test_claims_copied_from_earlier_in_a_talk_are_dropped():
+    claims = [{"type": "product_nature"}, {"type": "premium_amount"}, {"type": "premium_term"}, {"type": "other"}]
+
+    kept = own_claims(claims, "premium_amount", earlier={"product_nature", "premium_amount"})
+
+    assert [c["type"] for c in kept] == ["premium_amount", "premium_term"]
+
+
+def send_paper(client, document: bytes = b"", **headers):
+    return client.post("/v1/papers", data={"kind": "insurance"}, headers=headers,
+                       files=[("document", ("d.pdf", document or pdf()))])
+
+
+def test_a_paper_is_accepted_but_is_not_a_case(client):
+    paper_id = send_paper(client).json()["id"]
+
+    assert client.get(f"/v1/papers/{paper_id}").json()["status"] == "queued"
+    assert client.get(f"/v1/cases/{paper_id}").status_code == 404
+    assert server.jobs.get(paper_id).source == "paper"
+
+
+def test_live_refuses_a_paper_that_has_not_been_read(client):
+    paper_id = send_paper(client).json()["id"]
+
+    with client.websocket_connect(f"/v1/live?kind=insurance&paper={paper_id}") as socket:
+        assert "not ready" in socket.receive_json()["message"]
+
+
+def test_reading_a_paper_covers_the_first_talk_only(client, monkeypatch):
+    monkeypatch.setenv("LIKHIT_VISITOR_LIMIT", "2")
+    heard_with = []
+
+    async def relay(socket, pack, paper=None, folder=None):
+        heard_with.append(paper)
+        await socket.send_json({"event": "ready"})
+
+    monkeypatch.setattr(server.live, "relay", relay)
+    paper_id = send_paper(client).json()["id"]
+    server.jobs.get(paper_id).status = "done"
+    server.jobs.get(paper_id).read = "the paper"
+
+    replies = []
+    for _ in range(3):
+        with client.websocket_connect(f"/v1/live?kind=insurance&paper={paper_id}") as socket:
+            replies.append(socket.receive_json()["event"])
+
+    # One of the two for reading, one for the second talk; the third is refused.
+    assert replies == ["ready", "ready", "error"]
+    assert heard_with == ["the paper", "the paper"]

@@ -133,19 +133,25 @@ def build_promises(claims: dict[int, list[dict]], utterances: list[Utterance]) -
     return promises, notes
 
 
-def find_promises(get_client, utterances: list[Utterance], types: dict[str, str],
-                  examples: list | None = None) -> tuple[list[Promise], list[str]]:
-    """Return the seller's promises, and notes on anything set aside. Roles must already be set."""
+def claims_in(get_client, heard: list[Utterance], line: Utterance, types: dict[str, str],
+              examples: list | None = None) -> list[dict]:
+    """The claims one line makes. `heard` is the talk around it, to understand it by."""
     listed = "\n".join(f"- {name}: {meaning}" for name, meaning in types.items())
     instructions = INSTRUCTIONS + listed + REPLY_SHAPE
     names = {"seller": "Seller", "buyer": "Customer"}
-    conversation = "\n".join(f"{names[u.role]}: {u.text}" for u in utterances)
+    conversation = "\n".join(f"{names[u.role]}: {u.text}" for u in heard)
+    content = f"{conversation}\n\nLINE: {line.text}"
+    claims = ask_json(get_client, instructions, content, Claims, examples or EXAMPLES).claims
+    return [{**c.model_dump(), "type": c.type if c.type in types else "other"} for c in claims]
+
+
+def find_promises(get_client, utterances: list[Utterance], types: dict[str, str],
+                  examples: list | None = None) -> tuple[list[Promise], list[str]]:
+    """Return the seller's promises, and notes on anything set aside. Roles must already be set."""
     seller_lines = [u for u in utterances if u.role == "seller"]
 
     def review(line: Utterance) -> list[dict]:
-        content = f"{conversation}\n\nLINE: {line.text}"
-        claims = ask_json(get_client, instructions, content, Claims, examples or EXAMPLES).claims
-        return [{**c.model_dump(), "type": c.type if c.type in types else "other"} for c in claims]
+        return claims_in(get_client, utterances, line, types, examples)
 
     with ThreadPoolExecutor(max_workers=3) as pool:  # a few lines at once, to stay within the rate limit
         claims = {line.id: found for line, found in zip(seller_lines, pool.map(review, seller_lines))}

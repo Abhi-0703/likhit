@@ -20,7 +20,7 @@
 <main class="section narrow">
   <div class="head">
     <h1>Listen Live</h1>
-    <p>Put the phone on the table. When Likhit hears a promise, it suggests a question to ask. It cannot tell the voices apart yet, so these are questions, not findings.</p>
+    <p>Show Likhit the paper, then put the phone on the table. When it hears a promise, it shows what the paper says. It cannot tell the voices apart, so read each one as: if the seller said this.</p>
   </div>
 
   <p class="note" id="offline" hidden>Live listening needs the Likhit server, which is not running here. <a class="link" href="index.html">The example case</a> works without it.</p>
@@ -35,6 +35,12 @@
         <label><input type="radio" name="kind" value="loan"><span>A personal loan</span></label>
       </div>
     </fieldset>
+      <div class="field">
+        <label for="document-file">The paper you are asked to sign</label>
+        <input type="file" id="document-file" accept="application/pdf,.pdf,image/jpeg,image/png" multiple>
+        <p class="hint">A PDF, or photos of its pages chosen together. Without it, Likhit can only suggest questions. The paper is sent to Sarvam to be read, and our copy is deleted after an hour.</p>
+        <p class="hint" id="paper-status" role="status"></p>
+      </div>
       <p class="hint">Tell the other person you are recording. The sound is sent to Sarvam to be written down as you speak.</p>
       <p><button type="button" class="cta" id="start">Start listening<span class="round" aria-hidden="true"><i class="tri"></i></span></button>
          <button type="button" class="stop" id="stop" hidden>Stop listening</button></p>
@@ -49,13 +55,11 @@
     </details>
     <p class="heard" id="partial" lang="hi"></p>
 
+    <p id="slip-link" hidden><a class="cta" href="slip.html?from=live">Ask them to put it in writing<span class="round" aria-hidden="true"><i class="tri"></i></span></a></p>
+
     <div class="after" id="after" hidden>
       <h2>Now Check It Properly</h2>
-      <p class="hint">Add the document. The whole recording is checked again with the voices separated, and only that check gives findings.</p>
-      <div class="field">
-        <label for="document-file">The document</label>
-        <input type="file" id="document-file" accept="application/pdf,.pdf">
-      </div>
+      <p class="hint">The whole recording is checked again with the voices separated, and only that check says who promised what. It uses the paper chosen above.</p>
       <p><button type="button" class="cta" id="check">Check this recording<span class="round" aria-hidden="true"><i class="tri"></i></span></button></p>
       <p><a class="quiet" id="download" download="meeting.wav">Save the recording</a></p>
       <p class="problem" id="after-problem" role="alert"></p>

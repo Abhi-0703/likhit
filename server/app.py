@@ -21,11 +21,11 @@ from engine.sarvam.client import get_client
 from engine.sarvam.speech import speak
 from server import files, limits, live
 from server.files import UserError
-from server.jobs import ROOT, Jobs, load_pack
+from server.jobs import ROOT, Job, Jobs, load_pack
 from server.memory import MAX_CLIP_SECONDS, MAX_TYPED
 
 READ_ALOUD_VOICE = "kavya_hi_conversational"
-MAX_REQUEST_BYTES = files.MAX_AUDIO_BYTES + files.MAX_PDF_BYTES + 100_000  # both files and the form around them
+MAX_REQUEST_BYTES = files.MAX_AUDIO_BYTES + files.MAX_DOCUMENT_BYTES + 100_000  # all files and the form around them
 jobs = Jobs()
 live_sessions: set[WebSocket] = set()
 
@@ -82,6 +82,18 @@ async def read(upload: UploadFile, limit: int) -> bytes:
     return data
 
 
+async def read_document(uploads: list[UploadFile]) -> list[bytes]:
+    """Read a PDF, or the photos of a document's pages, within the limit for all of them together."""
+    if len(uploads) > files.MAX_PAGES:
+        raise UserError(f"Please send no more than {files.MAX_PAGES} photos.")
+    parts: list[bytes] = []
+    for upload in uploads:
+        parts.append(await read(upload, files.MAX_PHOTO_BYTES))
+        if sum(map(len, parts)) > files.MAX_DOCUMENT_BYTES:
+            raise UserError("The photos are too large together.", 413)
+    return parts
+
+
 @app.get("/health")
 def health(request: Request) -> dict:
     return {"ok": True, "version": VERSION, "left": limits.left(limits.visitor(request))}
@@ -89,10 +101,10 @@ def health(request: Request) -> dict:
 
 @app.post("/v1/cases", status_code=202)
 async def new_case(request: Request, kind: str = Form(), audio: UploadFile = File(),
-                   document: UploadFile = File()) -> dict:
+                   document: list[UploadFile] = File()) -> dict:
     job = jobs.new(kind, "recording")
     try:
-        files.save_document(await read(document, files.MAX_PDF_BYTES), job.folder)
+        files.save_document(await read_document(document), job.folder)
         files.save_audio(await read(audio, files.MAX_AUDIO_BYTES), job.folder)
         limits.spend(limits.visitor(request))
     except Exception:
@@ -103,7 +115,7 @@ async def new_case(request: Request, kind: str = Form(), audio: UploadFile = Fil
 
 
 @app.post("/v1/memory", status_code=202)
-async def from_memory(request: Request, kind: str = Form(), document: UploadFile = File(), text: str = Form(""),
+async def from_memory(request: Request, kind: str = Form(), document: list[UploadFile] = File(), text: str = Form(""),
                       audio: UploadFile | None = File(None)) -> dict:
     if not text.strip() and not audio:
         raise UserError("Say or type what you were promised.")
@@ -112,7 +124,7 @@ async def from_memory(request: Request, kind: str = Form(), document: UploadFile
     job = jobs.new(kind, "memory")
     job.typed = text
     try:
-        files.save_document(await read(document, files.MAX_PDF_BYTES), job.folder)
+        files.save_document(await read_document(document), job.folder)
         if audio:
             files.save_audio(await read(audio, files.MAX_AUDIO_BYTES), job.folder, MAX_CLIP_SECONDS)
         limits.spend(limits.visitor(request))
@@ -123,9 +135,43 @@ async def from_memory(request: Request, kind: str = Form(), document: UploadFile
     return {"id": job.id}
 
 
+@app.post("/v1/papers", status_code=202)
+async def new_paper(request: Request, kind: str = Form(), document: list[UploadFile] = File()) -> dict:
+    """Read the paper before a live talk, so promises can be checked as they are heard."""
+    job = jobs.new(kind, "paper")
+    try:
+        files.save_document(await read_document(document), job.folder)
+        limits.spend(limits.visitor(request))
+    except Exception:
+        shutil.rmtree(job.folder, ignore_errors=True)
+        raise
+    jobs.start(job)
+    return {"id": job.id}
+
+
+@app.get("/v1/papers/{paper_id}")
+def paper_status(paper_id: str) -> dict:
+    job = paper_job(paper_id)
+    return {"status": job.status, "step": job.step, "error": job.error}
+
+
+def paper_job(paper_id: str) -> Job:
+    job = jobs.get(paper_id)
+    if job.source != "paper":
+        raise UserError("That paper was not found.", 404)
+    return job
+
+
+def case_job(case_id: str) -> Job:
+    job = jobs.get(case_id)
+    if job.source == "paper":
+        raise UserError("That case was not found. It may have been deleted.", 404)
+    return job
+
+
 @app.get("/v1/cases/{case_id}")
 def case(case_id: str) -> dict:
-    job = jobs.get(case_id)
+    job = case_job(case_id)
     data = json.loads((job.folder / "data.json").read_text()) if job.status == "done" else None
     return {"status": job.status, "step": job.step, "error": job.error, "data": data}
 
@@ -162,7 +208,7 @@ def case_page(case_id: str, number: int) -> FileResponse:
 @app.get("/v1/cases/{case_id}/speak/{number}")
 def read_aloud(case_id: str, number: int) -> FileResponse:
     """Say one result in Hindi. Only our own result text is ever voiced, never text sent to us."""
-    job = jobs.get(case_id)
+    job = case_job(case_id)
     if job.status != "done":
         raise UserError("Not ready yet.", 409)
     lines = json.loads((job.folder / "data.json").read_text())["lines"]
@@ -183,7 +229,7 @@ def delete_case(case_id: str) -> dict:
 
 
 @app.websocket("/v1/live")
-async def live_mode(socket: WebSocket, kind: str = "insurance"):
+async def live_mode(socket: WebSocket, kind: str = "insurance", paper: str = ""):
     if not same_site(socket.headers.get("origin"), socket.headers.get("host")) or kind not in ("insurance", "loan"):
         await socket.close(code=1008)
         return
@@ -191,14 +237,22 @@ async def live_mode(socket: WebSocket, kind: str = "insurance"):
     try:
         if live_sessions:
             raise UserError("Another live session is running.", 429)
-        limits.spend(limits.visitor(socket))
+        ready = paper_job(paper) if paper else None
+        if ready and (ready.status != "done" or ready.kind != kind):
+            raise UserError("The paper is not ready. Choose it again.", 409)
+        # Reading a paper was already counted, and covers the first talk that uses it.
+        if not ready or ready.listened:
+            limits.spend(limits.visitor(socket))
+        if ready:
+            ready.listened = True
     except UserError as error:
         await socket.send_json({"event": "error", "message": error.message})
         await socket.close()
         return
     live_sessions.add(socket)
     try:
-        await live.relay(socket, load_pack(kind))
+        await live.relay(socket, load_pack(kind), ready.read if ready else None,
+                         ready.folder / "cache" if ready else None)
     finally:
         live_sessions.discard(socket)
         try:

@@ -74,6 +74,7 @@ engine/
   returns.py         the yearly-return sum
   judge.py           Prism questions and thresholds
   verify.py          quote and clause verification
+  paper.py           reads a document once, then judges promises against it
   pipeline.py        runs everything, writes case.json
   first_check.py     the small first script from Stage 1
   letters.py         headlines, question to ask, complaint draft, from fixed templates
@@ -87,9 +88,9 @@ server/
   files.py           checks and tidies uploads
   jobs.py            runs one check at a time, deletes old ones
   memory.py          the "from memory" way in
-  live.py            relays live speech and suggests questions
+  live.py            relays live speech, suggests questions and checks them against the paper
 web/                 index.html (landing page and case), case-data.js (generated), evidence.html,
-                     results.html, and check.html, case.html, live.html for your own cases
+                     results.html, and check.html, case.html, live.html for your own cases, slip.html to sign
 bench/
   scenarios/         scripts and answer keys
   generate*.py       make fictional talks and documents
@@ -169,6 +170,7 @@ The language model reads the whole conversation and picks the seller's lines (`e
 | `bundling` | "The loan needs this policy" | Conduct check, RBI 85V; no clause required, but the quote is |
 
 ### 6.4 Read the document
+- A PDF is used as it is. Photos (JPG or PNG, one a page) are turned the right way up, shrunk to 1800 pixels and drawn into one PDF, which also drops notes a phone hides in them, such as where they were taken.
 - **Parse** for clauses: JSON output with layout boxes, 20 pages per request. Split longer PDFs and join them in page order.
 - **Extract** for key values, with a schema from the pack. Each value has a confidence and a place on the page. A missing value comes back as `null` with confidence 0.
 - If any page fails, the document is incomplete, and `not_found` is not allowed.
@@ -216,15 +218,21 @@ A failed check removes the finding and records why.
 ## 7. Live mode
 
 ```
+paper (optional) -> our server -> Parse + Extract, once
 browser microphone -> 16 kHz mono PCM -> our server -> Saaras realtime
                    <- words, question cards <-       <- finished sentences
+                   <- what the paper says   <- claims (105B) -> exact checks, or Prism
 ```
 
 - The browser never receives the Sarvam key; our server relays the audio.
 - A pause of 300 ms ends a block of speech. Each sentence in it that is not a question gets one Sarvam Prism choice: which kind of promise is this, or none. A card needs 60% probability.
-- Cards never name a speaker or give a verdict, because live transcription does not separate speakers.
-- The server keeps no audio. The browser keeps it, and afterwards can send it through the normal check.
+- The card is shown at once. If a paper was given, the sentence then goes through the same claim finding and judging as an upload, with the last 8 sentences to understand it by. Several checks can run at once, and at most 25 in a session.
+- Live transcription does not separate speakers, so a result never says who said it. The page words it as: if the seller said this.
+- The model sometimes lists an earlier claim again. A claim whose topic already has its own card is dropped unless it is what this sentence is about.
+- A sentence that apologises or says something was wrong marks the card before it as taken back.
+- What is heard and worked out is saved in the paper's folder and deleted with it. The server keeps no audio. The browser keeps it, and afterwards can send it through the normal check.
 - One live session at a time, ten minutes at most.
+- Live mode has not been measured the way uploads have.
 
 ## 8. Server API
 
@@ -236,12 +244,13 @@ browser microphone -> 16 kHz mono PCM -> our server -> Saaras realtime
 | `POST /v1/cases/{id}/roles` | Correct which lines the seller said, and check again |
 | `GET /v1/cases/{id}/audio`, `/pages/{n}.png`, `/speak/{n}` | The recording, the document's pages, a result read aloud |
 | `DELETE /v1/cases/{id}` | Delete everything about the case |
-| `WS /v1/live` | Live mode |
+| `POST /v1/papers`, `GET /v1/papers/{id}` | Read a paper before a live talk |
+| `WS /v1/live` | Live mode, checked against a paper if one is named |
 | `GET /health` | Is it running, and how many checks has this visitor left? |
 
 The server replies to an upload at once and works through jobs one at a time, so the page asks every two seconds how far it has got.
 
-Limits: recordings of 10 minutes and 25 MB, documents of 10 pages and 5 MB, 20 new cases an hour, 3 waiting, 3 re-checks a case. Requests from other websites are refused. On a public server there is no sign-in; instead each visitor (by network address) and everybody together have a daily limit on checks and live sessions (`server/limits.py`). The counts are kept in memory, so they restart when the server does. The format of a recording is read from its first bytes and ffmpeg is told which reader to use, so an upload cannot make it open other files or addresses. Errors use plain language and one shape: `{"error": {"code", "message"}}`.
+Limits: recordings of 10 minutes and 25 MB, documents of 10 pages (a PDF of 5 MB, or photos of 8 MB each and 20 MB together), 20 new cases an hour, 3 waiting, 3 re-checks a case. Requests from other websites are refused. On a public server there is no sign-in; instead each visitor (by network address) and everybody together have a daily limit on checks and live sessions (`server/limits.py`). The counts are kept in memory, so they restart when the server does. The format of a recording is read from its first bytes and ffmpeg is told which reader to use, so an upload cannot make it open other files or addresses. Errors use plain language and one shape: `{"error": {"code", "message"}}`.
 
 ## 9. Website
 

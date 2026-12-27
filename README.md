@@ -15,7 +15,7 @@ The name comes from "लिखित में दो": give it to me in writing
 
 [One-page pitch](docs/likhit-pitch.pdf) · [Demo video](docs/likhit-demo.mp4) · [How well it works](#result-on-20-conversations-it-had-not-seen) · [API for a bank](docs/api.md)
 
-> **Status:** a prototype, started 25 December 2026 for the Sarvam Year-End Hackathon. The website shows one prepared case with no server. With the small server running, you can also check your own recording, what you remember, or listen live. It is not online yet. The design is in [architecture.md](architecture.md).
+> **Status:** a prototype, started 25 December 2026 for the Sarvam Year-End Hackathon. The website shows one prepared case with no server. A small server, hosted on Render, also checks your own recording, what you remember, or a talk as it happens. The design is in [architecture.md](architecture.md).
 
 ## See it
 
@@ -46,9 +46,13 @@ Then open http://localhost:8000/check.html. This needs your Sarvam key in `.env`
 |---|---|---|
 | **A recording** and the document | The same engine as the example. You can then say which lines the seller spoke and check again | The strongest |
 | **From memory**, typed or spoken | Your sentences are compared with the document and labelled "from memory" everywhere | Weak: your memory against their paper |
-| **Listen live** | Each sentence is written down as it is said, and a promise brings up a question to ask. No verdicts, because live transcription does not separate voices. Afterwards you can run the full check on the recording | A prompt to ask, nothing more |
+| **Listen live** | Each sentence is written down as it is said, and a promise brings up a question to ask. Show it the paper first and each card also says what the paper says, a few seconds later. Afterwards you can run the full check on the recording | A prompt to look and ask. It cannot tell voices apart, and it has not been measured |
 
 Results can be read in English or Hindi, and heard in Hindi.
+
+**The paper** can be a PDF, or photos of its pages taken with a phone (up to 10). The browser shrinks each photo and the server turns them into one PDF, so everything after that is the same. Photos have been tried only on computer-made imitations so far, not on a real phone's.
+
+**Put it in writing.** Anything the paper does not clearly say can be put on one page, in Hindi and English, with a box to tick beside each sentence and a line to sign. Print it, or send it as a message. It accuses nobody: it asks the seller to put their own words on paper before you sign theirs.
 
 Your files are sent to Sarvam's services to be read. Our server deletes them after an hour, when you press delete, or when it stops. Live mode and spoken memory need the browser's microphone, which browsers allow only on `localhost` or a secure (`https`) address.
 

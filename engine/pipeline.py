@@ -10,28 +10,24 @@ from typing import Callable
 
 import yaml
 
-from engine import checks, document, judge, promises, retrieve, returns, roles, verify
+from engine import paper as papers, promises, roles, verify
 from engine.cache import file_hash
-from engine.models import Case, Field, Finding, Utterance
-from engine.sarvam import docai, stt
+from engine.models import Case, Utterance
+from engine.sarvam import stt
 from engine.sarvam.client import get_client
 from engine.transcript import split_sentences
 
 VERSION = "0.1.0"
 
 
-def real_return(fields: list[Field]) -> float | None:
-    known = {f.name: f.value for f in fields if f.value is not None and f.confidence >= checks.TRUSTED}
-    needed = ["annual_premium", "premium_payment_years", "policy_term_years", "guaranteed_maturity_benefit"]
-    if any(name not in known for name in needed):
-        return None  # no number is better than a guessed one
-    premium, premium_years, term, maturity = (known[name] for name in needed)
-    return returns.yearly_return(premium, int(premium_years), int(term), maturity)
-
-
 def _claim(type: str, claim_en: str, value: float | None = None, commitment: str = "firm") -> dict:
     """A worked example's answer, with the parts most claims share filled in."""
     return {"confirms_earlier": False, "type": type, "claim_en": claim_en, "value": value, "commitment": commitment}
+
+
+def examples_of(pack: dict) -> list:
+    """The pack's own worked examples, shaped as questions and ideal answers."""
+    return [(f"LINE: {e['line']}", {"claims": [_claim(**c) for c in e["claims"]]}) for e in pack.get("examples", [])]
 
 
 def listen(audio: Path, pack: dict) -> list[Utterance]:
@@ -44,15 +40,12 @@ def check(utterances: list[Utterance], paper: Path, pack: dict, case_id: str, fi
           on_step: Callable[[str], None] = print, source: str = "recording") -> Case:
     """Compare what was said with the document. Lines that already have a role keep it."""
     on_step("Reading the document")
-    parsed = docai.parse(get_client, paper, "en-IN")
-    clauses = document.clauses_from_parse(parsed)
-    fields = document.fields_from_extract(docai.extract(get_client, paper, "en-IN", pack["fields"]))
+    read = papers.read(get_client, paper, pack)
 
     on_step("Finding promises")
     if all(u.role == "unknown" for u in utterances):
         roles.label_roles(get_client, utterances)
-    examples = [(f"LINE: {e['line']}", {"claims": [_claim(**c) for c in e["claims"]]}) for e in pack.get("examples", [])]
-    found, notes = promises.find_promises(get_client, utterances, pack["promise_types"], examples)
+    found, notes = promises.find_promises(get_client, utterances, pack["promise_types"], examples_of(pack))
 
     on_step("Comparing each promise with the document")
     dropped, trusted = list(notes), []
@@ -62,32 +55,13 @@ def check(utterances: list[Utterance], paper: Path, pack: dict, case_id: str, fi
         else:
             trusted.append(promise)
 
-    rate = real_return(fields)
-    findings: list[Finding] = []
-    for_model = []
-    for promise in (p for p in trusted if p.commitment == "firm"):
-        if check := checks.exact_check(promise, fields, rate):
-            findings.append(Finding(promise_id=promise.id, verdict=check.verdict, method="exact",
-                                    reason=check.reason, field_names=check.field_names))
-        else:
-            for_model.append(promise)
-
-    complete = document.is_complete(parsed)
-    claims = [(promise, claim) for promise in for_model for claim in [promise.claim_en, *promise.also]]
-    nearest = retrieve.likely_clauses([claim for _, claim in claims], clauses)
-    for promise in for_model:
-        judged = [
-            (clause, judge.judge_clause(get_client, claim, clause))
-            for (owner, claim), likely in zip(claims, nearest) if owner.id == promise.id
-            for clause in likely
-        ]
-        findings.append(judge.decide(promise, judged, complete))
+    findings = papers.judge_promises(get_client, trusted, read)
 
     return Case(
         id=case_id, pack=pack["name"], created_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
         files={**files, paper.name: file_hash(paper)}, source=source,
-        utterances=utterances, promises=trusted, clauses=clauses, fields=fields,
-        findings=sorted(findings, key=lambda f: f.promise_id), real_return_percent=rate, dropped=dropped,
+        utterances=utterances, promises=trusted, clauses=read.clauses, fields=read.fields,
+        findings=sorted(findings, key=lambda f: f.promise_id), real_return_percent=read.rate, dropped=dropped,
     )
 
 

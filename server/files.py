@@ -1,12 +1,19 @@
 """Check what people upload before anything reads it, and tidy it into known formats."""
 
+import io
 import subprocess
 from pathlib import Path
 
 import pypdfium2 as pdfium
+from PIL import Image, ImageOps
 
 MAX_AUDIO_BYTES = 25_000_000
 MAX_PDF_BYTES = 5_000_000
+MAX_PHOTO_BYTES = 8_000_000
+MAX_DOCUMENT_BYTES = 20_000_000  # all the photos of one document together
+MAX_PIXELS = 50_000_000  # a small file can unpack into a picture too big for the memory
+PHOTO_SIDE = 1800  # the longer side of a page, in pixels: enough to read small print
+NOT_A_DOCUMENT = "The document must be one PDF, or photos of its pages (JPG or PNG)."
 MAX_SECONDS = 600
 MAX_PAGES = 10
 
@@ -71,11 +78,41 @@ def save_audio(data: bytes, folder: Path, limit: float = MAX_SECONDS) -> Path:
     return clean
 
 
-def save_document(data: bytes, folder: Path) -> Path:
-    if data[:5] != b"%PDF-":
-        raise UserError("The document must be a PDF.")
+def is_photo(data: bytes) -> bool:
+    return data[:3] == b"\xff\xd8\xff" or data[:8] == b"\x89PNG\r\n\x1a\n"
+
+
+def upright(data: bytes) -> Image.Image:
+    """Open one photo of a page, turned the way it was taken and no bigger than needed."""
+    try:
+        photo = Image.open(io.BytesIO(data), formats=["JPEG", "PNG"])
+        if photo.width * photo.height > MAX_PIXELS:
+            raise UserError("One of the photos is too large.")
+        page = ImageOps.exif_transpose(photo).convert("RGB")  # phones note which way up, not turn the picture
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
+        raise UserError("One of the photos could not be opened.")
+    page.thumbnail((PHOTO_SIDE, PHOTO_SIDE))
+    return page
+
+
+def save_document(parts: list[bytes], folder: Path) -> Path:
+    """Keep the document as one PDF, whether it came as a PDF or as photos of its pages.
+
+    Photos are drawn into a new PDF, which also leaves behind their hidden notes, such as where
+    they were taken.
+    """
     path = folder / "document.pdf"
-    path.write_bytes(data)
+    if len(parts) == 1 and parts[0][:5] == b"%PDF-":
+        if len(parts[0]) > MAX_PDF_BYTES:
+            raise UserError(f"The file is larger than {MAX_PDF_BYTES // 1_000_000} MB.", 413)
+        path.write_bytes(parts[0])
+    elif parts and all(is_photo(part) for part in parts):
+        if len(parts) > MAX_PAGES:
+            raise UserError(f"That is {len(parts)} photos. The limit here is {MAX_PAGES} pages.")
+        first, *rest = [upright(part) for part in parts]
+        first.save(path, "PDF", save_all=True, append_images=rest, resolution=150)
+    else:
+        raise UserError(NOT_A_DOCUMENT)
     try:
         pages = len(pdfium.PdfDocument(path))
     except pdfium.PdfiumError:
