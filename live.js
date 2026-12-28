@@ -112,11 +112,12 @@ function card({ id, topic, topicLocal, heard, ask, checking }) {
 }
 
 // What the paper says, added to a card that is already showing.
-function checked({ id, results, note }) {
+function checked({ id, results, note, maybe }) {
   const item = document.querySelector(`[data-card="${id}"]`);
   if (!item) return;
   const answer = item.querySelector(".answer");
   answer.replaceChildren();
+  if (maybe) item.dataset.maybe = "yes"; // nothing to ask anyone to sign
   if (note) answer.append(make("p", "small-note", note));
   for (const result of results) {
     const local = make("p", "answer-local", result.headlineLocal);
@@ -137,10 +138,10 @@ function withdrawn({ id }) {
   offerSlip();
 }
 
-// Keep what is not clearly written, so it can be put on a page for the seller to sign.
+// Keep what was promised and is not clearly written, for the seller to sign.
 function offerSlip() {
   const lines = [...byId("cards").children].reverse()
-    .filter((item) => !item.classList.contains("withdrawn") && item.dataset.verdict !== "written")
+    .filter((item) => !item.classList.contains("withdrawn") && !item.dataset.maybe && item.dataset.verdict !== "written")
     .map(({ dataset }) => ({ said: dataset.said, topic: dataset.topic, topicLocal: dataset.topicLocal, verdict: dataset.verdict }));
   sessionStorage.setItem("likhit_slip", JSON.stringify({ language: spokenIn(), lines }));
   byId("slip-link").hidden = !lines.length || !stop.hidden;
