@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Likhit: put it in writing</title>
 <meta name="description" content="A page listing what you were told, for the seller to tick and sign.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,300..400;1,5..1200,300..400&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,300..400;1,5..1200,300..400&family=Tiro+Devanagari+Hindi&family=Tiro+Tamil&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="paper">
@@ -16,9 +16,9 @@
 </nav>
 
 <main class="sheet slip">
-  <h1 lang="hi">लिखित में दीजिए</h1>
+  <h1 lang="hi" id="title">लिखित में दीजिए</h1>
   <p class="slip-title">Please put it in writing</p>
-  <p class="lead" lang="hi">आपने मुझे ये बातें बताईं। हर बात के आगे लिखिए कि यह सच है या नहीं, और नीचे दस्तख़त कीजिए।</p>
+  <p class="lead" lang="hi" id="lead">आपने मुझे ये बातें बताईं। हर बात के आगे लिखिए कि यह सच है या नहीं, और नीचे दस्तख़त कीजिए।</p>
   <p class="lead">You told me these things. Please mark each one true or not true, and sign below.</p>
   <p class="small-print" id="from"></p>
 
@@ -26,16 +26,17 @@
   <p class="note" id="nothing" hidden>There is nothing to sign: everything we heard is written in the paper.</p>
 
   <div class="signing" id="signing">
-    <p>नाम / Name <span></span></p>
-    <p>पद / Position <span></span></p>
-    <p>दस्तख़त / Signature <span></span></p>
-    <p>तारीख़ / Date <span></span></p>
+    <p><b data-field="Name">नाम / Name</b> <span></span></p>
+    <p><b data-field="Position">पद / Position</b> <span></span></p>
+    <p><b data-field="Signature">दस्तख़त / Signature</b> <span></span></p>
+    <p><b data-field="Date">तारीख़ / Date</b> <span></span></p>
   </div>
   <p class="small-print" id="share-note" role="status"></p>
 </main>
 
 <script src="case-data.js"></script>
 <script src="common.js"></script>
+<script src="languages.js"></script>
 <script src="slip.js"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@ let reading = 0; // which upload of the paper we are waiting for
 needServer();
 
 const kind = () => byId("form").elements.kind.value;
+const spokenIn = () => byId("form").elements.language.value;
 const papers = () => byId("document-file").files;
 
 // Send the paper as soon as it is chosen, and wait until it has been read.
@@ -98,15 +99,15 @@ function finish() {
   offerSlip();
 }
 
-function card({ id, topic, topicHi, heard, ask, checking }) {
+function card({ id, topic, topicLocal, heard, ask, checking }) {
   const item = make("li");
   item.dataset.card = id;
-  Object.assign(item.dataset, { said: heard, topic, topicHi });
+  Object.assign(item.dataset, { said: heard, topic, topicLocal });
   const said = make("p", "said", `“${heard}”`);
-  const hindi = make("p", "ask-hi", ask.hi);
-  said.lang = hindi.lang = "hi";
+  const local = make("p", "ask-local", ask.local);
+  said.lang = local.lang = spokenIn();
   item.append(make("p", "small", `Heard: ${topic}`), said,
-    make("div", "answer", checking ? "Checking the paper…" : ""), make("p", "small", "Ask:"), hindi, make("p", "ask-en", ask.en));
+    make("div", "answer", checking ? "Checking the paper…" : ""), make("p", "small", "Ask:"), local, make("p", "ask-en", ask.en));
   byId("cards").prepend(item); // the newest on top
 }
 
@@ -118,10 +119,10 @@ function checked({ id, results, note }) {
   answer.replaceChildren();
   if (note) answer.append(make("p", "small-note", note));
   for (const result of results) {
-    const hindi = make("p", "answer-hi", result.headlineHi);
-    hindi.lang = "hi";
+    const local = make("p", "answer-local", result.headlineLocal);
+    local.lang = spokenIn();
     answer.append(make("p", `verdict is-${result.verdict}`, VERDICTS[result.verdict].word),
-      make("p", "answer-en", result.headline), hindi, make("p", "small-note", result.caption));
+      make("p", "answer-en", result.headline), local, make("p", "small-note", result.caption));
     if (result.passage) answer.append(make("blockquote", "", result.passage));
   }
   if (results.length) item.dataset.verdict = results[0].verdict; // the worst comes first
@@ -140,8 +141,8 @@ function withdrawn({ id }) {
 function offerSlip() {
   const lines = [...byId("cards").children].reverse()
     .filter((item) => !item.classList.contains("withdrawn") && item.dataset.verdict !== "written")
-    .map(({ dataset }) => ({ said: dataset.said, topic: dataset.topic, topicHi: dataset.topicHi, verdict: dataset.verdict }));
-  sessionStorage.setItem("likhit_slip", JSON.stringify(lines));
+    .map(({ dataset }) => ({ said: dataset.said, topic: dataset.topic, topicLocal: dataset.topicLocal, verdict: dataset.verdict }));
+  sessionStorage.setItem("likhit_slip", JSON.stringify({ language: spokenIn(), lines }));
   byId("slip-link").hidden = !lines.length || !stop.hidden;
 }
 
@@ -174,6 +175,7 @@ start.addEventListener("click", async () => {
   byId("after").hidden = true;
   byId("slip-link").hidden = true;
   sessionStorage.removeItem("likhit_slip");
+  byId("lines").lang = byId("partial").lang = spokenIn();
   start.hidden = true;
   status.textContent = "Connecting…";
   try {
@@ -183,7 +185,7 @@ start.addEventListener("click", async () => {
     const worklet = new AudioWorkletNode(context, "pcm");
     context.createMediaStreamSource(microphone).connect(worklet);
 
-    const address = new URL(`v1/live?kind=${kind()}${paper ? `&paper=${paper}` : ""}`, location.href);
+    const address = new URL(`v1/live?kind=${kind()}&language=${spokenIn()}${paper ? `&paper=${paper}` : ""}`, location.href);
     address.protocol = location.protocol === "https:" ? "wss:" : "ws:";
     socket = new WebSocket(address);
     socket.addEventListener("message", receive);
@@ -220,6 +222,7 @@ byId("check").addEventListener("click", async () => {
   if (!papers().length) return void (note.textContent = "Choose the paper above.");
   const body = new FormData();
   body.append("kind", kind());
+  body.append("language", spokenIn());
   body.append("audio", wav(chunks), "meeting.wav");
   await addDocument(body, papers());
   note.textContent = "Sending the recording…";

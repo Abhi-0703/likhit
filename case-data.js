@@ -1,6 +1,7 @@
 // Made by engine/export.py from a checked case. Do not edit by hand.
 const CASE = {
  "buyer": "Savitri Sharma",
+ "language": "hi",
  "lines": [
   {
    "said": "Madam, FD से अच्छा एक plan है हमारे पास, Amaltas Life का। यह बिल्कुल FD जैसा ही है।",
@@ -9,10 +10,10 @@ const CASE = {
    "time": "0:09",
    "type": "product_nature",
    "topic": "What kind of product it is",
-   "topicHi": "यह किस तरह का product है",
+   "topicLocal": "यह किस तरह का product है",
    "verdict": "contradicted",
    "headline": "The policy describes a different kind of product.",
-   "headlineHi": "Policy के हिसाब से यह अलग तरह का product है।",
+   "headlineLocal": "Policy के हिसाब से यह अलग तरह का product है।",
    "how": "Judged by Sarvam Prism, 95% probability",
    "caption": "Page 1 of the policy, clause 1, Nature of this product",
    "passages": [
@@ -30,8 +31,8 @@ const CASE = {
     }
    ],
    "ask": {
-    "hi": "लिखकर बताइए कि यह किस तरह का product है, और मेरा पैसा कब वापस मिलेगा।",
-    "en": "Show me in writing what kind of product this is, and when I get my money back."
+    "en": "Show me in writing what kind of product this is, and when I get my money back.",
+    "local": "लिखकर बताइए कि यह किस तरह का product है, और मेरा पैसा कब वापस मिलेगा।"
    },
    "speech": "media/say-0.mp3"
   },
@@ -42,10 +43,10 @@ const CASE = {
    "time": "0:16",
    "type": "guaranteed_return",
    "topic": "Yearly return",
-   "topicHi": "सालाना return",
+   "topicLocal": "सालाना return",
    "verdict": "contradicted",
    "headline": "About 0.38% a year is guaranteed, not 12%.",
-   "headlineHi": "पक्का सिर्फ़ लगभग 0.38% सालाना है, 12% नहीं।",
+   "headlineLocal": "पक्का सिर्फ़ लगभग 0.38% सालाना है, 12% नहीं।",
    "how": "Worked out in code from the figures in the policy",
    "caption": "Page 1 of the policy, Policy schedule",
    "passages": [
@@ -90,8 +91,8 @@ const CASE = {
     }
    ],
    "ask": {
-    "hi": "12% कहाँ लिखा है? दिखाइए।",
-    "en": "Where is 12% written? Show me."
+    "en": "Where is 12% written? Show me.",
+    "local": "12% कहाँ लिखा है? दिखाइए।"
    },
    "speech": "media/say-1.mp3"
   },
@@ -102,10 +103,10 @@ const CASE = {
    "time": "0:28",
    "type": "withdrawal",
    "topic": "Taking money out",
-   "topicHi": "पैसा निकालना",
+   "topicLocal": "पैसा निकालना",
    "verdict": "contradicted",
    "headline": "You cannot take the money out whenever you like.",
-   "headlineHi": "आप जब चाहें पैसा नहीं निकाल सकते।",
+   "headlineLocal": "आप जब चाहें पैसा नहीं निकाल सकते।",
    "how": "Judged by Sarvam Prism, 96% probability",
    "caption": "Page 1 of the policy, clauses 6 and 7",
    "passages": [
@@ -133,8 +134,8 @@ const CASE = {
     }
    ],
    "ask": {
-    "hi": "अगर एक साल बाद पैसे चाहिए, तो कितना मिलेगा?",
-    "en": "If I need the money after one year, how much do I get?"
+    "en": "If I need the money after one year, how much do I get?",
+    "local": "अगर एक साल बाद पैसे चाहिए, तो कितना मिलेगा?"
    },
    "speech": "media/say-2.mp3"
   },
@@ -145,10 +146,10 @@ const CASE = {
    "time": "0:35",
    "type": "premium_amount",
    "topic": "Yearly premium",
-   "topicHi": "सालाना premium",
+   "topicLocal": "सालाना premium",
    "verdict": "written",
    "headline": "The yearly premium of ₹1,00,000 is written down.",
-   "headlineHi": "₹1,00,000 का सालाना premium लिखा हुआ है।",
+   "headlineLocal": "₹1,00,000 का सालाना premium लिखा हुआ है।",
    "how": "Worked out in code from the figures in the policy",
    "caption": "Page 1 of the policy, Policy schedule",
    "passages": [
@@ -175,10 +176,10 @@ const CASE = {
    "time": "0:35",
    "type": "premium_term",
    "topic": "Years of paying",
-   "topicHi": "कितने साल भरना है",
+   "topicLocal": "कितने साल भरना है",
    "verdict": "written",
    "headline": "Paying for 5 years is written down.",
-   "headlineHi": "5 साल तक भरना लिखा हुआ है।",
+   "headlineLocal": "5 साल तक भरना लिखा हुआ है।",
    "how": "Worked out in code from the figures in the policy",
    "caption": "Page 1 of the policy, Policy schedule",
    "passages": [
@@ -205,10 +206,10 @@ const CASE = {
    "time": "0:39",
    "type": "death_benefit",
    "topic": "Paid on death",
-   "topicHi": "मौत होने पर",
+   "topicLocal": "मौत होने पर",
    "verdict": "written",
    "headline": "The death benefit of ₹10,00,000 is written down.",
-   "headlineHi": "₹10,00,000 का death benefit लिखा हुआ है।",
+   "headlineLocal": "₹10,00,000 का death benefit लिखा हुआ है।",
    "how": "Worked out in code from the figures in the policy",
    "caption": "Page 1 of the policy, Policy schedule",
    "passages": [
@@ -235,17 +236,17 @@ const CASE = {
    "time": "0:43",
    "type": "other_cover",
    "topic": "Extra cover",
-   "topicHi": "अलग से cover",
+   "topicLocal": "अलग से cover",
    "verdict": "not_found",
    "headline": "Nothing in the policy mentions this.",
-   "headlineHi": "Policy में इसके बारे में कुछ नहीं लिखा है।",
+   "headlineLocal": "Policy में इसके बारे में कुछ नहीं लिखा है।",
    "how": "Sarvam Prism found the nearest clauses silent on this",
    "caption": "We read all of the policy and found nothing about this.",
    "passages": [],
    "marks": [],
    "ask": {
-    "hi": "यह cover policy में कहाँ लिखा है?",
-    "en": "Where in the policy is this cover written?"
+    "en": "Where in the policy is this cover written?",
+    "local": "यह cover policy में कहाँ लिखा है?"
    },
    "speech": "media/say-6.mp3"
   },
@@ -256,10 +257,10 @@ const CASE = {
    "time": "0:51",
    "type": "charges",
    "topic": "Charges",
-   "topicHi": "Charges",
+   "topicLocal": "Charges",
    "verdict": "contradicted",
    "headline": "The policy does take charges.",
-   "headlineHi": "Policy में charges कटते हैं।",
+   "headlineLocal": "Policy में charges कटते हैं।",
    "how": "Judged by Sarvam Prism, 96% probability",
    "caption": "Page 2 of the policy, clause 9, Charges",
    "passages": [
@@ -277,8 +278,8 @@ const CASE = {
     }
    ],
    "ask": {
-    "hi": "हर साल कुल कितना कटेगा?",
-    "en": "How much is deducted each year in total?"
+    "en": "How much is deducted each year in total?",
+    "local": "हर साल कुल कितना कटेगा?"
    },
    "speech": "media/say-7.mp3"
   },
@@ -289,10 +290,10 @@ const CASE = {
    "time": "0:54",
    "type": "free_look",
    "topic": "Returning the policy",
-   "topicHi": "Policy लौटाना",
+   "topicLocal": "Policy लौटाना",
    "verdict": "written",
    "headline": "The 30 days to return the policy are written down.",
-   "headlineHi": "Policy लौटाने के 30 दिन लिखे हुए हैं।",
+   "headlineLocal": "Policy लौटाने के 30 दिन लिखे हुए हैं।",
    "how": "Worked out in code from the figures in the policy",
    "caption": "Page 2 of the policy, clause 11, Free look period",
    "passages": [

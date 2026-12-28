@@ -7,7 +7,7 @@
 <meta name="description" content="Upload a recording of a sales talk and the document, and see which promises are written.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f0a07'/%3E%3Cpath d='M8 21h16' stroke='%23d9a262' stroke-width='4'/%3E%3Cpath d='M8 12h11' stroke='%23f3ecdf' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,300..400;1,5..1200,300..400&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,300..400;1,5..1200,300..400&family=Tiro+Devanagari+Hindi&family=Tiro+Tamil&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="inner">
@@ -43,6 +43,15 @@
         <label><input type="radio" name="kind" value="loan"><span>A personal loan</span></label>
       </div>
     </fieldset>
+    <fieldset class="field">
+      <legend>Which language was spoken?</legend>
+      <div class="choices">
+        <label><input type="radio" name="language" value="hi" checked><span>Hindi</span></label>
+        <label><input type="radio" name="language" value="mr"><span>Marathi</span></label>
+        <label><input type="radio" name="language" value="ta"><span>Tamil</span></label>
+      </div>
+      <p class="hint">Mixed with English is fine.</p>
+    </fieldset>
 
       <div class="field" data-for="recording">
         <label for="audio-file">The recording</label>
@@ -53,7 +62,7 @@
       <div class="field" data-for="memory" hidden>
         <label for="text">What were you promised?</label>
         <textarea id="text" rows="5" maxlength="2000" lang="hi" placeholder="उन्होंने कहा था कि 12% guaranteed return मिलेगा, और जब चाहें पैसा निकाल सकते हैं।"></textarea>
-        <p class="hint">Write it in Hindi, English or both, or <button type="button" class="quiet" id="record">say it instead</button> (up to 30 seconds).</p>
+        <p class="hint">Write it in <span id="write-in">Hindi</span>, English or both, or <button type="button" class="quiet" id="record">say it instead</button> (up to 30 seconds).</p>
         <audio id="spoken" controls hidden></audio>
       </div>
 
@@ -71,6 +80,7 @@
 </main>
 
 <script src="common.js"></script>
+<script src="languages.js"></script>
 <script src="check.js"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
   --sage: #a9c4a0;
   --gold: #dcc07c;
   --display: "Playfair", "Tiro Devanagari Hindi", Georgia, serif;
-  --hindi: "Tiro Devanagari Hindi", "Playfair", serif;
+  --indic: "Tiro Devanagari Hindi", "Tiro Tamil", "Playfair", serif; /* Devanagari and Tamil */
   --sans: "Instrument Sans", "Tiro Devanagari Hindi", system-ui, sans-serif;
   --edge: clamp(20px, 4vw, 56px);
 }
@@ -57,7 +57,7 @@ h1 { font-size: clamp(46px, 7.6vw, 118px); line-height: 1.04; letter-spacing: -.
 .is-sounding .wave i:nth-child(2n) { animation-delay: -.3s; }
 .is-sounding .wave i:nth-child(3n) { animation-delay: -.55s; }
 @keyframes speak { from { transform: scaleY(.35); } to { transform: scaleY(1.15); } }
-.player-quote { grid-column: 1 / -1; font: 400 16px/1.5 var(--hindi); }
+.player-quote { grid-column: 1 / -1; font: 400 16px/1.5 var(--indic); }
 .place { color: var(--muted); text-align: center; padding-bottom: 10px; }
 .icons { justify-self: end; display: flex; gap: 8px; }
 .icons a { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--rule); }
@@ -76,7 +76,7 @@ h1 { font-size: clamp(46px, 7.6vw, 118px); line-height: 1.04; letter-spacing: -.
 .said-list button:hover, .said-list button[aria-pressed="true"] { color: var(--ivory); }
 .said-list button[aria-pressed="true"] { background: linear-gradient(90deg, rgb(217 162 98 / .16), rgb(217 162 98 / 0)); }
 .time { grid-row: span 2; padding-top: 7px; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
-.said { font: 400 20px/1.5 var(--hindi); }
+.said { font: 400 20px/1.5 var(--indic); }
 .tags { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-top: 3px; }
 .said-list .verdict { font-size: 11px; }
 .topic { font-size: 13px; color: var(--muted); }
@@ -104,7 +104,7 @@ h1 { font-size: clamp(46px, 7.6vw, 118px); line-height: 1.04; letter-spacing: -.
 figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
 .ask { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); }
 .ask .small, .ask-en { color: var(--muted); }
-.ask-hi { font: 400 25px/1.6 var(--hindi); margin-top: 6px; }
+.ask-local { font: 400 25px/1.6 var(--indic); margin-top: 6px; }
 .ask-en { font-size: 14px; }
 
 .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--rule); text-align: center; }
@@ -143,12 +143,12 @@ footer { border-top: 1px solid var(--rule); margin: 0 var(--edge); padding: 32px
 .transcript summary { cursor: pointer; min-height: 32px; text-decoration: underline; text-underline-offset: 4px; }
 .transcript li { display: grid; grid-template-columns: 46px 56px 1fr; gap: 10px; padding: 10px 4px; border-bottom: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
 .transcript .time { grid-row: auto; padding-top: 3px; }
-.turn-text { font: 400 17px/1.55 var(--hindi); color: var(--ivory); }
+.turn-text { font: 400 17px/1.55 var(--indic); color: var(--ivory); }
 
 .questions { list-style: none; max-width: 760px; margin: 0 auto; }
 .questions li { padding: 20px 0; border-bottom: 1px solid var(--rule); }
 .questions li:first-child { border-top: 1px solid var(--rule); }
-.questions .ask-hi { font-size: 22px; margin: 0; }
+.questions .ask-local { font-size: 22px; margin: 0; }
 .questions .ask-en { color: var(--muted); }
 .centre { text-align: center; }
 .kinds { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -195,10 +195,11 @@ html:has(body.paper) { background: #fbf8f2; }
 .signing { margin-top: 40px; break-inside: avoid; }
 .signing p { display: flex; gap: 12px; align-items: flex-end; margin-top: 26px; }
 .signing span { flex: 1; border-bottom: 1px solid currentColor; }
+.signing b { font-weight: 400; }
 .cards .answer { margin-top: 14px; color: var(--muted); }
 .cards .answer .verdict { margin-top: 14px; }
 .cards .answer-en { color: var(--ivory); font: 300 22px/1.35 var(--display); margin-top: 4px; }
-.cards .answer-hi { color: var(--ivory); font: 400 17px/1.6 var(--hindi); }
+.cards .answer-local { color: var(--ivory); font: 400 17px/1.6 var(--indic); }
 .cards .small-note { font-size: 13px; margin-top: 6px; }
 .cards blockquote { font-size: 15px; line-height: 1.5; margin-top: 8px; padding-left: 12px; border-left: 1px solid var(--rule); }
 .cards li[data-verdict="contradicted"] { border-left-color: var(--red); }
@@ -206,6 +207,8 @@ html:has(body.paper) { background: #fbf8f2; }
 .cards li.withdrawn { opacity: .5; }
 .cards li.withdrawn .said { text-decoration: line-through; }
 button:disabled { opacity: .5; cursor: default; }
+/* Spacing letters apart breaks Devanagari and Tamil, whose marks must sit against their letters. */
+:lang(hi), :lang(mr), :lang(ta) { letter-spacing: normal !important; }
 @media print {
   .paper-bar, .no-print { display: none; }
   .sheet { padding: 0; }
@@ -270,7 +273,7 @@ button:disabled { opacity: .5; cursor: default; }
 .hint .quiet { margin: 0; min-height: 0; font-size: 14px; }
 input[type="file"] { width: 100%; padding: 18px; border: 1px dashed var(--rule); color: var(--muted); font: inherit; font-size: 14px; }
 input[type="file"]::file-selector-button { font: inherit; margin-right: 16px; padding: 8px 16px; color: var(--ivory); background: none; border: 1px solid var(--amber); cursor: pointer; }
-textarea { width: 100%; padding: 16px; font: 400 19px/1.6 var(--hindi); color: var(--ivory); background: rgb(243 236 223 / .04); border: 1px solid var(--rule); resize: vertical; }
+textarea { width: 100%; padding: 16px; font: 400 19px/1.6 var(--indic); color: var(--ivory); background: rgb(243 236 223 / .04); border: 1px solid var(--rule); resize: vertical; }
 textarea::placeholder { color: var(--muted); opacity: .6; }
 #spoken { margin-top: 12px; width: 100%; }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -307,7 +310,7 @@ form .cta, #check, #again { margin-top: 12px; }
 .cards li { padding: 22px 24px; margin-bottom: 14px; border: 1px solid var(--rule); border-left: 2px solid var(--amber); }
 .cards .small, .cards .ask-en { color: var(--muted); }
 .cards .said { font-size: 16px; color: var(--muted); margin-top: 12px; }
-#lines li { padding: 8px 0; border-bottom: 1px solid var(--rule); font: 400 17px/1.55 var(--hindi); }
+#lines li { padding: 8px 0; border-bottom: 1px solid var(--rule); font: 400 17px/1.55 var(--indic); }
 .after { margin-top: 56px; border-top: 1px solid var(--rule); padding-top: 32px; }
 
 @media (max-width: 560px) {

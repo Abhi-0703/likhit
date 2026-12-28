@@ -7,7 +7,7 @@
 <meta name="description" content="Likhit checks what a salesperson promised against what the document says. Hear a made-up insurance pitch and see the clause that answers each promise.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f0a07'/%3E%3Cpath d='M8 21h16' stroke='%23d9a262' stroke-width='4'/%3E%3Cpath d='M8 12h11' stroke='%23f3ecdf' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,300..400;1,5..1200,300..400&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,300..400;1,5..1200,300..400&family=Tiro+Devanagari+Hindi&family=Tiro+Tamil&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -73,7 +73,7 @@
       <div class="voice">
         <div class="choices" role="group" aria-label="Language of the result">
           <button type="button" data-language="en" aria-pressed="true">English</button>
-          <button type="button" data-language="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+          <button type="button" data-language="local" aria-pressed="false" lang="hi">हिन्दी</button>
         </div>
         <button type="button" class="quiet" id="read-aloud">Hear it in Hindi</button>
       </div>
@@ -91,7 +91,7 @@
       </figure>
       <div class="ask" id="ask-box">
         <p class="small" id="ask-label">Before you sign, ask</p>
-        <p class="ask-hi" id="ask" lang="hi"></p>
+        <p class="ask-local" id="ask" lang="hi"></p>
         <p class="ask-en" id="meaning"></p>
       </div>
     </article>
@@ -128,7 +128,7 @@
 
 <section class="section how">
   <div class="columns">
-    <div><h3>Listen</h3><p>It takes a recording of the sales talk, in Hindi and English as people speak.</p></div>
+    <div><h3>Listen</h3><p>It takes a recording of the sales talk, in Hindi, Marathi or Tamil, mixed with English as people speak.</p></div>
     <div><h3>Read</h3><p>It reads the policy or plan you are asked to sign.</p></div>
     <div><h3>Compare</h3><p>It puts each promise beside its clause. Numbers are checked in code, and when it is not sure it says so.</p></div>
   </div>
@@ -177,6 +177,7 @@
 <audio id="audio" src="media/pitch.mp3" preload="auto"></audio>
 <script src="case-data.js"></script>
 <script src="common.js"></script>
+<script src="languages.js"></script>
 <script src="app.js"></script>
 <script src="tour.js"></script>
 </body>
