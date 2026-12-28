@@ -92,3 +92,8 @@ def test_no_rule_is_quoted_for_a_loan_complaint():
     draft = letters.complaint([], "A", "B", "C", "personal loan", "loan")
 
     assert "Rules I refer to" not in draft and "Policy number" not in draft
+
+
+def test_the_picture_that_shows_the_server_is_awake_exists():
+    name = re.search(r"\$\{HOSTED\}(\S+?)\?", (ROOT / "web/common.js").read_text()).group(1)
+    assert (ROOT / "web" / name).is_file()
