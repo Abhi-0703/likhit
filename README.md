@@ -50,7 +50,7 @@ Then open http://localhost:8000/check.html. This needs your Sarvam key in `.env`
 
 Results can be read in English or Hindi, and heard in Hindi.
 
-**The paper** can be a PDF, or photos of its pages taken with a phone (up to 10). The browser shrinks each photo and the server turns them into one PDF, so everything after that is the same. Photos have been tried only on computer-made imitations so far, not on a real phone's.
+**The paper** can be a PDF, or photos of its pages taken with a phone (up to 10). The browser shrinks each photo and the server turns them into one PDF, so everything after that is the same. So far they have been tried on computer-made imitations, and with a real phone's camera on the demo policy only: not on other papers, or in bad light.
 
 **Put it in writing.** Anything the paper does not clearly say can be put on one page, in Hindi and English, with a box to tick beside each sentence and a line to sign. Print it, or send it as a message. It accuses nobody: it asks the seller to put their own words on paper before you sign theirs.
 
