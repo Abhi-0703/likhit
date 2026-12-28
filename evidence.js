@@ -30,7 +30,8 @@ function fill(data) {
     if (line.ask && !asked.has(line.ask.local)) {
       asked.add(line.ask.local);
       const item = make("li");
-      item.append(inTalk(data.language, "p", "ask-local", line.ask.local), make("p", "ask-en", line.ask.en));
+      item.append(inTalk(data.language, "p", "ask-local", line.ask.local));
+      if (line.ask.en !== line.ask.local) item.append(make("p", "ask-en", line.ask.en));
       byId("questions").append(item);
     }
   }

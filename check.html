@@ -47,10 +47,11 @@
       <legend>Which language was spoken?</legend>
       <div class="choices">
         <label><input type="radio" name="language" value="hi" checked><span>Hindi</span></label>
+        <label><input type="radio" name="language" value="en"><span>English</span></label>
         <label><input type="radio" name="language" value="mr"><span>Marathi</span></label>
         <label><input type="radio" name="language" value="ta"><span>Tamil</span></label>
       </div>
-      <p class="hint">Mixed with English is fine.</p>
+      <p class="hint">Hindi, Marathi and Tamil can be mixed with English.</p>
     </fieldset>
 
       <div class="field" data-for="recording">
@@ -62,7 +63,7 @@
       <div class="field" data-for="memory" hidden>
         <label for="text">What were you promised?</label>
         <textarea id="text" rows="5" maxlength="2000" lang="hi" placeholder="उन्होंने कहा था कि 12% guaranteed return मिलेगा, और जब चाहें पैसा निकाल सकते हैं।"></textarea>
-        <p class="hint">Write it in <span id="write-in">Hindi</span>, English or both, or <button type="button" class="quiet" id="record">say it instead</button> (up to 30 seconds).</p>
+        <p class="hint">Write it in <span id="write-in">Hindi, English or both</span>, or <button type="button" class="quiet" id="record">say it instead</button> (up to 30 seconds).</p>
         <audio id="spoken" controls hidden></audio>
       </div>
 

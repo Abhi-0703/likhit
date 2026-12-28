@@ -151,7 +151,7 @@ function describe() {
   byId("verdict").lang = byId("ask-label").lang = readButton.lang = code();
   byId("ask").textContent = line.ask ? line.ask.local : "";
   byId("ask").lang = spokenIn;
-  byId("meaning").textContent = line.ask && language === "en" ? line.ask.en : "";
+  byId("meaning").textContent = line.ask && language === "en" && line.ask.en !== line.ask.local ? line.ask.en : "";
   readButton.hidden = !line.speech;
   readButton.textContent = words.hear;
 }
@@ -169,6 +169,7 @@ function labelList() {
 const localChoice = document.querySelector('[data-language="local"]');
 localChoice.textContent = talk.name;
 localChoice.lang = spokenIn;
+if (spokenIn === "en") localChoice.parentElement.hidden = true; // only one language to choose
 
 document.querySelectorAll("[data-language]").forEach((choice) => {
   choice.addEventListener("click", () => {
@@ -238,7 +239,8 @@ for (const line of CASE.lines.filter((each) => each.ask)) {
   const item = make("li");
   const local = make("p", "ask-local", line.ask.local);
   local.lang = spokenIn;
-  item.append(local, make("p", "ask-en", line.ask.en));
+  item.append(local);
+  if (line.ask.en !== line.ask.local) item.append(make("p", "ask-en", line.ask.en));
   byId("questions").append(item);
 }
 

@@ -107,7 +107,8 @@ function card({ id, topic, topicLocal, heard, ask, checking }) {
   const local = make("p", "ask-local", ask.local);
   said.lang = local.lang = spokenIn();
   item.append(make("p", "small", `Heard: ${topic}`), said,
-    make("div", "answer", checking ? "Checking the paper…" : ""), make("p", "small", "Ask:"), local, make("p", "ask-en", ask.en));
+    make("div", "answer", checking ? "Checking the paper…" : ""), make("p", "small", "Ask:"), local);
+  if (ask.en !== ask.local) item.append(make("p", "ask-en", ask.en)); // an English talk needs it once
   byId("cards").prepend(item); // the newest on top
 }
 
@@ -123,7 +124,9 @@ function checked({ id, results, note, maybe }) {
     const local = make("p", "answer-local", result.headlineLocal);
     local.lang = spokenIn();
     answer.append(make("p", `verdict is-${result.verdict}`, VERDICTS[result.verdict].word),
-      make("p", "answer-en", result.headline), local, make("p", "small-note", result.caption));
+      make("p", "answer-en", result.headline));
+    if (result.headlineLocal !== result.headline) answer.append(local);
+    answer.append(make("p", "small-note", result.caption));
     if (result.passage) answer.append(make("blockquote", "", result.passage));
   }
   if (results.length) item.dataset.verdict = results[0].verdict; // the worst comes first
