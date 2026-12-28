@@ -74,6 +74,7 @@ engine/
   returns.py         the yearly-return sum
   judge.py           Prism questions and thresholds
   verify.py          quote and clause verification
+  languages.py       the languages a talk can be in
   paper.py           reads a document once, then judges promises against it
   pipeline.py        runs everything, writes case.json
   first_check.py     the small first script from Stage 1
@@ -90,7 +91,7 @@ server/
   memory.py          the "from memory" way in
   live.py            relays live speech, suggests questions and checks them against the paper
 web/                 index.html (landing page and case), case-data.js (generated), evidence.html,
-                     results.html, and check.html, case.html, live.html for your own cases, slip.html to sign
+                     results.html, and check.html, case.html, live.html for your own cases, slip.html to sign, languages.js (words in each language)
 bench/
   scenarios/         scripts and answer keys
   generate*.py       make fictional talks and documents
@@ -214,6 +215,14 @@ A failed check removes the finding and records why.
 ### 6.8 Next steps
 - **Before signing:** one short, polite question per problem.
 - **After signing:** a complaint draft using only verified findings, neutral wording, and rule references from a fixed table in code. The model never writes legal references.
+
+### 6.9 Languages
+- A talk is in Hindi, Marathi or Tamil, mixed with English (`engine/languages.py`). The person chooses; it is not detected.
+- The choice sets the transcription language, the name of the language in the two prompts, the wording and the reading voice.
+- Claims are written in English, so finding clauses, exact checks and judging are the same for all three.
+- Every headline, topic and question has its wording in each language in the pack, and a test fails if one or a number's blank is missing.
+- Words that mark a correction, and the words for lakh and crore, are listed for all three in `engine/verify.py`.
+- The paper is read as English.
 
 ## 7. Live mode
 

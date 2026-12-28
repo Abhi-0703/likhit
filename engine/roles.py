@@ -44,10 +44,11 @@ def keep_corrections_with_the_seller(utterances: list[Utterance]) -> None:
             line.role = "seller"
 
 
-def label_roles(get_client, utterances: list[Utterance]) -> None:
+def label_roles(get_client, utterances: list[Utterance], language: str = "Hindi") -> None:
     """Set each line's role to seller or buyer."""
+    instructions = INSTRUCTIONS.replace("in Hindi mixed with English", f"in {language} mixed with English")
     numbered = "\n".join(f"{u.id}. {u.text}" for u in utterances)
-    seller = set(ask_json(get_client, INSTRUCTIONS, numbered, SellerLines, EXAMPLES).seller_lines)
+    seller = set(ask_json(get_client, instructions, numbered, SellerLines, EXAMPLES).seller_lines)
     for utterance in utterances:
         utterance.role = "seller" if utterance.id in seller else "buyer"
     keep_corrections_with_the_seller(utterances)

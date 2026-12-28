@@ -101,25 +101,87 @@ wording:
     not_found: "Loan के कागज़ में इसके बारे में कुछ नहीं लिखा है।"
     unclear: "पक्का नहीं कह सकते। लिखकर माँगिए।"
 
+  # The same in Marathi.
+  topics_mr:
+    interest_rate: व्याज दर
+    emi_amount: मासिक हप्ता
+    loan_years: कर्ज किती वर्षांचे
+    processing_fee: Processing fee
+    net_amount: हातात येणारी रक्कम
+    prepayment: लवकर बंद करणे
+    rate_type: Fixed की बदलणारा rate
+    insurance: कर्जासोबत insurance
+    charges: Charges
+    other: आणखी एक आश्वासन
+  headlines_mr:
+    interest_rate.contradicted: "कागदपत्रांत व्याज {value}% लिहिलेले नाही."
+    emi_amount.contradicted: "कागदपत्रांत मासिक हप्ता {money} नाही."
+    processing_fee.contradicted: "कागदपत्रांत processing fee वेगळी लिहिली आहे."
+    net_amount.contradicted: "तुमच्या हातात {money} पेक्षा कमी येतील."
+    prepayment.contradicted: "सांगितल्याप्रमाणे कर्ज बंद करता येणार नाही."
+    insurance.contradicted: "कागदपत्रांत insurance बद्दल वेगळेच लिहिले आहे."
+    contradicted: "कर्जाच्या कागदपत्रांत वेगळेच लिहिले आहे."
+    written: "कर्जाच्या कागदपत्रांत हेच लिहिले आहे."
+    not_found: "कर्जाच्या कागदपत्रांत याबद्दल काहीही लिहिलेले नाही."
+    unclear: "खात्रीने सांगता येत नाही. लेखी मागा."
+
+  # The same in Tamil.
+  topics_ta:
+    interest_rate: வட்டி விகிதம்
+    emi_amount: மாதத் தவணை
+    loan_years: கடன் எத்தனை ஆண்டுகள்
+    processing_fee: Processing fee
+    net_amount: கையில் கிடைக்கும் பணம்
+    prepayment: முன்கூட்டியே அடைப்பது
+    rate_type: Fixed அல்லது மாறும் rate
+    insurance: கடனுடன் insurance
+    charges: Charges
+    other: இன்னொரு வாக்குறுதி
+  headlines_ta:
+    interest_rate.contradicted: "ஆவணத்தில் வட்டி {value}% என்று எழுதவில்லை."
+    emi_amount.contradicted: "ஆவணத்தில் மாதத் தவணை {money} அல்ல."
+    processing_fee.contradicted: "ஆவணத்தில் processing fee வேறாக எழுதியுள்ளது."
+    net_amount.contradicted: "உங்கள் கைக்கு {money}-ஐ விடக் குறைவாகவே வரும்."
+    prepayment.contradicted: "சொன்னது போல் கடனை அடைக்க முடியாது."
+    insurance.contradicted: "ஆவணத்தில் insurance பற்றி வேறு விதமாக எழுதியுள்ளது."
+    contradicted: "கடன் ஆவணத்தில் வேறு விதமாக எழுதியுள்ளது."
+    written: "கடன் ஆவணத்தில் இதுவே எழுதியுள்ளது."
+    not_found: "கடன் ஆவணத்தில் இதைப் பற்றி எதுவும் எழுதவில்லை."
+    unclear: "உறுதியாகச் சொல்ல முடியவில்லை. எழுத்தில் கேளுங்கள்."
+
   questions:
     interest_rate:
       hi: "Key Facts Statement में सालाना rate कितना लिखा है? दिखाइए।"
       en: "What yearly rate is written in the Key Facts Statement? Show me."
+      mr: "Key Facts Statement मध्ये वार्षिक rate किती लिहिला आहे? दाखवा."
+      ta: "Key Facts Statement-இல் ஆண்டு rate எவ்வளவு எழுதியிருக்கிறது? காட்டுங்கள்."
     emi_amount:
       hi: "महीने की EMI कागज़ में कितनी लिखी है? दिखाइए।"
       en: "What monthly instalment is written in the papers? Show me."
+      mr: "मासिक EMI कागदपत्रांत किती लिहिली आहे? दाखवा."
+      ta: "மாத EMI ஆவணத்தில் எவ்வளவு எழுதியிருக்கிறது? காட்டுங்கள்."
     processing_fee:
       hi: "Processing fee कितनी लिखी है, और क्या वह loan के पैसे से कटेगी?"
       en: "What processing fee is written, and is it taken out of the loan?"
+      mr: "Processing fee किती लिहिली आहे, आणि ती कर्जाच्या रकमेतून कापली जाईल का?"
+      ta: "Processing fee எவ்வளவு எழுதியிருக்கிறது, அது கடன் பணத்தில் இருந்து பிடிக்கப்படுமா?"
     net_amount:
       hi: "मेरे account में असल में कितने रुपये आएँगे?"
       en: "How many rupees will actually reach my account?"
+      mr: "माझ्या account मध्ये प्रत्यक्ष किती रुपये येतील?"
+      ta: "என் account-க்கு உண்மையில் எத்தனை ரூபாய் வரும்?"
     prepayment:
       hi: "अगर loan पहले बंद करूँ, तो कब कर सकते हैं और कितना लगेगा?"
       en: "If I close the loan early, when can I, and what does it cost?"
+      mr: "कर्ज लवकर बंद करायचे असेल, तर कधी करता येईल आणि किती खर्च येईल?"
+      ta: "கடனை முன்கூட்டியே அடைத்தால், எப்போது முடியும், எவ்வளவு செலவாகும்?"
     insurance:
       hi: "क्या यह insurance लेना ज़रूरी है? न लूँ तो क्या होगा?"
       en: "Must I take this insurance? What happens if I do not?"
+      mr: "हा insurance घेणे आवश्यक आहे का? नाही घेतला तर काय होईल?"
+      ta: "இந்த insurance கட்டாயமா? எடுக்காவிட்டால் என்ன ஆகும்?"
     default:
       hi: "यह loan papers में कहाँ लिखा है? दिखाइए।"
       en: "Where is this written in the loan papers? Show me."
+      mr: "हे loan papers मध्ये कुठे लिहिले आहे? दाखवा."
+      ta: "இது loan papers-இல் எங்கே எழுதியிருக்கிறது? காட்டுங்கள்."

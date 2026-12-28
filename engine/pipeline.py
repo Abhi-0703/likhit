@@ -12,6 +12,7 @@ import yaml
 
 from engine import paper as papers, promises, roles, verify
 from engine.cache import file_hash
+from engine.languages import LANGUAGES, in_language
 from engine.models import Case, Utterance
 from engine.sarvam import stt
 from engine.sarvam.client import get_client
@@ -44,8 +45,9 @@ def check(utterances: list[Utterance], paper: Path, pack: dict, case_id: str, fi
 
     on_step("Finding promises")
     if all(u.role == "unknown" for u in utterances):
-        roles.label_roles(get_client, utterances)
-    found, notes = promises.find_promises(get_client, utterances, pack["promise_types"], examples_of(pack))
+        roles.label_roles(get_client, utterances, pack.get("language_name", "Hindi"))
+    found, notes = promises.find_promises(get_client, utterances, pack["promise_types"], examples_of(pack),
+                                          pack.get("language_name", "Hindi"))
 
     on_step("Comparing each promise with the document")
     dropped, trusted = list(notes), []
@@ -98,11 +100,12 @@ def main() -> None:
     parser.add_argument("folder", type=Path, help="folder with pitch.mp3 and policy.pdf")
     parser.add_argument("--pack", type=Path, default=Path("packs/insurance.yaml"))
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--language", choices=LANGUAGES, default="hi", help="the language mixed with English")
     parser.add_argument("--seller", help="speaker id of the seller, if you want to override the guess")
     args = parser.parse_args()
 
     case = run(args.folder / "pitch.mp3", args.folder / "policy.pdf",
-               yaml.safe_load(args.pack.read_text()), args.folder.name, args.seller)
+               in_language(yaml.safe_load(args.pack.read_text()), args.language), args.folder.name, args.seller)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(case.model_dump_json(indent=1))
     report(case)

@@ -43,12 +43,14 @@ def headline(promise: Promise, verdict: Verdict, rate: float | None, wording: di
     return (special and _fill(special, promise, rate)) or headlines[verdict]
 
 
-def question(promise: Promise, wording: dict) -> dict[str, str]:
-    """The polite question to ask before signing, in Hindi and English."""
+def question(promise: Promise, wording: dict, language: str = "hi") -> dict[str, str]:
+    """The polite question to ask before signing, in English and in the language of the talk."""
     questions = wording["questions"]
     chosen = questions.get(promise.type, questions["default"])
-    filled = {language: _fill(text, promise, None) for language, text in chosen.items()}
-    return filled if all(filled.values()) else questions["default"]
+    filled = {code: _fill(chosen[code], promise, None) for code in ("en", language)}
+    if not all(filled.values()):
+        filled = questions["default"]
+    return {"en": filled["en"], "local": filled[language]}
 
 
 # What differs between kinds of complaint. `rules` are only quoted where we have read them.

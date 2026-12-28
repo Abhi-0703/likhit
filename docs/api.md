@@ -18,7 +18,7 @@ A complete client is [examples/bank_check.py](../examples/bank_check.py):
 curl -F kind=insurance -F audio=@talk.mp3 -F document=@policy.pdf http://localhost:8000/v1/cases
 ```
 
-`kind` is `insurance` or `loan`. `document` is one PDF, or photos of its pages (JPG or PNG): repeat the field once for each page, in order.
+`kind` is `insurance` or `loan`. `language` is what was spoken, mixed with English: `hi` (the default), `mr` or `ta`. `document` is one PDF, or photos of its pages (JPG or PNG): repeat the field once for each page, in order.
 
 ```bash
 curl -F kind=insurance -F audio=@talk.mp3 -F document=@page1.jpg -F document=@page2.jpg http://localhost:8000/v1/cases
@@ -44,6 +44,7 @@ curl http://localhost:8000/v1/cases/a-long-random-id
   "step": "Ready",
   "error": null,
   "data": {
+    "language": "hi",
     "lines": [
       {
         "said": "इसमें आपको 12% guaranteed return मिलेगा हर साल।",
@@ -52,8 +53,10 @@ curl http://localhost:8000/v1/cases/a-long-random-id
         "time": "0:16",
         "type": "guaranteed_return",
         "topic": "Yearly return",
+        "topicLocal": "सालाना return",
         "verdict": "contradicted",
         "headline": "About 0.38% a year is guaranteed, not 12%.",
+        "headlineLocal": "पक्का सिर्फ़ लगभग 0.38% सालाना है, 12% नहीं।",
         "how": "Worked out in code from the figures in the policy",
         "caption": "Page 1 of the policy, Policy schedule",
         "passages": [
@@ -98,7 +101,7 @@ curl http://localhost:8000/v1/cases/a-long-random-id
           }
         ],
         "ask": {
-          "hi": "12% कहाँ लिखा है? दिखाइए।",
+          "local": "12% कहाँ लिखा है? दिखाइए।",
           "en": "Where is 12% written? Show me."
         }
       }
@@ -139,12 +142,12 @@ Otherwise it is deleted after an hour.
 
 | Method and path | Purpose |
 |---|---|
-| `POST /v1/memory` | `kind`, `document`, and `text` or a short `audio` clip |
+| `POST /v1/memory` | `kind`, `language`, `document`, and `text` or a short `audio` clip |
 | `POST /v1/cases/{id}/roles` | `{"seller_lines": [1, 2]}`: correct who said what and check again |
-| `GET /v1/cases/{id}/audio`, `/pages/1.png`, `/speak/0` | The recording, a page of the document, a result read aloud in Hindi |
+| `GET /v1/cases/{id}/audio`, `/pages/1.png`, `/speak/0` | The recording, a page of the document, a result read aloud in the language of the talk |
 | `POST /v1/papers` | `kind` and `document`: read the paper before a live talk |
 | `GET /v1/papers/{id}` | `status`, `step`, `error` |
-| `WS /v1/live?kind=insurance&paper={id}` | Send 16 kHz mono 16-bit sound, receive words, questions and results. `paper` is optional |
+| `WS /v1/live?kind=insurance&language=hi&paper={id}` | Send 16 kHz mono 16-bit sound, receive words, questions and results. `paper` is optional |
 | `GET /health` | Is it running? |
 
 Errors always look like `{"error": {"code": "...", "message": "..."}}`, with a message a person can act on.
@@ -157,8 +160,8 @@ Send the text `stop` when the talk is over. The server sends JSON, told apart by
 |---|---|
 | `ready` | Start sending sound |
 | `partial`, `line` | Words so far, then the finished stretch of speech |
-| `card` | A promise was heard: `id`, `heard`, `topic`, `topicHi`, `ask`, and `checking` (true if a result will follow) |
-| `checked` | For the card `id`: `results`, each with `verdict`, `headline`, `headlineHi`, `caption`, `passage`; or a `note` saying why there is none |
+| `card` | A promise was heard: `id`, `heard`, `topic`, `topicLocal`, `ask` (`en` and `local`), and `checking` (true if a result will follow) |
+| `checked` | For the card `id`: `results`, each with `verdict`, `headline`, `headlineLocal`, `caption`, `passage`; or a `note` saying why there is none |
 | `withdrawn` | The card `id` was taken back by the next sentence |
 | `done`, `error` | The end, or a `message` saying what went wrong |
 

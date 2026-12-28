@@ -1,5 +1,6 @@
 """The website must show exactly what the engine found."""
 
+import re
 from pathlib import Path
 
 import yaml
@@ -7,6 +8,7 @@ import yaml
 from bench import publish
 from engine import export, letters
 from engine.cache import file_hash
+from engine.languages import LANGUAGES
 from engine.models import Case, Finding, Promise
 
 ROOT = Path(__file__).parent.parent
@@ -73,11 +75,16 @@ def test_every_result_has_its_spoken_version():
         assert (ROOT / "web" / line["speech"]).stat().st_size > 1000
 
 
-def test_hindi_headlines_exist_for_every_english_one():
-    for name in ["insurance", "loan"]:
-        wording = yaml.safe_load((ROOT / f"packs/{name}.yaml").read_text())["wording"]
-        assert wording["headlines"].keys() == wording["headlines_hi"].keys()
-        assert wording["topics"].keys() == wording["topics_hi"].keys()
+def test_every_language_has_every_headline_topic_and_question():
+    for kind in ("insurance", "loan"):
+        wording = yaml.safe_load(Path(f"packs/{kind}.yaml").read_text())["wording"]
+        for code in LANGUAGES:
+            assert wording["headlines"].keys() == wording[f"headlines_{code}"].keys()
+            assert wording["topics"].keys() == wording[f"topics_{code}"].keys()
+            assert all(question[code] for question in wording["questions"].values())
+            # A blank left out of a translation would drop a number from what the person reads.
+            for key, english in wording["headlines"].items():
+                assert set(re.findall(r"\{\w+\}", english)) == set(re.findall(r"\{\w+\}", wording[f"headlines_{code}"][key]))
 
 
 def test_no_rule_is_quoted_for_a_loan_complaint():

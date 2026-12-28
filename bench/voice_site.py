@@ -16,7 +16,7 @@ VOICE = "kavya_hi_conversational"
 
 def spoken(line: dict) -> str:
     """What is read aloud: what the document says, then the question to ask."""
-    return " ".join(filter(None, [line["headlineHi"], line["ask"] and line["ask"]["hi"]]))
+    return " ".join(filter(None, [line["headlineLocal"], line["ask"] and line["ask"]["local"]]))
 
 
 def main() -> None:

@@ -7,7 +7,7 @@
 <meta name="description" content="Put the phone on the table. When a promise is heard, Likhit suggests a question to ask.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f0a07'/%3E%3Cpath d='M8 21h16' stroke='%23d9a262' stroke-width='4'/%3E%3Cpath d='M8 12h11' stroke='%23f3ecdf' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,300..400;1,5..1200,300..400&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,300..400;1,5..1200,300..400&family=Tiro+Devanagari+Hindi&family=Tiro+Tamil&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="inner">
@@ -34,6 +34,15 @@
         <label><input type="radio" name="kind" value="insurance" checked><span>A life insurance plan</span></label>
         <label><input type="radio" name="kind" value="loan"><span>A personal loan</span></label>
       </div>
+    </fieldset>
+    <fieldset class="field">
+      <legend>Which language will they speak?</legend>
+      <div class="choices">
+        <label><input type="radio" name="language" value="hi" checked><span>Hindi</span></label>
+        <label><input type="radio" name="language" value="mr"><span>Marathi</span></label>
+        <label><input type="radio" name="language" value="ta"><span>Tamil</span></label>
+      </div>
+      <p class="hint">Mixed with English is fine.</p>
     </fieldset>
       <div class="field">
         <label for="document-file">The paper you are asked to sign</label>
@@ -68,6 +77,7 @@
 </main>
 
 <script src="common.js"></script>
+<script src="languages.js"></script>
 <script src="live.js"></script>
 </body>
 </html>

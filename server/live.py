@@ -47,13 +47,13 @@ def spot(client, line: str, types: dict[str, str]) -> str | None:
     return answer.choice if answer.choice != "none" and answer.probabilities[answer.choice] >= CERTAIN else None
 
 
-def card(kind: str, line: str, wording: dict) -> dict:
+def card(kind: str, line: str, wording: dict, language: str = "hi") -> dict:
     numbers = numbers_in(line)
     value = next(iter(numbers)) if len(numbers) == 1 else None
     promise = Promise(id=1, utterance_ids=[1], quote=line, claim_en="", type=kind, value=value, commitment="firm")
     return {"event": "card", "heard": line, "topic": wording["topics"].get(kind, wording["topics"]["other"]),
-            "topicHi": wording["topics_hi"].get(kind, wording["topics_hi"]["other"]),
-            "ask": letters.question(promise, wording)}
+            "topicLocal": wording[f"topics_{language}"].get(kind, wording[f"topics_{language}"]["other"]),
+            "ask": letters.question(promise, wording, language)}
 
 
 def own_claims(claims: list[dict], kind: str | None, earlier: set[str]) -> list[dict]:
@@ -74,13 +74,14 @@ def check_sentence(client_of, heard: list[str], pack: dict, paper: Paper, kind: 
     # is recognised as such by the model and is not judged.
     lines = [Utterance(id=n, speaker_id="0", role="seller", start=0, end=0, text=text)
              for n, text in enumerate(heard, start=1)][-CONTEXT:]
-    claims = claims_in(client_of, lines, lines[-1], pack["promise_types"], examples_of(pack))
+    claims = claims_in(client_of, lines, lines[-1], pack["promise_types"], examples_of(pack),
+                       pack.get("language_name", "Hindi"))
     if kind:  # a correction with no card of its own keeps everything, to know what it corrects
         claims = own_claims(claims, kind, earlier)
     promises, _ = build_promises({lines[-1].id: claims}, lines)
 
     wording = pack["wording"]
-    hindi = {"headlines": wording["headlines_hi"]}
+    local = {"headlines": wording[f"headlines_{pack.get('local', 'hi')}"]}
     results = []
     for finding in judge_promises(client_of, promises, paper):
         promise = next(p for p in promises if p.id == finding.promise_id)
@@ -88,7 +89,7 @@ def check_sentence(client_of, heard: list[str], pack: dict, paper: Paper, kind: 
         results.append({
             "verdict": finding.verdict,
             "headline": letters.headline(promise, finding.verdict, paper.rate, wording),
-            "headlineHi": letters.headline(promise, finding.verdict, paper.rate, hindi),
+            "headlineLocal": letters.headline(promise, finding.verdict, paper.rate, local),
             "caption": export.caption(finding.verdict, clauses, wording.get("paper", "policy")),
             "passage": clauses[0].text if clauses else "",
         })
@@ -121,7 +122,7 @@ class Talk:
             position = len(self.heard)
             card_id = None
             if kind:
-                suggestion = card(kind, sentence, self.pack["wording"])
+                suggestion = card(kind, sentence, self.pack["wording"], self.pack.get("local", "hi"))
                 key = (kind, *sorted(numbers_in(sentence))) if self.paper else (kind, suggestion["ask"]["en"])
                 if key not in self.shown:
                     self.shown.add(key)

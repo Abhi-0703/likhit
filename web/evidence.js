@@ -1,8 +1,8 @@
 // The evidence pack: the same findings as the case page, laid out to print or send.
 // It shows the prepared case, or your own when the address ends with ?id=...
-function hindi(tag, className, text) {
+function inTalk(language, tag, className, text) {
   const element = make(tag, className, text);
-  element.lang = "hi";
+  element.lang = language;
   return element;
 }
 
@@ -11,7 +11,7 @@ function finding(line, data) {
   item.append(
     make("p", `verdict is-${line.verdict}`, `${VERDICTS[line.verdict].full.replace("policy", data.paper)}: ${line.topic}`),
     make("p", "label", data.source === "memory" ? "From memory, not from a recording" : `Said at ${line.time} in the recording`),
-    hindi("p", "said", `“${line.said}”`),
+    inTalk(data.language, "p", "said", `“${line.said}”`),
     make("p", "label", line.caption),
     // The policy schedule is a table, so put each of its rows on its own line.
     ...line.passages.map((text) => make("blockquote", "", text.replace(/ ;\s*/g, "\n").trim())),
@@ -27,10 +27,10 @@ function fill(data) {
   const asked = new Set(); // the same question is listed once
   for (const line of data.lines) {
     byId(line.verdict === "written" ? "written" : "problems").append(finding(line, data));
-    if (line.ask && !asked.has(line.ask.hi)) {
-      asked.add(line.ask.hi);
+    if (line.ask && !asked.has(line.ask.local)) {
+      asked.add(line.ask.local);
       const item = make("li");
-      item.append(hindi("p", "ask-hi", line.ask.hi), make("p", "ask-en", line.ask.en));
+      item.append(inTalk(data.language, "p", "ask-local", line.ask.local), make("p", "ask-en", line.ask.en));
       byId("questions").append(item);
     }
   }

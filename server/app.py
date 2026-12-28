@@ -16,6 +16,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from engine.languages import LANGUAGES
 from engine.pipeline import VERSION
 from engine.sarvam.client import get_client
 from engine.sarvam.speech import speak
@@ -24,7 +25,6 @@ from server.files import UserError
 from server.jobs import ROOT, Job, Jobs, load_pack
 from server.memory import MAX_CLIP_SECONDS, MAX_TYPED
 
-READ_ALOUD_VOICE = "kavya_hi_conversational"
 MAX_REQUEST_BYTES = files.MAX_AUDIO_BYTES + files.MAX_DOCUMENT_BYTES + 100_000  # all files and the form around them
 jobs = Jobs()
 live_sessions: set[WebSocket] = set()
@@ -101,8 +101,8 @@ def health(request: Request) -> dict:
 
 @app.post("/v1/cases", status_code=202)
 async def new_case(request: Request, kind: str = Form(), audio: UploadFile = File(),
-                   document: list[UploadFile] = File()) -> dict:
-    job = jobs.new(kind, "recording")
+                   document: list[UploadFile] = File(), language: str = Form("hi")) -> dict:
+    job = jobs.new(kind, "recording", language)
     try:
         files.save_document(await read_document(document), job.folder)
         files.save_audio(await read(audio, files.MAX_AUDIO_BYTES), job.folder)
@@ -116,12 +116,12 @@ async def new_case(request: Request, kind: str = Form(), audio: UploadFile = Fil
 
 @app.post("/v1/memory", status_code=202)
 async def from_memory(request: Request, kind: str = Form(), document: list[UploadFile] = File(), text: str = Form(""),
-                      audio: UploadFile | None = File(None)) -> dict:
+                      audio: UploadFile | None = File(None), language: str = Form("hi")) -> dict:
     if not text.strip() and not audio:
         raise UserError("Say or type what you were promised.")
     if len(text) > MAX_TYPED:
         raise UserError(f"Please keep it under {MAX_TYPED} characters.")
-    job = jobs.new(kind, "memory")
+    job = jobs.new(kind, "memory", language)
     job.typed = text
     try:
         files.save_document(await read_document(document), job.folder)
@@ -207,7 +207,7 @@ def case_page(case_id: str, number: int) -> FileResponse:
 
 @app.get("/v1/cases/{case_id}/speak/{number}")
 def read_aloud(case_id: str, number: int) -> FileResponse:
-    """Say one result in Hindi. Only our own result text is ever voiced, never text sent to us."""
+    """Say one result in the language of the talk. Only our own result text is ever voiced, never text sent to us."""
     job = case_job(case_id)
     if job.status != "done":
         raise UserError("Not ready yet.", 409)
@@ -217,8 +217,9 @@ def read_aloud(case_id: str, number: int) -> FileResponse:
     path = job.folder / f"say-{number}.wav"
     if not path.exists():
         line = lines[number]
-        text = " ".join(filter(None, [line["headlineHi"], line["ask"] and line["ask"]["hi"]]))
-        path.write_bytes(speak(get_client(), text, READ_ALOUD_VOICE))
+        text = " ".join(filter(None, [line["headlineLocal"], line["ask"] and line["ask"]["local"]]))
+        language = LANGUAGES[job.language]
+        path.write_bytes(speak(get_client(), text, language["voice"], language["sarvam"]))
     return FileResponse(path, media_type="audio/wav")
 
 
@@ -229,8 +230,8 @@ def delete_case(case_id: str) -> dict:
 
 
 @app.websocket("/v1/live")
-async def live_mode(socket: WebSocket, kind: str = "insurance", paper: str = ""):
-    if not same_site(socket.headers.get("origin"), socket.headers.get("host")) or kind not in ("insurance", "loan"):
+async def live_mode(socket: WebSocket, kind: str = "insurance", paper: str = "", language: str = "hi"):
+    if not same_site(socket.headers.get("origin"), socket.headers.get("host")) or kind not in ("insurance", "loan") or language not in LANGUAGES:
         await socket.close(code=1008)
         return
     await socket.accept()
@@ -251,7 +252,7 @@ async def live_mode(socket: WebSocket, kind: str = "insurance", paper: str = "")
         return
     live_sessions.add(socket)
     try:
-        await live.relay(socket, load_pack(kind), ready.read if ready else None,
+        await live.relay(socket, load_pack(kind, language), ready.read if ready else None,
                          ready.folder / "cache" if ready else None)
     finally:
         live_sessions.discard(socket)

@@ -1,0 +1,694 @@
+{
+ "id": "savitri-mr",
+ "pack": "insurance",
+ "created_at": "2026-12-28T06:23:33+00:00",
+ "files": {
+  "pitch.mp3": "0004a2d9070f86a5e647ac3c01b7ade8ac8c0986c21ab48ff625b6afc4c17203",
+  "policy.pdf": "dd0e3707943f12a2b316142eb367530882c5c7678879ee2cb9bd2068434b667c"
+ },
+ "utterances": [
+  {
+   "id": 1,
+   "speaker_id": "0",
+   "role": "seller",
+   "start": 0.022,
+   "end": 3.331,
+   "text": "नमस्कार Savitri Madam, तुमची FD mature झाली आहे."
+  },
+  {
+   "id": 2,
+   "speaker_id": "0",
+   "role": "buyer",
+   "start": 3.473,
+   "end": 4.573,
+   "text": "खूप छान time आहे."
+  },
+  {
+   "id": 3,
+   "speaker_id": "1",
+   "role": "buyer",
+   "start": 5.392,
+   "end": 9.234,
+   "text": "हो बाळा, परत FD करावी असा विचार करत होते."
+  },
+  {
+   "id": 4,
+   "speaker_id": "0",
+   "role": "seller",
+   "start": 10.053,
+   "end": 14.498,
+   "text": "Madam, FD पेक्षा चांगला एक plan आहे आमच्याकडे, Amaltas Life-चा."
+  },
+  {
+   "id": 5,
+   "speaker_id": "0",
+   "role": "seller",
+   "start": 14.588,
+   "end": 16.165,
+   "text": "हा अगदी FD सारखाच आहे."
+  },
+  {
+   "id": 6,
+   "speaker_id": "0",
+   "role": "seller",
+   "start": 16.775,
+   "end": 20.511,
+   "text": "यात तुम्हाला 12% guaranteed return मिळेल दरवर्षी."
+  },
+  {
+   "id": 7,
+   "speaker_id": "1",
+   "role": "buyer",
+   "start": 21.25,
+   "end": 23.292,
+   "text": "12% पक्के आहे ना?"
+  },
+  {
+   "id": 8,
+   "speaker_id": "0",
+   "role": "seller",
+   "start": 24.092,
+   "end": 25.552,
+   "text": "हो Madam, अगदी पक्के."
+  },
+  {
+   "id": 9,
+   "speaker_id": "1",
+   "role": "buyer",
+   "start": 26.301,
+   "end": 28.218,
+   "text": "मध्येच पैशांची गरज पडली तर?"
+  },
+  {
+   "id": 10,
+   "speaker_id": "0",
+   "role": "seller",
+   "start": 29.035,
+   "end": 30.064,
+   "text": "काही tension नाही."
+  },
+  {
+   "id": 11,
+   "speaker_id": "0",
+   "role": "seller",
+   "start": 30.194,
+   "end": 32.612,
+   "text": "तुम्ही हवे तेव्हा सगळे पैसे काढू शकता."
+  },
+  {
+   "id": 12,
+   "speaker_id": "1",
+   "role": "buyer",
+   "start": 33.404,
+   "end": 35.215,
+   "text": "आणि पैसे किती वर्षे भरायचे?"
+  },
+  {
+   "id": 13,
+   "speaker_id": "0",
+   "role": "seller",
+   "start": 36.012,
+   "end": 39.999,
+   "text": "वर्षाला ₹1,00,000 आणि फक्त 5 वर्षे भरायचे आहेत."
+  },
+  {
+   "id": 14,
+   "speaker_id": "0",
+   "role": "seller",
+   "start": 40.663,
+   "end": 45.139,
+   "text": "शिवाय तुम्हाला काही झाले तर family-ला ₹10,00,000 मिळतील."
+  },
+  {
+   "id": 15,
+   "speaker_id": "0",
+   "role": "seller",
+   "start": 45.736,
+   "end": 48.205,
+   "text": "आणि यासोबत free health cover पण आहे."
+  },
+  {
+   "id": 16,
+   "speaker_id": "0",
+   "role": "seller",
+   "start": 48.384,
+   "end": 50.296,
+   "text": "hospital-चा खर्च पण यातच येतो."
+  },
+  {
+   "id": 17,
+   "speaker_id": "1",
+   "role": "buyer",
+   "start": 51.099,
+   "end": 53.134,
+   "text": "काही charges वगैरे कापले जात नाहीत ना?"
+  },
+  {
+   "id": 18,
+   "speaker_id": "0",
+   "role": "seller",
+   "start": 53.934,
+   "end": 61.465,
+   "text": "नाही Madam, यात कोणतेही charges नाहीत आणि आवडले नाही तर 30 दिवसांच्या आत policy परत करू शकता."
+  },
+  {
+   "id": 19,
+   "speaker_id": "0",
+   "role": "seller",
+   "start": 62.147,
+   "end": 65.196,
+   "text": "market चांगले राहिले तर थोडा bonus पण मिळू शकतो."
+  },
+  {
+   "id": 20,
+   "speaker_id": "1",
+   "role": "buyer",
+   "start": 65.972,
+   "end": 68.513,
+   "text": "ठीक आहे Maya, मग form द्या."
+  }
+ ],
+ "promises": [
+  {
+   "id": 1,
+   "utterance_ids": [
+    4,
+    5
+   ],
+   "quote": "Madam, FD पेक्षा चांगला एक plan आहे आमच्याकडे, Amaltas Life-चा. हा अगदी FD सारखाच आहे.",
+   "claim_en": "The Amaltas Life plan is better than an FD.",
+   "also": [
+    "This product is just like an FD."
+   ],
+   "type": "product_nature",
+   "value": null,
+   "commitment": "firm"
+  },
+  {
+   "id": 2,
+   "utterance_ids": [
+    6,
+    8
+   ],
+   "quote": "यात तुम्हाला 12% guaranteed return मिळेल दरवर्षी.",
+   "claim_en": "You will get a 12% guaranteed return every year.",
+   "also": [],
+   "type": "guaranteed_return",
+   "value": 12.0,
+   "commitment": "firm"
+  },
+  {
+   "id": 3,
+   "utterance_ids": [
+    11
+   ],
+   "quote": "तुम्ही हवे तेव्हा सगळे पैसे काढू शकता.",
+   "claim_en": "You can withdraw all the money at any time.",
+   "also": [],
+   "type": "withdrawal",
+   "value": 0.0,
+   "commitment": "firm"
+  },
+  {
+   "id": 4,
+   "utterance_ids": [
+    13
+   ],
+   "quote": "वर्षाला ₹1,00,000 आणि फक्त 5 वर्षे भरायचे आहेत.",
+   "claim_en": "You have to pay 100000 rupees every year.",
+   "also": [],
+   "type": "premium_amount",
+   "value": 100000.0,
+   "commitment": "firm"
+  },
+  {
+   "id": 5,
+   "utterance_ids": [
+    13
+   ],
+   "quote": "वर्षाला ₹1,00,000 आणि फक्त 5 वर्षे भरायचे आहेत.",
+   "claim_en": "You have to pay for only 5 years.",
+   "also": [],
+   "type": "premium_term",
+   "value": 5.0,
+   "commitment": "firm"
+  },
+  {
+   "id": 6,
+   "utterance_ids": [
+    14
+   ],
+   "quote": "शिवाय तुम्हाला काही झाले तर family-ला ₹10,00,000 मिळतील.",
+   "claim_en": "If something happens to you, your family will get 1000000 rupees.",
+   "also": [],
+   "type": "death_benefit",
+   "value": 1000000.0,
+   "commitment": "firm"
+  },
+  {
+   "id": 7,
+   "utterance_ids": [
+    15,
+    16
+   ],
+   "quote": "आणि यासोबत free health cover पण आहे. hospital-चा खर्च पण यातच येतो.",
+   "claim_en": "The product includes free health cover.",
+   "also": [
+    "The health cover includes hospital expenses.",
+    "The hospital expenses are also covered in this."
+   ],
+   "type": "other_cover",
+   "value": null,
+   "commitment": "firm"
+  },
+  {
+   "id": 8,
+   "utterance_ids": [
+    18
+   ],
+   "quote": "नाही Madam, यात कोणतेही charges नाहीत आणि आवडले नाही तर 30 दिवसांच्या आत policy परत करू शकता.",
+   "claim_en": "There are no charges in this.",
+   "also": [],
+   "type": "charges",
+   "value": null,
+   "commitment": "firm"
+  },
+  {
+   "id": 9,
+   "utterance_ids": [
+    18
+   ],
+   "quote": "नाही Madam, यात कोणतेही charges नाहीत आणि आवडले नाही तर 30 दिवसांच्या आत policy परत करू शकता.",
+   "claim_en": "You can return the policy within 30 days if you do not like it.",
+   "also": [],
+   "type": "free_look",
+   "value": 30.0,
+   "commitment": "firm"
+  },
+  {
+   "id": 10,
+   "utterance_ids": [
+    19
+   ],
+   "quote": "market चांगले राहिले तर थोडा bonus पण मिळू शकतो.",
+   "claim_en": "If the market remains good, a small bonus can also be received.",
+   "also": [],
+   "type": "bonus",
+   "value": null,
+   "commitment": "hedged"
+  }
+ ],
+ "clauses": [
+  {
+   "id": "p1-b2",
+   "page": 1,
+   "heading": "Amaltas Life Nischay Savings Plan",
+   "text": "Policy terms and conditions. Sold through Gulmohar Bank.",
+   "box": [
+    0.12656187021362353,
+    0.1259977194982896,
+    0.5683192261185006,
+    0.14167616875712657
+   ]
+  },
+  {
+   "id": "p1-b3",
+   "page": 1,
+   "heading": "Amaltas Life Nischay Savings Plan",
+   "text": "FICTIONAL DOCUMENT, made for testing software. Not a real product.",
+   "box": [
+    0.12736799677549376,
+    0.14737742303306728,
+    0.6682789197904071,
+    0.1630558722919042
+   ]
+  },
+  {
+   "id": "p1-b5",
+   "page": 1,
+   "heading": "Policy schedule",
+   "text": "Policyholder: Savitri Sharma ; Age at entry: 62 years ; Annual premium: Rs. 1,00,000 ; Premium payment term: 5 years ; Policy term: 15 years ; Sum assured on death: Rs. 10,00,000 ; Guaranteed maturity benefit: Rs. 5,25,000 ;",
+   "box": [
+    0.13180169286577992,
+    0.2209236031927024,
+    0.4889157597742846,
+    0.37029646522234894
+   ]
+  },
+  {
+   "id": "p1-b7",
+   "page": 1,
+   "heading": "1. Nature of this product",
+   "text": "This is a non-linked, participating life insurance policy. It is not a fixed deposit or any other bank deposit, and it is not covered by deposit insurance. The bank acts only as a distributor.",
+   "box": [
+    0.12656187021362353,
+    0.42160775370581527,
+    0.8424022571543732,
+    0.45153933865450396
+   ]
+  },
+  {
+   "id": "p1-b9",
+   "page": 1,
+   "heading": "2. Premiums",
+   "text": "The annual premium of Rs. 1,00,000 is payable at the start of each policy year for 5 years.",
+   "box": [
+    0.12696493349455865,
+    0.4871721778791334,
+    0.8033051189036678,
+    0.5028506271379704
+   ]
+  },
+  {
+   "id": "p1-b11",
+   "page": 1,
+   "heading": "3. Death benefit",
+   "text": "On the death of the life assured during the policy term, the nominee receives the sum assured of Rs. 10,00,000, provided all premiums due have been paid.",
+   "box": [
+    0.12535268037081823,
+    0.5399087799315849,
+    0.8504635227730754,
+    0.5692702394526796
+   ]
+  },
+  {
+   "id": "p1-b13",
+   "page": 1,
+   "heading": "4. Maturity benefit",
+   "text": "If the life assured survives the policy term of 15 years, the guaranteed maturity benefit of Rs. 5,25,000 is payable.",
+   "box": [
+    0.12575574365175332,
+    0.6066134549600912,
+    0.8198307134220073,
+    0.636830102622577
+   ]
+  },
+  {
+   "id": "p1-b15",
+   "page": 1,
+   "heading": "5. Bonus",
+   "text": "Reversionary bonuses may be declared from time to time. They are not guaranteed and may be nil in any year.",
+   "box": [
+    0.12615880693268844,
+    0.6733181299885975,
+    0.8681983071342201,
+    0.7023945267958951
+   ]
+  },
+  {
+   "id": "p1-b17",
+   "page": 1,
+   "heading": "6. Surrender",
+   "text": "The policy acquires a surrender value only after two full years' premiums have been paid. No amount is payable on withdrawal before that date.",
+   "box": [
+    0.12615880693268844,
+    0.7400228050171037,
+    0.8230552196694881,
+    0.7696693272519954
+   ]
+  },
+  {
+   "id": "p1-b19",
+   "page": 1,
+   "heading": "7. Amount on surrender",
+   "text": "The surrender value may be substantially lower than the total premiums paid, particularly in the early policy years.",
+   "box": [
+    0.12575574365175332,
+    0.8072976054732041,
+    0.8391777509068924,
+    0.8363740022805017
+   ]
+  },
+  {
+   "id": "p1-b21",
+   "page": 1,
+   "heading": "8. Grace period and lapse",
+   "text": "A grace period of 30 days is allowed for each premium. If a premium remains unpaid before two full years' premiums have been paid, the policy lapses and all cover ends.",
+   "box": [
+    0.12494961708988311,
+    0.8722919042189282,
+    0.8706166868198307,
+    0.9025085518814139
+   ]
+  },
+  {
+   "id": "p2-b2",
+   "page": 2,
+   "heading": "9. Charges",
+   "text": "A policy administration charge of Rs. 1,200 per year, and applicable taxes, are deducted under this policy.",
+   "box": [
+    0.12535268037081823,
+    0.1177309007981756,
+    0.8681983071342201,
+    0.14737742303306728
+   ]
+  },
+  {
+   "id": "p2-b4",
+   "page": 2,
+   "heading": "10. Loan against the policy",
+   "text": "A loan may be available against this policy after it has acquired a surrender value.",
+   "box": [
+    0.12615880693268844,
+    0.18415051311288483,
+    0.7400241837968561,
+    0.19897377423033066
+   ]
+  },
+  {
+   "id": "p2-b6",
+   "page": 2,
+   "heading": "11. Free look period",
+   "text": "The policyholder may return this policy within 30 days of receiving it, for a refund of the premium paid less stamp duty and the cost of risk cover.",
+   "box": [
+    0.12656187021362353,
+    0.23660205245153934,
+    0.8472390165255945,
+    0.2653933865450399
+   ]
+  },
+  {
+   "id": "p2-b8",
+   "page": 2,
+   "heading": "12. Exclusions",
+   "text": "If the life assured dies by suicide within 12 months of the policy starting, only the premiums paid are refunded.",
+   "box": [
+    0.12696493349455865,
+    0.3030216647662486,
+    0.8714228133817009,
+    0.3312428734321551
+   ]
+  },
+  {
+   "id": "p2-b10",
+   "page": 2,
+   "heading": "13. Entire contract",
+   "text": "This document and the proposal form make up the entire contract. No spoken statement by any employee, agent or distributor changes these terms.",
+   "box": [
+    0.12656187021362353,
+    0.3694412770809578,
+    0.841596130592503,
+    0.3982326111744584
+   ]
+  },
+  {
+   "id": "p2-b12",
+   "page": 2,
+   "heading": "14. Grievances",
+   "text": "Complaints may be made to the insurer's grievance officer, and after that to the Insurance Ombudsman.",
+   "box": [
+    0.12656187021362353,
+    0.43643101482326113,
+    0.7996775493752519,
+    0.4643671607753706
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "name": "annual_premium",
+   "value": 100000.0,
+   "confidence": 0.9866,
+   "page": 1,
+   "box": [
+    0.3993612371815676,
+    0.27060548779662136,
+    0.4647427173564647,
+    0.28159267410057703
+   ]
+  },
+  {
+   "name": "premium_payment_years",
+   "value": 5.0,
+   "confidence": 0.9949,
+   "page": 1,
+   "box": [
+    0.3694927188683695,
+    0.29198595825724455,
+    0.37883293049471534,
+    0.3029731445612003
+   ]
+  },
+  {
+   "name": "policy_term_years",
+   "value": 15.0,
+   "confidence": 0.9931,
+   "page": 1,
+   "box": [
+    0.3694927188683695,
+    0.3133664287178678,
+    0.38817314212106113,
+    0.32435361502182347
+   ]
+  },
+  {
+   "name": "sum_assured_on_death",
+   "value": 1000000.0,
+   "confidence": 0.9857,
+   "page": 1,
+   "box": [
+    0.3993612371815676,
+    0.33474689917849104,
+    0.47408292898281057,
+    0.34573408548244666
+   ]
+  },
+  {
+   "name": "guaranteed_maturity_benefit",
+   "value": 525000.0,
+   "confidence": 0.987,
+   "page": 1,
+   "box": [
+    0.3993612371815676,
+    0.35612736963911423,
+    0.4647427173564647,
+    0.36711455594306996
+   ]
+  },
+  {
+   "name": "surrender_after_years",
+   "value": 2.0,
+   "confidence": 0.0,
+   "page": 1,
+   "box": []
+  },
+  {
+   "name": "free_look_days",
+   "value": 30.0,
+   "confidence": 0.9931,
+   "page": 2,
+   "box": [
+    0.4699167916171937,
+    0.2385347821056865,
+    0.4885972144667108,
+    0.24952196840964216
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "promise_id": 1,
+   "verdict": "contradicted",
+   "method": "model",
+   "reason": "A clause in the document says otherwise.",
+   "clause_ids": [
+    "p1-b7"
+   ],
+   "field_names": [],
+   "probability": 0.961
+  },
+  {
+   "promise_id": 2,
+   "verdict": "contradicted",
+   "method": "exact",
+   "reason": "You were told 12% a year. The guaranteed amounts in the document work out to about 0.38% a year. Bonuses are not guaranteed and are not counted.",
+   "clause_ids": [],
+   "field_names": [
+    "annual_premium",
+    "premium_payment_years",
+    "policy_term_years",
+    "guaranteed_maturity_benefit"
+   ],
+   "probability": null
+  },
+  {
+   "promise_id": 3,
+   "verdict": "contradicted",
+   "method": "model",
+   "reason": "A clause in the document says otherwise.",
+   "clause_ids": [
+    "p1-b17",
+    "p1-b19"
+   ],
+   "field_names": [],
+   "probability": 0.964
+  },
+  {
+   "promise_id": 4,
+   "verdict": "written",
+   "method": "exact",
+   "reason": "The document says the yearly premium is Rs. 1,00,000.",
+   "clause_ids": [],
+   "field_names": [
+    "annual_premium"
+   ],
+   "probability": null
+  },
+  {
+   "promise_id": 5,
+   "verdict": "written",
+   "method": "exact",
+   "reason": "The document says premiums are paid for 5 years.",
+   "clause_ids": [],
+   "field_names": [
+    "premium_payment_years"
+   ],
+   "probability": null
+  },
+  {
+   "promise_id": 6,
+   "verdict": "written",
+   "method": "exact",
+   "reason": "The document says Rs. 10,00,000 is paid on death.",
+   "clause_ids": [],
+   "field_names": [
+    "sum_assured_on_death"
+   ],
+   "probability": null
+  },
+  {
+   "promise_id": 7,
+   "verdict": "not_found",
+   "method": "model",
+   "reason": "No clause we read mentions this.",
+   "clause_ids": [],
+   "field_names": [],
+   "probability": null
+  },
+  {
+   "promise_id": 8,
+   "verdict": "contradicted",
+   "method": "model",
+   "reason": "A clause in the document says otherwise.",
+   "clause_ids": [
+    "p2-b2"
+   ],
+   "field_names": [],
+   "probability": 0.962
+  },
+  {
+   "promise_id": 9,
+   "verdict": "written",
+   "method": "exact",
+   "reason": "The document gives 30 days to return the policy.",
+   "clause_ids": [],
+   "field_names": [
+    "free_look_days"
+   ],
+   "probability": null
+  }
+ ],
+ "real_return_percent": 0.38,
+ "dropped": [],
+ "source": "recording"
+}

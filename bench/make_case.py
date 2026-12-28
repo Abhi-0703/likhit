@@ -43,12 +43,13 @@ def make_policy(policy: dict, path: Path) -> None:
     SimpleDocTemplate(str(path), pagesize=A4, title=policy["title"], invariant=True).build(body)
 
 
-def voice_line(text: str, speaker: str) -> bytes:
+def voice_line(text: str, speaker: str, language: str = "hi-IN") -> bytes:
     """Voice one line, reusing the saved audio if this exact line was voiced before."""
+    other = {} if language == "hi-IN" else {"language": language}  # keeps earlier saved Hindi audio usable
     saved = cached(
         "tts",
-        {"text": text, "speaker": speaker, "model": tts_model()},
-        lambda: {"wav": base64.b64encode(speak(get_client(), text, speaker)).decode()},
+        {"text": text, "speaker": speaker, "model": tts_model(), **other},
+        lambda: {"wav": base64.b64encode(speak(get_client(), text, speaker, language)).decode()},
     )
     return base64.b64decode(saved["wav"])
 
@@ -63,12 +64,12 @@ def add(samples: bytes, noise: bytes) -> bytes:
     return struct.pack(f"<{count}h", *(max(-32768, min(32767, a + b)) for a, b in pairs))
 
 
-def make_recording(script: list, voices: dict, path: Path) -> None:
+def make_recording(script: list, voices: dict, path: Path, language: str = "hi-IN") -> None:
     """Join the voiced lines, with pauses and faint noise, as if one phone recorded the room."""
     rng = random.Random(7)
     track, rate = bytearray(), None
     for role, text in script:
-        with wave.open(BytesIO(voice_line(text, voices[role]))) as clip:
+        with wave.open(BytesIO(voice_line(text, voices[role], language))) as clip:
             assert clip.getnchannels() == 1 and clip.getsampwidth() == 2, "expected 16-bit mono"
             rate = rate or clip.getframerate()
             assert rate == clip.getframerate(), "all lines must share one sample rate"
@@ -94,7 +95,7 @@ def main(name: str) -> None:
     out.mkdir(parents=True, exist_ok=True)
     make_policy(scenario["policy"], out / "policy.pdf")
     voices = {role: os.environ.get(f"{role.upper()}_VOICE") or voice for role, voice in scenario["voices"].items()}
-    make_recording(scenario["script"], voices, out / "pitch.mp3")
+    make_recording(scenario["script"], voices, out / "pitch.mp3", scenario.get("language", "hi-IN"))
 
 
 if __name__ == "__main__":

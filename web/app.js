@@ -21,7 +21,9 @@ if (CASE.pages) {
 const pageImages = document.querySelectorAll(".page-image");
 const marks = byId("marks");
 const clock = byId("clock"); // only the landing page has one
-const voice = new Audio(); // reads a result aloud in Hindi
+const voice = new Audio(); // reads a result aloud in the language of the talk
+const spokenIn = CASE.language || "hi";
+const talk = TALK[spokenIn];
 const readButton = byId("read-aloud");
 
 const headlineLine = Math.max(0, CASE.lines.findIndex((line) => line.type === "guaranteed_return"));
@@ -29,40 +31,30 @@ let selected = headlineLine;
 let playing = null; // the button whose sentence is being heard
 let from = 0;
 let until = 0;
-let language = "en";
+let language = "en"; // "en", or "local" for the language of the talk
 
-// The words around a result, in the two languages.
+// The words around a result, in English and in the language of the talk.
 const WORDS = {
   en: {
     ask: "Before you sign, ask",
-    hear: "Hear it in Hindi",
+    hear: `Hear it in ${talk.english}`,
     stop: "Stop",
     verdict: (verdict) => VERDICTS[verdict].full.replace("policy", paper),
     word: (verdict) => VERDICTS[verdict].word,
     caption: (line) => line.caption,
     how: (line) => line.how,
   },
-  hi: {
-    ask: "Sign करने से पहले पूछिए",
-    hear: "हिन्दी में सुनिए",
-    stop: "रोकिए",
-    verdict: (verdict) => HINDI_VERDICTS[verdict],
-    word: (verdict) => HINDI_VERDICTS[verdict],
-    caption: (line) =>
-      line.marks.length
-        ? `कागज़ का पन्ना ${line.marks[0].page}`
-        : line.verdict === "not_found"
-          ? "पूरा कागज़ पढ़ा, इस बारे में कुछ नहीं मिला।"
-          : "इस बारे में कोई साफ़ बात नहीं मिली।",
-    how: (line) => (line.how.startsWith("Worked out in code") ? "कागज़ के आँकड़ों से code में हिसाब" : "Sarvam Prism का फ़ैसला"),
+  local: {
+    ask: talk.ask,
+    hear: talk.hear,
+    stop: talk.stop,
+    verdict: (verdict) => talk.verdicts[verdict],
+    word: (verdict) => talk.verdicts[verdict],
+    caption: (line) => (line.marks.length ? talk.page(line.marks[0].page) : line.verdict === "not_found" ? talk.nothing : talk.unsure),
+    how: (line) => (line.how.startsWith("Worked out in code") ? talk.inCode : talk.byModel),
   },
 };
-const HINDI_VERDICTS = {
-  written: "कागज़ में लिखा है",
-  contradicted: "कागज़ कुछ और कहता है",
-  not_found: "कागज़ में नहीं मिला",
-  unclear: "पक्का नहीं",
-};
+const code = () => (language === "local" ? spokenIn : "en"); // for the lang attribute
 
 // Fetch the whole recording so that jumping to a sentence works on any host.
 // If that is not possible (the page opened as a plain file), the plain path is used.
@@ -150,14 +142,15 @@ function describe() {
 
   byId("verdict").textContent = words.verdict(line.verdict);
   byId("verdict").className = `verdict is-${line.verdict}`;
-  byId("headline").textContent = language === "hi" ? line.headlineHi : line.headline;
-  byId("headline").lang = language;
+  byId("headline").textContent = language === "local" ? line.headlineLocal : line.headline;
+  byId("headline").lang = code();
   byId("caption").textContent = words.caption(line);
   byId("how").textContent = words.how(line);
   byId("ask-box").hidden = !line.ask;
   byId("ask-label").textContent = words.ask;
-  byId("verdict").lang = byId("ask-label").lang = readButton.lang = language;
-  byId("ask").textContent = line.ask ? line.ask.hi : "";
+  byId("verdict").lang = byId("ask-label").lang = readButton.lang = code();
+  byId("ask").textContent = line.ask ? line.ask.local : "";
+  byId("ask").lang = spokenIn;
   byId("meaning").textContent = line.ask && language === "en" ? line.ask.en : "";
   readButton.hidden = !line.speech;
   readButton.textContent = words.hear;
@@ -168,10 +161,14 @@ function labelList() {
   list.querySelectorAll("button").forEach((button, i) => {
     const line = CASE.lines[i];
     button.querySelector(".verdict").textContent = WORDS[language].word(line.verdict);
-    button.querySelector(".topic").textContent = language === "hi" ? line.topicHi : line.topic;
-    button.querySelector(".tags").lang = language;
+    button.querySelector(".topic").textContent = language === "local" ? line.topicLocal : line.topic;
+    button.querySelector(".tags").lang = code();
   });
 }
+
+const localChoice = document.querySelector('[data-language="local"]');
+localChoice.textContent = talk.name;
+localChoice.lang = spokenIn;
 
 document.querySelectorAll("[data-language]").forEach((choice) => {
   choice.addEventListener("click", () => {
@@ -202,7 +199,7 @@ CASE.lines.forEach((line, index) => {
   const button = make("button");
   button.type = "button";
   const said = make("span", "said", line.said);
-  said.lang = "hi";
+  said.lang = spokenIn;
   const tags = make("span", "tags");
   tags.append(make("span", `verdict is-${line.verdict}`, VERDICTS[line.verdict].word), make("span", "topic", line.topic));
   button.append(make("span", "time", line.time), said, tags);
@@ -220,7 +217,7 @@ CASE.lines.forEach((line, index) => {
 for (const item of CASE.notFlagged) {
   const note = make("li", "", "Not flagged: ");
   const said = make("span", "", `“${item.said}” `);
-  said.lang = "hi";
+  said.lang = spokenIn;
   note.append(said, item.why);
   byId("not-flagged").append(note);
 }
@@ -228,7 +225,7 @@ for (const item of CASE.notFlagged) {
 for (const turn of CASE.transcript) {
   const item = make("li");
   const text = make("span", "turn-text", turn.text);
-  text.lang = "hi";
+  text.lang = spokenIn;
   item.append(make("span", "time", turn.time), make("span", "who", turn.who), text);
   byId("transcript").append(item);
 }
@@ -236,12 +233,12 @@ for (const turn of CASE.transcript) {
 // Two promises can lead to the same question, which is worth asking only once.
 const asked = new Set();
 for (const line of CASE.lines.filter((each) => each.ask)) {
-  if (asked.has(line.ask.hi)) continue;
-  asked.add(line.ask.hi);
+  if (asked.has(line.ask.local)) continue;
+  asked.add(line.ask.local);
   const item = make("li");
-  const hindi = make("p", "ask-hi", line.ask.hi);
-  hindi.lang = "hi";
-  item.append(hindi, make("p", "ask-en", line.ask.en));
+  const local = make("p", "ask-local", line.ask.local);
+  local.lang = spokenIn;
+  item.append(local, make("p", "ask-en", line.ask.en));
   byId("questions").append(item);
 }
 

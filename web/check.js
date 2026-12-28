@@ -19,6 +19,16 @@ function choose() {
 window.addEventListener("hashchange", choose);
 choose();
 
+// The box for typing shows an example in the chosen language.
+function showLanguage() {
+  const talk = TALK[form.elements.language.value];
+  byId("text").placeholder = talk.example;
+  byId("text").lang = form.elements.language.value;
+  byId("write-in").textContent = talk.english;
+}
+form.addEventListener("change", showLanguage);
+showLanguage();
+
 function stopRecording() {
   if (recorder && recorder.state === "recording") recorder.stop();
 }
@@ -59,6 +69,7 @@ form.addEventListener("submit", async (event) => {
 
   const body = new FormData();
   body.append("kind", form.elements.kind.value);
+  body.append("language", form.elements.language.value);
   await addDocument(body, papers);
   if (way === "recording") body.append("audio", audio);
   else {

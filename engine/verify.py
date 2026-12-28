@@ -5,11 +5,14 @@ import re
 from engine.models import Promise, Utterance
 
 MULTIPLIERS = {"हज़ार": 1_000, "हजार": 1_000, "thousand": 1_000, "लाख": 100_000, "lakh": 100_000,
-               "करोड़": 10_000_000, "करोड़": 10_000_000, "crore": 10_000_000}
+               "करोड़": 10_000_000, "करोड़": 10_000_000, "crore": 10_000_000, "कोटी": 10_000_000,
+               # Tamil words change their endings, so only the unchanging start is listed.
+               "ஆயிர": 1_000, "லட்ச": 100_000, "இலட்ச": 100_000, "கோடி": 10_000_000}
 NUMBER = re.compile(r"(\d[\d,]*(?:\.\d+)?)(?:\s*(" + "|".join(MULTIPLIERS) + r"))?", re.IGNORECASE)
 
 
-TAKES_BACK = re.compile("sorry|माफ़|माफ|गलत|ग़लत", re.IGNORECASE)
+# Hindi, then Marathi, then Tamil. A bare "चूक" is left out: "don't miss out" is made of it.
+TAKES_BACK = re.compile("sorry|माफ़|माफ|गलत|ग़लत|चुकलं|चुकून|चुकीचं|चूक झाली|மன்னி|தப்பா சொல்|தவறா", re.IGNORECASE)
 
 
 def takes_back(text: str) -> bool:

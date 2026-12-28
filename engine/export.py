@@ -111,7 +111,9 @@ def answer_for_complaint(finding: Finding, promise_type: str, clauses: list[Clau
 def build(case: Case, demo: dict, pack: dict) -> dict:
     wording = pack["wording"]
     paper = wording.get("paper", "policy")
-    hindi = {"headlines": wording["headlines_hi"]}
+    language = pack.get("local", "hi")
+    local = {"headlines": wording[f"headlines_{language}"]}
+    topics = wording[f"topics_{language}"]
     from_memory = case.source == "memory"
     utterances = {u.id: u for u in case.utterances}
     promises = {p.id: p for p in case.promises}
@@ -128,17 +130,17 @@ def build(case: Case, demo: dict, pack: dict) -> dict:
             "time": "" if from_memory else clock(start),
             "type": promise.type,
             "topic": wording["topics"].get(promise.type, wording["topics"]["other"]),
-            "topicHi": wording["topics_hi"].get(promise.type, wording["topics_hi"]["other"]),
+            "topicLocal": topics.get(promise.type, topics["other"]),
             "verdict": finding.verdict,
             "headline": letters.headline(promise, finding.verdict, case.real_return_percent, wording),
-            "headlineHi": letters.headline(promise, finding.verdict, case.real_return_percent, hindi),
+            "headlineLocal": letters.headline(promise, finding.verdict, case.real_return_percent, local),
             "how": how_decided(finding),
             "caption": caption(finding.verdict, clauses, paper),
             "passages": [c.text for c in clauses],
             "marks": marks,
-            "ask": None if finding.verdict == "written" else letters.question(promise, wording),
+            "ask": None if finding.verdict == "written" else letters.question(promise, wording, language),
         })
-        if prefix := demo.get("speech"):  # where the spoken Hindi version of this result is
+        if prefix := demo.get("speech"):  # where the spoken version of this result is
             lines[-1]["speech"] = f"{prefix}{len(lines) - 1}.mp3"
         if finding.verdict == "contradicted":
             problems.append({"time": clock(start), "said": promise.quote,
@@ -146,6 +148,7 @@ def build(case: Case, demo: dict, pack: dict) -> dict:
 
     return {
         "buyer": demo["buyer"],
+        "language": language,  # of the talk, mixed with English
         "lines": lines,
         "notFlagged": [{"said": p.quote, "why": NOT_FLAGGED[p.commitment]}
                        for p in case.promises if p.commitment != "firm"],

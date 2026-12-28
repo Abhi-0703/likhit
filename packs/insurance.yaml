@@ -89,23 +89,91 @@ wording:
     not_found: "Policy में इसके बारे में कुछ नहीं लिखा है।"
     unclear: "पक्का नहीं कह सकते। लिखकर माँगिए।"
 
+  # The same in Marathi.
+  topics_mr:
+    guaranteed_return: वार्षिक return
+    maturity_amount: शेवटी मिळणारे पैसे
+    withdrawal: पैसे काढणे
+    premium_term: किती वर्षे भरायचे
+    premium_amount: वार्षिक premium
+    charges: Charges
+    product_nature: हे कोणत्या प्रकारचे product आहे
+    death_benefit: मृत्यू झाल्यास
+    other_cover: वेगळे cover
+    free_look: Policy परत करणे
+    bonus: Bonus
+    other: आणखी एक आश्वासन
+  headlines_mr:
+    guaranteed_return.contradicted: "खात्रीचे फक्त सुमारे {rate}% वार्षिक आहे, {value}% नाही."
+    product_nature.contradicted: "Policy नुसार हे वेगळ्या प्रकारचे product आहे."
+    withdrawal.contradicted: "तुम्ही हवे तेव्हा पैसे काढू शकत नाही."
+    charges.contradicted: "Policy मध्ये charges कापले जातात."
+    premium_amount.written: "{money} चा वार्षिक premium लिहिलेला आहे."
+    premium_term.written: "{value} वर्षे भरायचे असे लिहिलेले आहे."
+    death_benefit.written: "{money} चा death benefit लिहिलेला आहे."
+    free_look.written: "Policy परत करण्यासाठी {value} दिवस लिहिलेले आहेत."
+    contradicted: "Policy मध्ये वेगळेच लिहिले आहे."
+    written: "Policy मध्ये हेच लिहिले आहे."
+    not_found: "Policy मध्ये याबद्दल काहीही लिहिलेले नाही."
+    unclear: "खात्रीने सांगता येत नाही. लेखी मागा."
+
+  # The same in Tamil.
+  topics_ta:
+    guaranteed_return: ஆண்டு return
+    maturity_amount: முடிவில் கிடைக்கும் பணம்
+    withdrawal: பணத்தை எடுப்பது
+    premium_term: எத்தனை ஆண்டுகள் கட்ட வேண்டும்
+    premium_amount: ஆண்டு premium
+    charges: Charges
+    product_nature: இது எந்த வகை product
+    death_benefit: இறப்பு ஏற்பட்டால்
+    other_cover: கூடுதல் cover
+    free_look: Policy-யைத் திருப்பிக் கொடுப்பது
+    bonus: Bonus
+    other: இன்னொரு வாக்குறுதி
+  headlines_ta:
+    guaranteed_return.contradicted: "உறுதியானது ஆண்டுக்கு சுமார் {rate}% மட்டுமே, {value}% அல்ல."
+    product_nature.contradicted: "Policy படி இது வேறு வகையான product."
+    withdrawal.contradicted: "நீங்கள் விரும்பும்போது பணத்தை எடுக்க முடியாது."
+    charges.contradicted: "Policy-யில் charges பிடிக்கப்படுகின்றன."
+    premium_amount.written: "{money} ஆண்டு premium எழுதப்பட்டுள்ளது."
+    premium_term.written: "{value} ஆண்டுகள் கட்ட வேண்டும் என்று எழுதப்பட்டுள்ளது."
+    death_benefit.written: "{money} death benefit எழுதப்பட்டுள்ளது."
+    free_look.written: "Policy-யைத் திருப்பிக் கொடுக்க {value} நாட்கள் எழுதப்பட்டுள்ளன."
+    contradicted: "Policy-யில் வேறு விதமாக எழுதியுள்ளது."
+    written: "Policy-யில் இதுவே எழுதியுள்ளது."
+    not_found: "Policy-யில் இதைப் பற்றி எதுவும் எழுதவில்லை."
+    unclear: "உறுதியாகச் சொல்ல முடியவில்லை. எழுத்தில் கேளுங்கள்."
+
   # The question to ask before signing, for a promise that is not clearly written.
   questions:
     guaranteed_return:
       hi: "{value}% कहाँ लिखा है? दिखाइए।"
       en: "Where is {value}% written? Show me."
+      mr: "{value}% कुठे लिहिले आहे? दाखवा."
+      ta: "{value}% எங்கே எழுதியிருக்கிறது? காட்டுங்கள்."
     withdrawal:
       hi: "अगर एक साल बाद पैसे चाहिए, तो कितना मिलेगा?"
       en: "If I need the money after one year, how much do I get?"
+      mr: "एक वर्षानंतर पैसे हवे असतील, तर किती मिळतील?"
+      ta: "ஒரு வருடம் கழித்துப் பணம் தேவைப்பட்டால், எவ்வளவு கிடைக்கும்?"
     charges:
       hi: "हर साल कुल कितना कटेगा?"
       en: "How much is deducted each year in total?"
+      mr: "दरवर्षी एकूण किती पैसे कापले जातील?"
+      ta: "ஒவ்வொரு வருடமும் மொத்தம் எவ்வளவு பிடிப்பீர்கள்?"
     product_nature:
       hi: "लिखकर बताइए कि यह किस तरह का product है, और मेरा पैसा कब वापस मिलेगा।"
       en: "Show me in writing what kind of product this is, and when I get my money back."
+      mr: "हे कोणत्या प्रकारचे product आहे आणि माझे पैसे कधी परत मिळतील, ते लिहून द्या."
+      ta: "இது எந்த வகை product, என் பணம் எப்போது திரும்பக் கிடைக்கும் என்று எழுதிக் கொடுங்கள்."
     other_cover:
       hi: "यह cover policy में कहाँ लिखा है?"
       en: "Where in the policy is this cover written?"
+      mr: "हे cover policy मध्ये कुठे लिहिले आहे?"
+      ta: "இந்த cover policy-யில் எங்கே எழுதியிருக்கிறது?"
     default:
       hi: "यह policy में कहाँ लिखा है? दिखाइए।"
       en: "Where is this written in the policy? Show me."
+      mr: "हे policy मध्ये कुठे लिहिले आहे? दाखवा."
+      ta: "இது policy-யில் எங்கே எழுதியிருக்கிறது? காட்டுங்கள்."

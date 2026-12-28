@@ -134,10 +134,11 @@ def build_promises(claims: dict[int, list[dict]], utterances: list[Utterance]) -
 
 
 def claims_in(get_client, heard: list[Utterance], line: Utterance, types: dict[str, str],
-              examples: list | None = None) -> list[dict]:
+              examples: list | None = None, language: str = "Hindi") -> list[dict]:
     """The claims one line makes. `heard` is the talk around it, to understand it by."""
     listed = "\n".join(f"- {name}: {meaning}" for name, meaning in types.items())
-    instructions = INSTRUCTIONS + listed + REPLY_SHAPE
+    opening = INSTRUCTIONS.replace("in Hindi mixed with English", f"in {language} mixed with English")
+    instructions = opening + listed + REPLY_SHAPE
     names = {"seller": "Seller", "buyer": "Customer"}
     conversation = "\n".join(f"{names[u.role]}: {u.text}" for u in heard)
     content = f"{conversation}\n\nLINE: {line.text}"
@@ -146,12 +147,12 @@ def claims_in(get_client, heard: list[Utterance], line: Utterance, types: dict[s
 
 
 def find_promises(get_client, utterances: list[Utterance], types: dict[str, str],
-                  examples: list | None = None) -> tuple[list[Promise], list[str]]:
+                  examples: list | None = None, language: str = "Hindi") -> tuple[list[Promise], list[str]]:
     """Return the seller's promises, and notes on anything set aside. Roles must already be set."""
     seller_lines = [u for u in utterances if u.role == "seller"]
 
     def review(line: Utterance) -> list[dict]:
-        return claims_in(get_client, utterances, line, types, examples)
+        return claims_in(get_client, utterances, line, types, examples, language)
 
     with ThreadPoolExecutor(max_workers=3) as pool:  # a few lines at once, to stay within the rate limit
         claims = {line.id: found for line, found in zip(seller_lines, pool.map(review, seller_lines))}

@@ -48,11 +48,11 @@ Then open http://localhost:8000/check.html. This needs your Sarvam key in `.env`
 | **From memory**, typed or spoken | Your sentences are compared with the document and labelled "from memory" everywhere | Weak: your memory against their paper |
 | **Listen live** | Each sentence is written down as it is said, and a promise brings up a question to ask. Show it the paper first and each card also says what the paper says, a few seconds later. Afterwards you can run the full check on the recording | A prompt to look and ask. It cannot tell voices apart, and it has not been measured |
 
-Results can be read in English or Hindi, and heard in Hindi.
+The talk can be in **Hindi, Marathi or Tamil**, mixed with English. Choose which, and the results can be read in that language or English, and heard aloud. The paper is read as English. See [Marathi and Tamil](#marathi-and-tamil) for how far they have been tried.
 
 **The paper** can be a PDF, or photos of its pages taken with a phone (up to 10). The browser shrinks each photo and the server turns them into one PDF, so everything after that is the same. So far they have been tried on computer-made imitations, and with a real phone's camera on the demo policy only: not on other papers, or in bad light.
 
-**Put it in writing.** Anything the paper does not clearly say can be put on one page, in Hindi and English, with a box to tick beside each sentence and a line to sign. Print it, or send it as a message. It accuses nobody: it asks the seller to put their own words on paper before you sign theirs.
+**Put it in writing.** Anything the paper does not clearly say can be put on one page, in the language of the talk and English, with a box to tick beside each sentence and a line to sign. Print it, or send it as a message. It accuses nobody: it asks the seller to put their own words on paper before you sign theirs.
 
 Your files are sent to Sarvam's services to be read. Our server deletes them after an hour, when you press delete, or when it stops. Live mode and spoken memory need the browser's microphone, which browsers allow only on `localhost` or a secure (`https`) address.
 
@@ -88,7 +88,7 @@ recording -> who said what -> promises -> compared with the policy -> case.json
 | Decide whether a clause supports, contradicts or ignores a claim | Sarvam Prism |
 | Write down a spoken memory | Dictate |
 | Write down speech as it happens, in live mode | Saaras (realtime) |
-| Read a result aloud in Hindi | Bulbul |
+| Read a result aloud | Bulbul |
 | Voice the test conversation | Sarvam's latest TTS model (the code uses Bulbul unless told otherwise) |
 
 Numbers and dates are settled by plain code, not by a model. Quotes are copied from the transcript by code, so a model cannot reword what was said. When Likhit is not sure, it says **unclear**.
@@ -110,6 +110,17 @@ A fictional one-minute conversation in Hindi and English, and a fictional two-pa
 | You may get a bonus | Not flagged: it was a "may", not a promise |
 
 **10 of 10 expected results.** Likhit was built against this case, so this shows the steps work together, not how accurate it is.
+
+## Marathi and Tamil
+
+The same made-up conversation, translated, voiced with Bulbul and checked against the same policy and answer key ([Marathi](bench/scenarios/savitri-mr.yaml), [Tamil](bench/scenarios/savitri-ta.yaml)).
+
+| Language | Expected results | What differed |
+|---|---|---|
+| Marathi | 9 of 10 | Two sentences were heard as one line, so the scorer looked for the charges claim on the other one. It was marked contradicted |
+| Tamil | 9 of 10, and 2 extra | "Better than an FD" was judged apart from "like an FD" (not found), and the FD claim was repeated onto a later sentence |
+
+This is **one conversation in each, in computer voices**, so it shows that the steps work, not how accurate they are. In one live run of each, one true statement got no card. The Marathi and Tamil wording has not yet been checked by a native speaker.
 
 ## Result on 20 conversations it had not seen
 
@@ -212,6 +223,14 @@ cp .env.example .env          # then add your key
 .venv/bin/python -m bench.score savitri
 ```
 
+For another language, voice it and say which it is:
+
+```bash
+.venv/bin/python -m bench.make_case savitri-ta
+.venv/bin/python -m engine.pipeline bench/cases/savitri-ta --language ta --out results/savitri-ta/case.json
+.venv/bin/python -m bench.score savitri-ta
+```
+
 A first run makes paid calls (a few rupees). Answers are saved in `.cache/`, so later runs are free. The output is [results/savitri/case.json](results/savitri/case.json).
 
 Tests need no key:
@@ -245,7 +264,7 @@ The video needs `ffmpeg` and a Sarvam key, for the voice-over. It uses macOS's H
 
 ## Limits
 
-Likhit is not legal or financial advice. It handles Hindi-English conversations between two people about life insurance or a personal loan. All people, companies and documents in this repo are fictional.
+Likhit is not legal or financial advice. It handles conversations in Hindi, Marathi or Tamil mixed with English, between two people, about life insurance or a personal loan. All people, companies and documents in this repo are fictional.
 
 ## License
 

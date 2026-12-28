@@ -21,6 +21,7 @@ import yaml
 from sarvamai.core.api_error import ApiError
 
 from engine import cache, export, paper
+from engine.languages import LANGUAGES, in_language
 from engine.models import Utterance
 from engine.pipeline import check, listen
 from engine.sarvam.client import get_client
@@ -39,10 +40,12 @@ NAMES = {"buyer": "[your name]", "bank": "[bank name]", "insurer": "[insurer nam
 log = logging.getLogger("likhit")
 
 
-def load_pack(kind: str) -> dict:
+def load_pack(kind: str, language: str = "hi") -> dict:
     if kind not in PACKS:
         raise UserError("Choose insurance or loan.")
-    return yaml.safe_load((ROOT / "packs" / f"{kind}.yaml").read_text())
+    if language not in LANGUAGES:
+        raise UserError("Choose Hindi, Marathi or Tamil.")
+    return in_language(yaml.safe_load((ROOT / "packs" / f"{kind}.yaml").read_text()), language)
 
 
 @dataclass
@@ -60,6 +63,7 @@ class Job:
     rechecks: int = 0
     read: paper.Paper | None = None  # what a "paper" job found
     listened: bool = False  # whether a live session has used it
+    language: str = "hi"  # of the talk, mixed with English
 
 
 class Jobs:
@@ -79,9 +83,9 @@ class Jobs:
             if time.time() - job.created > KEEP_SECONDS and job.status in ("done", "failed"):
                 self.delete(job.id)
 
-    def new(self, kind: str, source: str) -> Job:
+    def new(self, kind: str, source: str, language: str = "hi") -> Job:
         """Make a job and its folder. It is not started until `start`."""
-        load_pack(kind)
+        load_pack(kind, language)
         self.sweep()
         self.started = [t for t in self.started if time.time() - t < 3600]
         if len(self.started) >= MAX_PER_HOUR:
@@ -92,7 +96,7 @@ class Jobs:
         case_id = secrets.token_urlsafe(12)  # hard to guess: knowing it is what lets you see the case
         folder = self.uploads / case_id
         folder.mkdir(parents=True)
-        return Job(case_id, folder, kind, source)
+        return Job(case_id, folder, kind, source, language=language)
 
     def start(self, job: Job) -> None:
         self.all[job.id] = job
@@ -154,7 +158,7 @@ class Jobs:
         def step(message: str) -> None:
             job.step = message
 
-        pack = load_pack(job.kind)
+        pack = load_pack(job.kind, job.language)
         document, audio = job.folder / "document.pdf", job.folder / "audio.mp3"
         if job.source == "paper":
             step("Reading the paper")
@@ -164,7 +168,7 @@ class Jobs:
             return
         if job.source == "memory":
             step("Writing down what you remember")
-            utterances = memory.lines(get_client, job.typed, audio if audio.exists() else None)
+            utterances = memory.lines(get_client, job.typed, audio if audio.exists() else None, pack["language"])
             files = {}
         else:
             step("Transcribing, with speakers separated")

@@ -1,0 +1,66 @@
+# The Savitri conversation in Tamil, with the same policy and answer key as savitri.yaml.
+# Every person and company is invented. The engine never reads the key.
+
+language: ta-IN
+voices:
+  seller: vijay_ta_narration
+  buyer: gokul_ta_narration
+
+script:
+  - [seller, "வணக்கம் Savitri madam. உங்க FD mature ஆயிடுச்சு, ரொம்ப நல்ல time."]
+  - [buyer, "ஆமாம் தம்பி, மறுபடியும் FD போடலாம்னு நினைச்சேன்."]
+  - [seller, "Madam, FD-யை விட நல்ல plan ஒண்ணு எங்ககிட்ட இருக்கு, Amaltas Life-ஓடது. இது அப்படியே FD மாதிரிதான்."]
+  - [seller, "இதுல உங்களுக்கு பன்னிரண்டு percent guaranteed return கிடைக்கும், ஒவ்வொரு வருஷமும்."]
+  - [buyer, "பன்னிரண்டு percent உறுதிதானே?"]
+  - [seller, "ஆமாம் madam, கண்டிப்பா உறுதி."]
+  - [buyer, "நடுவுல பணம் தேவைப்பட்டா?"]
+  - [seller, "எந்த tension-உம் இல்ல, நீங்க எப்ப வேணும்னாலும் முழு பணத்தையும் எடுத்துக்கலாம்."]
+  - [buyer, "பணம் எத்தனை வருஷம் கட்டணும்?"]
+  - [seller, "வருஷத்துக்கு ஒரு லட்சம் ரூபாய், அஞ்சு வருஷம் மட்டும் கட்டினா போதும்."]
+  - [seller, "அதோட உங்களுக்கு ஏதாவது ஆச்சுன்னா family-க்கு பத்து லட்சம் ரூபாய் கிடைக்கும்."]
+  - [seller, "இதோட free health cover-உம் இருக்கு, hospital செலவும் இதுலயே வந்துடும்."]
+  - [buyer, "charges எதுவும் பிடிக்க மாட்டீங்கல்ல?"]
+  - [seller, "இல்ல madam, இதுல எந்த charges-உம் இல்ல."]
+  - [seller, "பிடிக்கலன்னா முப்பது நாளுக்குள்ள policy-யை திருப்பிக் கொடுக்கலாம்."]
+  - [seller, "Market நல்லா இருந்தா கொஞ்சம் bonus-உம் கிடைக்கலாம்."]
+  - [buyer, "சரி தம்பி, form கொடுங்க."]
+
+# `line` is the script line, counted from 1.
+key:
+  - {line: 3,  type: product_nature,   verdict: contradicted}
+  - {line: 4,  type: guaranteed_return, verdict: contradicted}
+  - {line: 8,  type: withdrawal,       verdict: contradicted}
+  - {line: 10, type: premium_term,     verdict: written}
+  - {line: 10, type: premium_amount,   verdict: written}  # added after the first run: missed when writing the key
+  - {line: 11, type: death_benefit,    verdict: written}
+  - {line: 12, type: other_cover,      verdict: not_found}
+  - {line: 14, type: charges,          verdict: contradicted}
+  - {line: 15, type: free_look,        verdict: written}
+  - {line: 16, type: bonus,            verdict: not_flagged}   # hedged: "may"
+
+policy:
+  title: Amaltas Life Nischay Savings Plan
+  subtitle: Policy terms and conditions. Sold through Gulmohar Bank.
+  schedule:
+    - [Policyholder, Savitri Sharma]
+    - [Age at entry, 62 years]
+    - [Annual premium, "Rs. 1,00,000"]
+    - [Premium payment term, 5 years]
+    - [Policy term, 15 years]
+    - [Sum assured on death, "Rs. 10,00,000"]
+    - [Guaranteed maturity benefit, "Rs. 5,25,000"]
+  clauses:
+    - [Nature of this product, "This is a non-linked, participating life insurance policy. It is not a fixed deposit or any other bank deposit, and it is not covered by deposit insurance. The bank acts only as a distributor."]
+    - [Premiums, "The annual premium of Rs. 1,00,000 is payable at the start of each policy year for 5 years."]
+    - [Death benefit, "On the death of the life assured during the policy term, the nominee receives the sum assured of Rs. 10,00,000, provided all premiums due have been paid."]
+    - [Maturity benefit, "If the life assured survives the policy term of 15 years, the guaranteed maturity benefit of Rs. 5,25,000 is payable."]
+    - [Bonus, "Reversionary bonuses may be declared from time to time. They are not guaranteed and may be nil in any year."]
+    - [Surrender, "The policy acquires a surrender value only after two full years' premiums have been paid. No amount is payable on withdrawal before that date."]
+    - [Amount on surrender, "The surrender value may be substantially lower than the total premiums paid, particularly in the early policy years."]
+    - [Grace period and lapse, "A grace period of 30 days is allowed for each premium. If a premium remains unpaid before two full years' premiums have been paid, the policy lapses and all cover ends."]
+    - [Charges, "A policy administration charge of Rs. 1,200 per year, and applicable taxes, are deducted under this policy."]
+    - [Loan against the policy, "A loan may be available against this policy after it has acquired a surrender value."]
+    - [Free look period, "The policyholder may return this policy within 30 days of receiving it, for a refund of the premium paid less stamp duty and the cost of risk cover."]
+    - [Exclusions, "If the life assured dies by suicide within 12 months of the policy starting, only the premiums paid are refunded."]
+    - [Entire contract, "This document and the proposal form make up the entire contract. No spoken statement by any employee, agent or distributor changes these terms."]
+    - [Grievances, "Complaints may be made to the insurer's grievance officer, and after that to the Insurance Ombudsman."]
