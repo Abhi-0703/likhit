@@ -217,11 +217,12 @@ A failed check removes the finding and records why.
 - **After signing:** a complaint draft using only verified findings, neutral wording, and rule references from a fixed table in code. The model never writes legal references.
 
 ### 6.9 Languages
-- A talk is in Hindi, Marathi or Tamil, mixed with English (`engine/languages.py`). The person chooses; it is not detected.
+- A talk is in English, or in Hindi, Marathi or Tamil mixed with English (`engine/languages.py`). The person chooses; it is not detected.
 - The choice sets the transcription language, the name of the language in the two prompts, the wording and the reading voice.
-- Claims are written in English, so finding clauses, exact checks and judging are the same for all three.
-- Every headline, topic and question has its wording in each language in the pack, and a test fails if one or a number's blank is missing.
-- Words that mark a correction, and the words for lakh and crore, are listed for all three in `engine/verify.py`.
+- English alone is transcribed in Saaras's `transcribe` mode, the others in `codemix`: on long English recordings `codemix` wrote numbers as words, and the number checks read digits. English number words before a unit ("twelve percent") are read too, for typed memories.
+- Claims are written in English, so finding clauses, exact checks and judging are the same for all four.
+- Every headline, topic and question has its wording in each language in the pack (English is the pack's own wording), and a test fails if one or a number's blank is missing.
+- Words that mark a correction, and the words for lakh and crore, are listed for all four in `engine/verify.py`.
 - The paper is read as English.
 
 ## 7. Live mode

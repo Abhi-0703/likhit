@@ -172,6 +172,11 @@ def test_a_case_cannot_be_checked_again_without_end(tmp_path, monkeypatch):
         jobs.check_again(job.id, {1})
 
 
+def test_an_abbreviation_does_not_split_a_sentence():
+    assert sentences("Mr. Sharma, you pay Rs. 1 lakh a year. No charges.") == [
+        "Mr. Sharma, you pay Rs. 1 lakh a year.", "No charges."]
+
+
 def test_a_decimal_point_does_not_split_a_sentence():
     assert sentences("Rate 8.5 percent है। कोई charge नहीं. पक्का?") == ["Rate 8.5 percent है।", "कोई charge नहीं.", "पक्का?"]
 

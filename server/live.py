@@ -97,6 +97,7 @@ def check_sentence(client_of, heard: list[str], pack: dict, paper: Paper, kind: 
             "caption": export.caption(finding.verdict, clauses, wording.get("paper", "policy")),
             "passage": clauses[0].text if clauses else "",
         })
+    results = list({(r["verdict"], r["headline"], r["passage"]): r for r in results}.values())  # say each thing once
     results.sort(key=lambda r: WORST_FIRST.index(r["verdict"]))
     only_maybe = bool(promises) and all(p.commitment != "firm" for p in promises)
     return {c["type"] for c in claims}, results, only_maybe
@@ -200,7 +201,7 @@ async def relay(browser: WebSocket, pack: dict, paper: Paper | None = None, fold
     client = AsyncSarvamAI(api_subscription_key=get_key())
     try:
         async with client.speech_to_text_realtime_streaming.connect(
-            language_code=pack["language"], model="saaras:v4", mode="codemix",
+            language_code=pack["language"], model="saaras:v4", mode=pack.get("mode", "codemix"),
             keyterms=json.dumps(pack["keyterms"]), silence_duration_ms=PAUSE_MS,
         ) as sarvam:
             await browser.send_json({"event": "ready"})

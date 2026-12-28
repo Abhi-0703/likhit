@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from pydantic import BaseModel
 
+from engine.languages import spoken_as
 from engine.models import Commitment, Promise, Utterance
 from engine.sarvam.llm import ask_json
 from engine.verify import number_is_spoken, takes_back
@@ -137,7 +138,7 @@ def claims_in(get_client, heard: list[Utterance], line: Utterance, types: dict[s
               examples: list | None = None, language: str = "Hindi") -> list[dict]:
     """The claims one line makes. `heard` is the talk around it, to understand it by."""
     listed = "\n".join(f"- {name}: {meaning}" for name, meaning in types.items())
-    opening = INSTRUCTIONS.replace("in Hindi mixed with English", f"in {language} mixed with English")
+    opening = INSTRUCTIONS.replace("in Hindi mixed with English", spoken_as(language))
     instructions = opening + listed + REPLY_SHAPE
     names = {"seller": "Seller", "buyer": "Customer"}
     conversation = "\n".join(f"{names[u.role]}: {u.text}" for u in heard)

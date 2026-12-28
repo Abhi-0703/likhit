@@ -10,7 +10,7 @@ from engine.promises import build_promises
 from engine.returns import yearly_return
 from engine.roles import keep_corrections_with_the_seller
 from engine.transcript import split_sentences
-from engine.verify import numbers_in, problem_with
+from engine.verify import numbers_in, problem_with, takes_back
 
 
 def promise(kind: str, value: float | None, **changes) -> Promise:
@@ -90,6 +90,24 @@ def test_the_engine_cannot_see_the_answer_keys():
             if isinstance(node, (ast.Import, ast.ImportFrom)):
                 names = [node.module or ""] if isinstance(node, ast.ImportFrom) else [a.name for a in node.names]
                 assert not any(n.split(".")[0] == "bench" for n in names), f"{path} imports bench"
+
+
+@pytest.mark.parametrize("line, taken_back", [
+    ("That was wrong, the return is not fixed.", True),
+    ("My mistake, there are charges.", True),
+    ("You cannot go wrong with this plan.", False),
+])
+def test_an_english_correction_is_noticed(line, taken_back):
+    assert takes_back(line) is taken_back
+
+
+@pytest.mark.parametrize("line, numbers", [
+    ("You will get twelve percent every year.", {12}),
+    ("Return it within thirty days, or pay for twenty-five years.", {30, 25}),
+    ("Ten lakh rupees, and one more thing.", {1_000_000}),
+])
+def test_english_number_words_before_a_unit_are_read(line, numbers):
+    assert numbers_in(line) == numbers
 
 
 def test_one_point_across_two_sentences_is_one_promise():

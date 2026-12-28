@@ -33,7 +33,8 @@ def examples_of(pack: dict) -> list:
 
 def listen(audio: Path, pack: dict) -> list[Utterance]:
     """Turn a recording into timed sentences, with the voices separated."""
-    blocks, words = stt.transcribe_with_speakers(get_client, audio, pack["language"], 2, pack["keyterms"])
+    blocks, words = stt.transcribe_with_speakers(get_client, audio, pack["language"], 2, pack["keyterms"],
+                                                  pack.get("mode", "codemix"))
     return split_sentences(blocks, words)
 
 

@@ -7,6 +7,7 @@ seller obvious, so the language model reads the whole conversation and picks the
 
 from pydantic import BaseModel
 
+from engine.languages import spoken_as
 from engine.models import Utterance
 from engine.sarvam.llm import ask_json
 from engine.verify import takes_back
@@ -46,7 +47,7 @@ def keep_corrections_with_the_seller(utterances: list[Utterance]) -> None:
 
 def label_roles(get_client, utterances: list[Utterance], language: str = "Hindi") -> None:
     """Set each line's role to seller or buyer."""
-    instructions = INSTRUCTIONS.replace("in Hindi mixed with English", f"in {language} mixed with English")
+    instructions = INSTRUCTIONS.replace("in Hindi mixed with English", spoken_as(language))
     numbered = "\n".join(f"{u.id}. {u.text}" for u in utterances)
     seller = set(ask_json(get_client, instructions, numbered, SellerLines, EXAMPLES).seller_lines)
     for utterance in utterances:

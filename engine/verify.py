@@ -11,8 +11,9 @@ MULTIPLIERS = {"हज़ार": 1_000, "हजार": 1_000, "thousand": 1_00
 NUMBER = re.compile(r"(\d[\d,]*(?:\.\d+)?)(?:\s*(" + "|".join(MULTIPLIERS) + r"))?", re.IGNORECASE)
 
 
-# Hindi, then Marathi, then Tamil. A bare "चूक" is left out: "don't miss out" is made of it.
-TAKES_BACK = re.compile("sorry|माफ़|माफ|गलत|ग़लत|चुकलं|चुकून|चुकीचं|चूक झाली|மன்னி|தப்பா சொல்|தவறா", re.IGNORECASE)
+# English, Hindi, Marathi, then Tamil. A bare "wrong" or "चूक" is left out: "you can't go wrong" and
+# "don't miss out" are made of them.
+TAKES_BACK = re.compile("sorry|my mistake|I was wrong|(?:that is|that's|that was) wrong|I take that back|माफ़|माफ|गलत|ग़लत|चुकलं|चुकून|चुकीचं|चूक झाली|மன்னி|தப்பா சொல்|தவறா", re.IGNORECASE)
 
 
 def takes_back(text: str) -> bool:
@@ -20,8 +21,23 @@ def takes_back(text: str) -> bool:
     return bool(TAKES_BACK.search(text)) and not text.rstrip().endswith("?")
 
 
+ONES = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+        "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+TENS = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+# English number words, but only before a unit, so that "one more thing" is not read as the number 1.
+WORDED = re.compile(rf"\b(?:({'|'.join(TENS)})(?:[- ]({'|'.join(ONES[:9])}))?|({'|'.join(ONES)}))"
+                    r"(?=[- ](?:percent|per cent|lakh|crore|thousand|year|month|day|rupee))", re.IGNORECASE)
+
+
+def _digits(found: re.Match) -> str:
+    tens, unit, one = (part.lower() if part else "" for part in found.groups())
+    value = 20 + 10 * TENS.index(tens) if tens else ONES.index(one) + 1
+    return str(value + (ONES.index(unit) + 1 if unit else 0))
+
+
 def numbers_in(text: str) -> set[float]:
-    """Every number written in digits, with lakh, crore and thousand applied."""
+    """Every number written in digits, or in English words before a unit, with lakh and the like applied."""
+    text = WORDED.sub(_digits, text)
     return {
         float(digits.replace(",", "")) * MULTIPLIERS.get(word.lower(), 1)
         for digits, word in NUMBER.findall(text)

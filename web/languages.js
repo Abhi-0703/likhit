@@ -23,6 +23,20 @@ const TALK = {
       question: "क्या ये सब सच है? लिखकर जवाब दीजिए।",
     },
   },
+  // English is what the pages are written in, so it needs no second set of words around a result.
+  en: {
+    name: "English",
+    english: "English",
+    example: "They said I would get a guaranteed 12% return, and could take my money out any time.",
+    slip: {
+      title: "Please put it in writing",
+      lead: "You told me these things. Please mark each one true or not true, and sign below.",
+      yes: "Yes, true",
+      no: "No",
+      fields: ["Name", "Position", "Signature", "Date"],
+      question: "Is all of this true? Please reply in writing.",
+    },
+  },
   mr: {
     name: "मराठी",
     english: "Marathi",

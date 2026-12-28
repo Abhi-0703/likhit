@@ -44,7 +44,7 @@ def load_pack(kind: str, language: str = "hi") -> dict:
     if kind not in PACKS:
         raise UserError("Choose insurance or loan.")
     if language not in LANGUAGES:
-        raise UserError("Choose Hindi, Marathi or Tamil.")
+        raise UserError("Choose Hindi, English, Marathi or Tamil.")
     return in_language(yaml.safe_load((ROOT / "packs" / f"{kind}.yaml").read_text()), language)
 
 
@@ -168,7 +168,8 @@ class Jobs:
             return
         if job.source == "memory":
             step("Writing down what you remember")
-            utterances = memory.lines(get_client, job.typed, audio if audio.exists() else None, pack["language"])
+            utterances = memory.lines(get_client, job.typed, audio if audio.exists() else None,
+                                          pack["language"], pack["mode"])
             files = {}
         else:
             step("Transcribing, with speakers separated")

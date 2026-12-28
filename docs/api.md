@@ -18,7 +18,7 @@ A complete client is [examples/bank_check.py](../examples/bank_check.py):
 curl -F kind=insurance -F audio=@talk.mp3 -F document=@policy.pdf http://localhost:8000/v1/cases
 ```
 
-`kind` is `insurance` or `loan`. `language` is what was spoken, mixed with English: `hi` (the default), `mr` or `ta`. `document` is one PDF, or photos of its pages (JPG or PNG): repeat the field once for each page, in order.
+`kind` is `insurance` or `loan`. `language` is what was spoken: `hi` (the default), `en` for English only, `mr` or `ta`. All but `en` may be mixed with English. `document` is one PDF, or photos of its pages (JPG or PNG): repeat the field once for each page, in order.
 
 ```bash
 curl -F kind=insurance -F audio=@talk.mp3 -F document=@page1.jpg -F document=@page2.jpg http://localhost:8000/v1/cases

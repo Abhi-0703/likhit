@@ -8,7 +8,7 @@ import yaml
 from bench import publish
 from engine import export, letters
 from engine.cache import file_hash
-from engine.languages import LANGUAGES
+from engine.languages import LANGUAGES, in_language
 from engine.models import Case, Finding, Promise
 
 ROOT = Path(__file__).parent.parent
@@ -77,8 +77,9 @@ def test_every_result_has_its_spoken_version():
 
 def test_every_language_has_every_headline_topic_and_question():
     for kind in ("insurance", "loan"):
-        wording = yaml.safe_load(Path(f"packs/{kind}.yaml").read_text())["wording"]
+        pack = yaml.safe_load(Path(f"packs/{kind}.yaml").read_text())
         for code in LANGUAGES:
+            wording = in_language(pack, code)["wording"]
             assert wording["headlines"].keys() == wording[f"headlines_{code}"].keys()
             assert wording["topics"].keys() == wording[f"topics_{code}"].keys()
             assert all(question[code] for question in wording["questions"].values())

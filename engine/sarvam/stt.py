@@ -7,11 +7,12 @@ from pathlib import Path
 from engine.cache import cached, file_hash
 
 
-def transcribe_with_speakers(get_client, audio: Path, language: str, speakers: int, keyterms: list[str]) -> tuple[list[dict], list[dict]]:
+def transcribe_with_speakers(get_client, audio: Path, language: str, speakers: int, keyterms: list[str],
+                             mode: str = "codemix") -> tuple[list[dict], list[dict]]:
     """Return the speaker blocks and the timed words."""
     settings = {
         "model": "saaras:v4",
-        "mode": "codemix",
+        "mode": mode,
         "language_code": language,
         "num_speakers": speakers,
         "with_diarization": True,

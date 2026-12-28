@@ -24,7 +24,7 @@ function showLanguage() {
   const talk = TALK[form.elements.language.value];
   byId("text").placeholder = talk.example;
   byId("text").lang = form.elements.language.value;
-  byId("write-in").textContent = talk.english;
+  byId("write-in").textContent = talk.english === "English" ? "English" : `${talk.english}, English or both`;
 }
 form.addEventListener("change", showLanguage);
 showLanguage();

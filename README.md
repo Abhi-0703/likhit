@@ -48,7 +48,7 @@ Then open http://localhost:8000/check.html. This needs your Sarvam key in `.env`
 | **From memory**, typed or spoken | Your sentences are compared with the document and labelled "from memory" everywhere | Weak: your memory against their paper |
 | **Listen live** | Each sentence is written down as it is said, and a promise brings up a question to ask. Show it the paper first and each card also says what the paper says, a few seconds later. Afterwards you can run the full check on the recording | A prompt to look and ask. It cannot tell voices apart, and it has not been measured |
 
-The talk can be in **Hindi, Marathi or Tamil**, mixed with English. Choose which, and the results can be read in that language or English, and heard aloud. The paper is read as English. See [Marathi and Tamil](#marathi-and-tamil) for how far they have been tried.
+The talk can be in **English**, or in **Hindi, Marathi or Tamil** mixed with English. Choose which, and the results can be read in that language or English, and heard aloud. The paper is read as English. See [Other languages](#other-languages) for how far they have been tried.
 
 **The paper** can be a PDF, or photos of its pages taken with a phone (up to 10). The browser shrinks each photo and the server turns them into one PDF, so everything after that is the same. So far they have been tried on computer-made imitations, and with a real phone's camera on the demo policy only: not on other papers, or in bad light.
 
@@ -111,16 +111,17 @@ A fictional one-minute conversation in Hindi and English, and a fictional two-pa
 
 **10 of 10 expected results.** Likhit was built against this case, so this shows the steps work together, not how accurate it is.
 
-## Marathi and Tamil
+## Other languages
 
-The same made-up conversation, translated, voiced with Bulbul and checked against the same policy and answer key ([Marathi](bench/scenarios/savitri-mr.yaml), [Tamil](bench/scenarios/savitri-ta.yaml)).
+The same made-up conversation, translated, voiced with Bulbul and checked against the same policy and answer key ([English](bench/scenarios/savitri-en.yaml), [Marathi](bench/scenarios/savitri-mr.yaml), [Tamil](bench/scenarios/savitri-ta.yaml)).
 
 | Language | Expected results | What differed |
 |---|---|---|
+| English only | 8 of 10, and 1 extra | Two sentences were heard as one line, so the death benefit (marked written) was looked for on the other one. Health cover came out unclear instead of not found |
 | Marathi | 9 of 10 | Two sentences were heard as one line, so the scorer looked for the charges claim on the other one. It was marked contradicted |
 | Tamil | 9 of 10, and 2 extra | "Better than an FD" was judged apart from "like an FD" (not found), and the FD claim was repeated onto a later sentence |
 
-This is **one conversation in each, in computer voices**, so it shows that the steps work, not how accurate they are. In one live run of each, one true statement got no card. The Marathi and Tamil wording has not yet been checked by a native speaker.
+This is **one conversation in each, in computer voices**, so it shows that the steps work, not how accurate they are. In one live run each of Marathi and Tamil, one true statement got no card. In one of English, a pause cut a sentence in two and the death benefit came out unclear, and a remark about the matured deposit got a card of its own. The Marathi and Tamil wording has not yet been checked by a native speaker.
 
 ## Result on 20 conversations it had not seen
 
@@ -264,7 +265,7 @@ The video needs `ffmpeg` and a Sarvam key, for the voice-over. It uses macOS's H
 
 ## Limits
 
-Likhit is not legal or financial advice. It handles conversations in Hindi, Marathi or Tamil mixed with English, between two people, about life insurance or a personal loan. All people, companies and documents in this repo are fictional.
+Likhit is not legal or financial advice. It handles conversations in English, or in Hindi, Marathi or Tamil mixed with English, between two people, about life insurance or a personal loan. All people, companies and documents in this repo are fictional.
 
 ## License
 

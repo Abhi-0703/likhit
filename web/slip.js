@@ -2,12 +2,16 @@
 // It shows the prepared case, your own case (?id=...), or what was heard live (?from=live).
 const asked = new URLSearchParams(location.search);
 
+// Your language, then English. An English talk says each thing once.
+const both = (mine, english) => [...new Set([mine, english])].join(" / ");
+
 function fill(lines, language) {
   const words = TALK[language].slip;
   byId("title").textContent = words.title;
   byId("lead").textContent = words.lead;
   byId("title").lang = byId("lead").lang = language;
-  document.querySelectorAll("[data-field]").forEach((label, i) => (label.textContent = `${words.fields[i]} / ${label.dataset.field}`));
+  document.querySelectorAll("[data-field]").forEach((label, i) => (label.textContent = both(words.fields[i], label.dataset.field)));
+  document.querySelectorAll("[data-english]").forEach((line) => (line.hidden = language === "en"));
   const list = byId("promises");
   // What the paper already says needs no signature, and each thing is asked once.
   const wanted = lines.filter((line, n) => line.verdict !== "written" && lines.findIndex((l) => l.said === line.said) === n);
@@ -15,16 +19,16 @@ function fill(lines, language) {
     const item = make("li");
     const said = make("p", "said", `“${line.said}”`);
     said.lang = language;
-    item.append(make("p", "label", `${line.topicLocal} · ${line.topic}`), said,
-      make("p", "tick", `☐ ${words.yes} / Yes, true     ☐ ${words.no} / No`));
+    item.append(make("p", "label", [...new Set([line.topicLocal, line.topic])].join(" · ")), said,
+      make("p", "tick", `☐ ${both(words.yes, "Yes, true")}     ☐ ${both(words.no, "No")}`));
     list.append(item);
   }
   byId("nothing").hidden = wanted.length > 0;
   byId("signing").hidden = byId("share").hidden = byId("print").hidden = wanted.length === 0;
 
-  const message = [`${words.title} / Please put it in writing`, "",
+  const message = [both(words.title, "Please put it in writing"), "",
     ...wanted.map((line, n) => `${n + 1}. “${line.said}”`), "",
-    `${words.question} / Is all of this true? Please reply in writing.`].join("\n");
+    both(words.question, "Is all of this true? Please reply in writing.")].join("\n");
   byId("share").onclick = () => {
     // The phone's own share sheet (WhatsApp, SMS, email), or the clipboard where there is none.
     const sending = navigator.share ? navigator.share({ text: message }) : navigator.clipboard.writeText(message);
