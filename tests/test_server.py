@@ -13,8 +13,8 @@ from engine import cache
 from server import app as server
 from server import files, limits
 from server.files import UserError
-from server.jobs import Jobs
-from server.live import own_claims
+from server.jobs import Jobs, load_pack
+from server.live import check_sentence, own_claims
 from server.memory import sentences
 
 
@@ -243,6 +243,19 @@ def test_claims_copied_from_earlier_in_a_talk_are_dropped():
     kept = own_claims(claims, "premium_amount", earlier={"product_nature", "premium_amount"})
 
     assert [c["type"] for c in kept] == ["premium_amount", "premium_term"]
+
+
+@pytest.mark.parametrize("commitment, expected", [("hedged", True), ("question", True), (None, False)])
+def test_live_says_when_a_line_was_only_a_maybe(monkeypatch, commitment, expected):
+    claim = {"confirms_earlier": False, "type": "bonus", "claim_en": "c", "value": None, "commitment": commitment}
+    monkeypatch.setattr("server.live.claims_in", lambda *args: [claim] if commitment else [])
+    monkeypatch.setattr("server.live.judge_promises", lambda *args: [])
+
+    pack = load_pack("insurance")
+    _, results, only_maybe = check_sentence(None, ["bonus मिल सकता है"], pack, None, "bonus", set())
+
+    # No claim at all is not the same as a "maybe": the line stays on the slip.
+    assert results == [] and only_maybe is expected
 
 
 def send_paper(client, document: bytes = b"", **headers):

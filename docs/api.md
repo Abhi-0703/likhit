@@ -161,7 +161,7 @@ Send the text `stop` when the talk is over. The server sends JSON, told apart by
 | `ready` | Start sending sound |
 | `partial`, `line` | Words so far, then the finished stretch of speech |
 | `card` | A promise was heard: `id`, `heard`, `topic`, `topicLocal`, `ask` (`en` and `local`), and `checking` (true if a result will follow) |
-| `checked` | For the card `id`: `results`, each with `verdict`, `headline`, `headlineLocal`, `caption`, `passage`; or a `note` saying why there is none |
+| `checked` | For the card `id`: `results`, each with `verdict`, `headline`, `headlineLocal`, `caption`, `passage`; or a `note` saying why there is none; `maybe` is true if the sentence only asked or said it might happen |
 | `withdrawn` | The card `id` was taken back by the next sentence |
 | `done`, `error` | The end, or a `message` saying what went wrong |
 

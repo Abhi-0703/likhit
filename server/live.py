@@ -68,8 +68,12 @@ def own_claims(claims: list[dict], kind: str | None, earlier: set[str]) -> list[
 
 
 def check_sentence(client_of, heard: list[str], pack: dict, paper: Paper, kind: str | None,
-                   earlier: set[str]) -> tuple[set[str], list[dict]]:
-    """Compare the newest sentence with the paper: the kinds of claim it makes, and each result."""
+                   earlier: set[str]) -> tuple[set[str], list[dict], bool]:
+    """Compare the newest sentence with the paper.
+
+    Returns the kinds of claim it makes, each result, and whether it only asked or said "maybe",
+    which is not something to ask anyone to sign.
+    """
     # Who is speaking is unknown, so every line is offered as the seller's. A question or a "maybe"
     # is recognised as such by the model and is not judged.
     lines = [Utterance(id=n, speaker_id="0", role="seller", start=0, end=0, text=text)
@@ -94,7 +98,8 @@ def check_sentence(client_of, heard: list[str], pack: dict, paper: Paper, kind: 
             "passage": clauses[0].text if clauses else "",
         })
     results.sort(key=lambda r: WORST_FIRST.index(r["verdict"]))
-    return {c["type"] for c in claims}, results
+    only_maybe = bool(promises) and all(p.commitment != "firm" for p in promises)
+    return {c["type"] for c in claims}, results, only_maybe
 
 
 class Talk:
@@ -137,11 +142,11 @@ class Talk:
 
     async def check(self, position: int, card_id: int | None) -> None:
         heard = self.heard[:position]
-        note = ""
+        note, only_maybe = "", False
         try:
             kind = next((c["kind"] for c in self.cards if c["id"] == card_id), None)
             earlier = {c["kind"] for c in self.cards if c["position"] < position}
-            kinds, results = await asyncio.to_thread(
+            kinds, results, only_maybe = await asyncio.to_thread(
                 check_sentence, get_client, heard, self.pack, self.paper, kind, earlier)
         except Exception:
             log.exception("A live check failed")
@@ -152,7 +157,8 @@ class Talk:
                     await self.send({"event": "withdrawn", "id": old["id"]})
         if card_id:
             note = note or ("" if results else "Not checked: it sounded like a question or a maybe.")
-            await self.send({"event": "checked", "id": card_id, "results": results, "note": note})
+            await self.send({"event": "checked", "id": card_id, "results": results, "note": note,
+                             "maybe": only_maybe})
 
 
 async def from_browser(browser: WebSocket, sarvam) -> None:
