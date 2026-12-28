@@ -121,9 +121,11 @@ dd { font-size: clamp(40px, 5.2vw, 76px); margin-top: 16px; }
 .quote blockquote { font-size: clamp(32px, 4.6vw, 68px); font-style: italic; line-height: 1.2; max-width: 17em; margin: 0 auto; }
 .quote .small { margin-top: 34px; color: var(--muted); }
 
-.how { padding-top: 0; }
+.how { padding-top: clamp(64px, 8vw, 110px); }
 .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); }
-.columns > div { border-top: 1px solid var(--rule); padding-top: 26px; }
+.columns { counter-reset: step; }
+.columns > li { counter-increment: step; border-top: 1px solid var(--rule); padding-top: 22px; }
+.columns > li::before { content: counter(step); display: block; margin-bottom: 6px; font: 300 24px/1 var(--display); color: var(--amber); }
 .columns h3 { font-size: 34px; margin-bottom: 12px; }
 .columns p, .note { color: var(--muted); }
 .note { margin-top: 40px; text-align: center; font-size: 14px; }
@@ -134,7 +136,8 @@ dd { font-size: clamp(40px, 5.2vw, 76px); margin-top: 16px; }
 footer { border-top: 1px solid var(--rule); margin: 0 var(--edge); padding: 32px 0 44px; color: var(--muted); font-size: 13px; }
 
 .sub { margin-top: 22px; max-width: 34em; text-wrap: balance; color: var(--ivory); opacity: .85; text-shadow: 0 1px 14px rgb(0 0 0 / .6); }
-.sub + .cta { margin-top: 32px; }
+.langs { margin-top: 12px; max-width: 34em; font-size: 14px; color: var(--ivory); opacity: .85; text-wrap: balance; text-shadow: 0 1px 14px rgb(0 0 0 / .7); }
+.langs + .cta { margin-top: 28px; }
 .quiet { margin-top: 14px; min-height: 36px; border-bottom: 1px solid var(--rule); color: var(--ivory); opacity: .8; font-size: 14px; }
 .quiet:hover { opacity: 1; border-color: var(--amber); }
 
@@ -293,7 +296,7 @@ form .cta, #check, #again { margin-top: 12px; }
 .voice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
 .voice .choices button { min-height: 34px; padding: 0 14px; font-size: 14px; }
 .voice .quiet { margin: 0; }
-.quiet-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
+.quiet-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
 
 /* Hindi letters join along the top, so they must not be spaced apart. */
 .verdict:lang(hi), .small:lang(hi) { letter-spacing: 0; font-size: 14px; }
@@ -321,4 +324,6 @@ form .cta, #check, #again { margin-top: 12px; }
 /* A case from memory has no times, so the column for them goes. */
 .said-list button:has(.time:empty), .transcript li:has(.time:empty) { grid-template-columns: minmax(0, 1fr); padding-left: 14px; }
 .time:empty { display: none; }
-.quiet-row .quiet { display: inline-flex; align-items: center; }
+/* The two other ways in are boxed, so they are not lost against the photograph. */
+.quiet-row .quiet { display: inline-flex; align-items: center; min-height: 48px; margin: 0; padding: 0 24px; border: 1px solid rgb(243 236 223 / .65); background: rgb(15 10 7 / .6); opacity: 1; font-size: 15px; font-weight: 500; }
+.quiet-row a.quiet, .quiet-row .quiet:hover { border-color: var(--amber); }
