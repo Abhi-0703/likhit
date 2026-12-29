@@ -84,6 +84,14 @@ def test_sentences_get_their_own_times():
     assert [(u.text, u.start) for u in split_sentences(blocks, words)] == [("Hello.", 0.0), ("Bye.", 1.0)]
 
 
+@pytest.mark.parametrize("da, za, fa", [("\u095c", "\u095b", "\u095e"), ("\u0921\u093c", "\u091c\u093c", "\u092b\u093c")])
+def test_dotted_hindi_letters_are_read_however_they_are_stored(da, za, fa):
+    """ड़, ज़ and फ़ look the same as one character or as a letter and a dot."""
+    assert numbers_in(f"2 करो{da}") == {20_000_000}
+    assert numbers_in(f"5 ह{za}ार") == {5_000}
+    assert takes_back(f"मा{fa} कीजिए")
+
+
 def test_the_engine_cannot_see_the_answer_keys():
     for path in Path("engine").rglob("*.py"):
         for node in ast.walk(ast.parse(path.read_text())):

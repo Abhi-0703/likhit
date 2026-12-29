@@ -1,6 +1,7 @@
 """No quote, no flag: check what a model says against the transcript before it can be reported."""
 
 import re
+from unicodedata import normalize
 
 from engine.models import Promise, Utterance
 
@@ -16,9 +17,14 @@ NUMBER = re.compile(r"(\d[\d,]*(?:\.\d+)?)(?:\s*(" + "|".join(MULTIPLIERS) + r")
 TAKES_BACK = re.compile("sorry|my mistake|I was wrong|(?:that is|that's|that was) wrong|I take that back|माफ़|माफ|गलत|ग़लत|चुकलं|चुकून|चुकीचं|चूक झाली|மன்னி|தப்பா சொல்|தவறா", re.IGNORECASE)
 
 
+def one_form(text: str) -> str:
+    """Letters such as ड़ and ज़ can be stored in two ways that look the same. This gives the one used above."""
+    return normalize("NFC", text)
+
+
 def takes_back(text: str) -> bool:
     """Whether a line apologises or says something was wrong, as a correction does."""
-    return bool(TAKES_BACK.search(text)) and not text.rstrip().endswith("?")
+    return bool(TAKES_BACK.search(one_form(text))) and not text.rstrip().endswith("?")
 
 
 ONES = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
@@ -37,7 +43,7 @@ def _digits(found: re.Match) -> str:
 
 def numbers_in(text: str) -> set[float]:
     """Every number written in digits, or in English words before a unit, with lakh and the like applied."""
-    text = WORDED.sub(_digits, text)
+    text = WORDED.sub(_digits, one_form(text))
     return {
         float(digits.replace(",", "")) * MULTIPLIERS.get(word.lower(), 1)
         for digits, word in NUMBER.findall(text)
