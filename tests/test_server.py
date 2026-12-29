@@ -1,5 +1,6 @@
 """The server must refuse what it should, and leave nothing behind. No test here calls Sarvam."""
 
+import asyncio
 import io
 import wave
 
@@ -261,6 +262,52 @@ def test_live_says_when_a_line_was_only_a_maybe(monkeypatch, commitment, expecte
 
     # No claim at all is not the same as a "maybe": the line stays on the slip.
     assert results == [] and only_maybe is expected
+
+
+def hear_live(monkeypatch, *talk):
+    """Run sentences through live mode. Each comes with what the paper would say: a verdict and a clause."""
+    answers = {sentence: (verdict, clause) for sentence, verdict, clause in talk}
+
+    def judged(client_of, heard, *rest):
+        verdict, clause = answers[heard[-1]]
+        return {"charges"}, [{"verdict": verdict, "headline": verdict, "passage": clause}], False
+
+    monkeypatch.setattr("server.live.get_client", lambda: None)
+    monkeypatch.setattr("server.live.spot", lambda *args: "charges")
+    monkeypatch.setattr("server.live.check_sentence", judged)
+    sent = []
+
+    class Browser:
+        async def send_json(self, message):
+            sent.append(message)
+
+    async def run():
+        session = server.live.Talk(Browser(), load_pack("insurance"), "a paper")
+        for sentence, _, _ in talk:
+            await session.hear([sentence])
+        await asyncio.gather(*session.checking)
+
+    asyncio.run(run())
+    heard = {m["id"]: m["heard"] for m in sent if m["event"] == "card"}
+    return [(heard[m["id"]], m["results"][0]["verdict"]) for m in sent if m["event"] == "checked"]
+
+
+def test_small_talk_cannot_hide_a_later_promise_on_the_same_topic(monkeypatch):
+    shown = hear_live(monkeypatch,
+                      ("यहाँ चाय बिल्कुल free है।", "not_found", ""),
+                      ("इसमें कोई charges नहीं हैं।", "contradicted", "A charge is deducted every year."))
+
+    assert shown == [("यहाँ चाय बिल्कुल free है।", "not_found"), ("इसमें कोई charges नहीं हैं।", "contradicted")]
+
+
+def test_live_does_not_show_the_same_point_twice(monkeypatch):
+    clause = "A charge is deducted every year."
+    shown = hear_live(monkeypatch,
+                      ("इसमें कोई charges नहीं हैं।", "contradicted", clause),
+                      ("कोई भी charge नहीं कटता।", "contradicted", clause),
+                      ("इसमें कोई charges नहीं हैं।", "contradicted", clause))
+
+    assert shown == [("इसमें कोई charges नहीं हैं।", "contradicted")]
 
 
 def send_paper(client, document: bytes = b"", **headers):
