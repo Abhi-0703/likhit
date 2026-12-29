@@ -13,7 +13,7 @@ The name comes from "लिखित में दो": give it to me in writing
 **Live at [abhi-0703.github.io/likhit](https://abhi-0703.github.io/likhit/)**: try the made-up case, no login.  
 **[Check your own files](https://abhi-0703.github.io/likhit/check.html)**: runs on a free server, so the first visit can take a minute to wake.
 
-[One-page pitch](docs/likhit-pitch.pdf) · [Demo video, 97 seconds](https://abhi-0703.github.io/likhit/media/likhit.mp4) · [How well it works](#result-on-20-conversations-it-had-not-seen) · [API for a bank](docs/api.md)
+[One-page pitch](docs/likhit-pitch.pdf) · [Demo video, 3 minutes](https://abhi-0703.github.io/likhit/media/likhit-demo.mp4) · [Product video, 97 seconds](https://abhi-0703.github.io/likhit/media/likhit.mp4) · [How well it works](#result-on-20-conversations-it-had-not-seen) · [API for a bank](docs/api.md)
 
 > **Status:** a prototype, started 25 December 2026 for the Sarvam Year-End Hackathon. The website shows one prepared case with no server. A small server, hosted on Render, also checks your own recording, what you remember, or a talk as it happens. The design is in [architecture.md](architecture.md).
 
